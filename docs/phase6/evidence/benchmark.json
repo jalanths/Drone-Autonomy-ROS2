@@ -1,0 +1,264 @@
+{
+  "summary": {
+    "source": "p5a",
+    "missing": [],
+    "city_passes": 3,
+    "city_attempts": 3,
+    "runner_exit": 0,
+    "duration_s": {
+      "min": 1035,
+      "median": 1065,
+      "max": 1317
+    },
+    "offset_m": {
+      "min": 0.5039424809161945,
+      "median": 0.5086276807429903,
+      "max": 0.534356680928717
+    },
+    "gap_m": {
+      "min": 1.6147581879815327,
+      "median": 1.7003701792229564,
+      "max": 1.747283442675387
+    },
+    "static_m": {
+      "min": 1.3282675043760213,
+      "median": 1.38989792001313,
+      "max": 1.4163764473227136
+    },
+    "peak_z_m": {
+      "min": 3.841982018740327,
+      "median": 3.8559411281855245,
+      "max": 3.869705016505282
+    }
+  },
+  "rows": [
+    {
+      "group": "regression",
+      "case": "legacy",
+      "checks": 146,
+      "verdict": "PASS"
+    },
+    {
+      "group": "regression",
+      "case": "unit",
+      "checks": 143,
+      "verdict": "PASS"
+    },
+    {
+      "group": "regression",
+      "case": "faults",
+      "checks": 20,
+      "verdict": "PASS"
+    },
+    {
+      "group": "city",
+      "case": "city1",
+      "verdict": "PASS",
+      "duration_s": 1317,
+      "offset_m": 0.534356680928717,
+      "peak_z_m": 3.8559411281855245,
+      "path_m": 672.4000652690125,
+      "static_m": 1.3282675043760213,
+      "gap_m": 1.747283442675387,
+      "contacts": 0,
+      "interventions": 7,
+      "distant": 0,
+      "unmatched": 0
+    },
+    {
+      "group": "city",
+      "case": "city2",
+      "verdict": "PASS",
+      "duration_s": 1065,
+      "offset_m": 0.5039424809161945,
+      "peak_z_m": 3.869705016505282,
+      "path_m": 588.5573018498682,
+      "static_m": 1.38989792001313,
+      "gap_m": 1.6147581879815327,
+      "contacts": 0,
+      "interventions": 3,
+      "distant": 0,
+      "unmatched": 0
+    },
+    {
+      "group": "city",
+      "case": "city3",
+      "verdict": "PASS",
+      "duration_s": 1035,
+      "offset_m": 0.5086276807429903,
+      "peak_z_m": 3.841982018740327,
+      "path_m": 576.7181738525994,
+      "static_m": 1.4163764473227136,
+      "gap_m": 1.7003701792229564,
+      "contacts": 0,
+      "interventions": 4,
+      "distant": 0,
+      "unmatched": 0
+    },
+    {
+      "group": "crossing",
+      "case": "corridor1",
+      "gap_m": 4.081233224952621,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "corridor2",
+      "gap_m": 4.203601287738242,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "blocked1",
+      "gap_m": 4.088657198373703,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "original1",
+      "gap_m": 2.3616725110161894,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "fast1",
+      "gap_m": 1.8519324954287963,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "slow1",
+      "gap_m": 1.6957462126772551,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "mirror1",
+      "gap_m": 2.3393058608724835,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "opposite1",
+      "gap_m": 4.184857219916555,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "outbound1",
+      "gap_m": 1.3839714400772485,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "original2",
+      "gap_m": 2.2609768921536135,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "crossing",
+      "case": "blocked2",
+      "gap_m": 4.185353369745742,
+      "contacts": 0,
+      "verdict": "PASS"
+    },
+    {
+      "group": "fault",
+      "case": "mission_avoidance_node",
+      "verdict": "PASS",
+      "peak_displacement_m": 0.8005931622609357,
+      "settled_sim_s": 1.2000000000000002,
+      "tail_peak_mps": 0.03610729269153655,
+      "zero_delay_ms": 352.18284300026426,
+      "nonzero_after_stop": 0
+    },
+    {
+      "group": "fault",
+      "case": "safety_supervisor",
+      "verdict": "PASS",
+      "peak_displacement_m": 0.9087285697600775,
+      "settled_sim_s": 1.3,
+      "late_commands": 0
+    },
+    {
+      "group": "fault",
+      "case": "scan",
+      "verdict": "PASS",
+      "peak_displacement_m": 0.6921684795378857,
+      "settled_sim_s": 1.1,
+      "tail_peak_mps": 0.04067765456055943,
+      "zero_delay_ms": 207.99706999969203,
+      "nonzero_after_stop": 0
+    },
+    {
+      "group": "fault",
+      "case": "mission_avoidance_node_2",
+      "verdict": "PASS",
+      "peak_displacement_m": 0.8034069474976311,
+      "settled_sim_s": 1.2000000000000002,
+      "tail_peak_mps": 0.03604399649073851,
+      "zero_delay_ms": 354.35787399910623,
+      "nonzero_after_stop": 0
+    },
+    {
+      "group": "fault",
+      "case": "mission_avoidance_node_3",
+      "verdict": "PASS",
+      "peak_displacement_m": 0.7998657999300214,
+      "settled_sim_s": 1.2000000000000002,
+      "tail_peak_mps": 0.04157499856471336,
+      "zero_delay_ms": 344.0618029999314,
+      "nonzero_after_stop": 0
+    },
+    {
+      "group": "fault",
+      "case": "pilot",
+      "verdict": "PASS",
+      "response_mps": 0.3054357055218166,
+      "late_commands": 0,
+      "zero_delay_ms": 167.66092100078822,
+      "manual_s": 1.3141262360004475,
+      "failsafe_s": null
+    },
+    {
+      "group": "fault",
+      "case": "silent",
+      "verdict": "PASS",
+      "response_mps": 0.01328903238861508,
+      "late_commands": 108,
+      "zero_delay_ms": 180.69271999956982,
+      "manual_s": null,
+      "failsafe_s": 5.201971827998932
+    },
+    {
+      "group": "fault",
+      "case": "ack_only",
+      "verdict": "PASS",
+      "response_mps": 0.037649471219483546,
+      "late_commands": 108,
+      "zero_delay_ms": 183.08558399985486,
+      "manual_s": null,
+      "failsafe_s": 5.206702176999897
+    },
+    {
+      "group": "fault",
+      "case": "recovery",
+      "verdict": "PASS",
+      "reaction_s": 0.6571995960002823,
+      "response_mps": 0.2921595479020765,
+      "late_commands": 0,
+      "manual_s": 0.8515101239991054,
+      "failsafe_s": 6.881915885998751
+    }
+  ]
+}

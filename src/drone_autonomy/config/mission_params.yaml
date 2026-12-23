@@ -5,6 +5,13 @@
 mission_avoidance_node:
   ros__parameters:
     use_sim_time: true
+    # Home tolerance is separate from intermediate breadcrumb lookahead.
+    home_radius: 1.0
+    # Maximum valid receipt ages in ROS seconds. Stale perception latches HOLD.
+    scan_timeout_s: 0.3
+    pose_timeout_s: 0.5
+    costmap_timeout_s: 2.0
+    state_timeout_s: 3.0
 
     # ── The route ─────────────────────────────────────────────────────────
     # Authored in GAZEBO world coordinates — i.e. exactly the numbers shown
@@ -48,7 +55,7 @@ mission_avoidance_node:
     # path. It is also only 18 m from home, which shortens the retrace.
 
     # ── Flight envelope ───────────────────────────────────────────────────
-    cruise_altitude: 4.0      # m AGL — HARD REQUIREMENT, never exceeded.
+    cruise_altitude: 3.8      # Reserve 0.20 m below the 4 m course limit.
                               # max_escape_altitude is pinned to the same value,
                               # which disables vertical escape entirely: the
                               # drone may not climb over anything, so every
@@ -162,7 +169,7 @@ mission_avoidance_node:
     escape_step: 3.0          # m gained per escalation
     trap_confirm_s: 0.6       # a 360-deg trap must persist this long before
                               # it earns a climb (stops altitude ratcheting)
-    max_escape_altitude: 4.0  # m — PINNED TO cruise_altitude, which disables
+    max_escape_altitude: 3.8  # m — PINNED TO cruise_altitude, which disables
                               # vertical escape entirely. This is not tuning,
                               # it is the specified envelope, and relaxing it to
                               # 12 m is what destroyed the 2026-08-27 flight:
@@ -246,30 +253,12 @@ mission_avoidance_node:
     # (TRAPPED 360, TERRAIN-CLIMB, AVOIDING). Each of those reasons about
     # where to GO; none owns the last metre. This does, and it outranks all
     # of them.
-    backoff_range: 1.5        # m — inside this, retreat and do nothing else.
-                              # Must exceed self_filter_range (0.7) by a real
-                              # margin or there is no room left to react in.
-    backoff_arc: 80.0         # deg half-arc around the direction of travel.
-                              # Only what we are MOVING TOWARD can be hit.
-                              # Retreating from anything within range in ANY
-                              # direction meant retreating from walls being
-                              # passed abeam: 69 back-offs in 11 minutes and a
-                              # livelock 21-26 m short of WP6.
-    backoff_speed: 0.6        # m/s retreat. Gentle: the point is to open the
-                              # gap without provoking the estimator.
-    backoff_commit_s: 1.5     # s a chosen retreat bearing is FLOWN before the
-                              # drone is allowed to pick a different one.
-                              # Without this the bearing was recomputed every
-                              # tick from whatever was nearest right then, so
-                              # with obstacles on several sides the commanded
-                              # velocity vector rotated: -13°, -68°, -98° in
-                              # six seconds on 2026-08-28, on top of three
-                              # emergency brakes. EKF3 gave up — "EKF
-                              # variance: over thresholds", failsafe to LAND,
-                              # altitude estimate jumping 4.0 m -> -6.2 m.
-                              # Even then a re-latch needs the new direction
-                              # to be >90° from the one being flown; smaller
-                              # changes are bin noise, not new information.
+    backoff_range: 1.5        # m, base retreat threshold
+    closing_lead_s: 0.7       # extra lead for approaching returns, capped at 1 m/s
+    backoff_arc: 80.0         # deg half-arc for ordinary forward obstacles
+                              # Immediate, approaching and braking threats use 360°.
+    backoff_speed: 0.6        # m/s, only along an open retreat corridor
+    backoff_commit_s: 1.5     # s, latch for trapped-state escape bearings
     backoff_release_margin: 0.5
                               # m further than backoff_range the drone must
                               # get before the reflex lets go. Without the
@@ -351,7 +340,7 @@ mission_avoidance_node:
                               # fighting the VFH steering that already had them
                               # handled from 10 m out. Only a genuinely MOVING
                               # obstacle closes faster than our velocity explains.
-    hard_stop_distance: 0.7   # m — fire regardless of the above; true last resort
+    hard_stop_distance: 1.0   # m — fire regardless of the above; true last resort
 
     # ── Predicting where a dynamic obstacle will BE ────────────────────────
     # ON by default. Everything above measures where obstacles ARE; the

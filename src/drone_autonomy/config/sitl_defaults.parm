@@ -44,11 +44,8 @@ SR1_RAW_SENS     5
 SR1_RC_CHAN      5
 
 # ── Guided-mode behaviour ────────────────────────────────────────────────
-# The mission node streams velocity setpoints at 10 Hz. This is how long
-# ArduPilot will coast on the last command before deciding the offboard link
-# is dead; 3 s comfortably absorbs a scheduling hiccup without letting a
-# genuinely crashed node fly the drone away.
-GUID_TIMEOUT     3.0
+# SITL only. Limit coasting after loss of the velocity publisher.
+GUID_TIMEOUT     0.5
 
 # Let GUIDED accept the velocity magnitudes the avoidance logic commands.
 WPNAV_SPEED    500     # cm/s horizontal
@@ -62,3 +59,7 @@ SIM_SPEEDUP      1
 # No wind: keeps avoidance runs repeatable. Raise to stress-test the
 # controller against disturbance.
 SIM_WIND_SPD     0
+
+# SITL only: simulated GPS has zero added velocity error. Give its velocity
+# observations more weight to correct low-speed estimator drift during hold.
+EK3_VELNE_M_NSE  0.10

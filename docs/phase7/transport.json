@@ -1,0 +1,212 @@
+[
+ {
+  "case": "test_repeated_fault[scan-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 196
+ },
+ {
+  "case": "test_repeated_fault[scan-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 198
+ },
+ {
+  "case": "test_repeated_fault[scan-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 204
+ },
+ {
+  "case": "test_repeated_fault[delay-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT scan time",
+  "latency_ms": 36
+ },
+ {
+  "case": "test_repeated_fault[delay-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT scan time",
+  "latency_ms": 33
+ },
+ {
+  "case": "test_repeated_fault[delay-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT scan time",
+  "latency_ms": 32
+ },
+ {
+  "case": "test_repeated_fault[future-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT scan time",
+  "latency_ms": 37
+ },
+ {
+  "case": "test_repeated_fault[future-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT scan time",
+  "latency_ms": 52
+ },
+ {
+  "case": "test_repeated_fault[future-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT scan time",
+  "latency_ms": 45
+ },
+ {
+  "case": "test_repeated_fault[occlusion-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 44
+ },
+ {
+  "case": "test_repeated_fault[occlusion-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 38
+ },
+ {
+  "case": "test_repeated_fault[occlusion-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 41
+ },
+ {
+  "case": "test_repeated_fault[invalid_pose-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale pose",
+  "latency_ms": 35
+ },
+ {
+  "case": "test_repeated_fault[invalid_pose-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale pose",
+  "latency_ms": 45
+ },
+ {
+  "case": "test_repeated_fault[invalid_pose-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale pose",
+  "latency_ms": 49
+ },
+ {
+  "case": "test_repeated_fault[pose_jump-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT pose discontinuity",
+  "latency_ms": 56
+ },
+ {
+  "case": "test_repeated_fault[pose_jump-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT pose discontinuity",
+  "latency_ms": 35
+ },
+ {
+  "case": "test_repeated_fault[pose_jump-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT pose discontinuity",
+  "latency_ms": 34
+ },
+ {
+  "case": "test_repeated_fault[clock_reset-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT clock reset",
+  "latency_ms": 53
+ },
+ {
+  "case": "test_repeated_fault[clock_reset-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT clock reset",
+  "latency_ms": 48
+ },
+ {
+  "case": "test_repeated_fault[clock_reset-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT clock reset",
+  "latency_ms": 41
+ },
+ {
+  "case": "test_repeated_fault[freeze_all-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 202
+ },
+ {
+  "case": "test_repeated_fault[freeze_all-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 196
+ },
+ {
+  "case": "test_repeated_fault[freeze_all-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale scan",
+  "latency_ms": 207
+ },
+ {
+  "case": "test_repeated_fault[imu-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale fusion",
+  "latency_ms": 571
+ },
+ {
+  "case": "test_repeated_fault[imu-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale fusion",
+  "latency_ms": 587
+ },
+ {
+  "case": "test_repeated_fault[imu-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale fusion",
+  "latency_ms": 580
+ },
+ {
+  "case": "test_repeated_fault[odometry-0]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale fusion",
+  "latency_ms": 577
+ },
+ {
+  "case": "test_repeated_fault[odometry-1]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale fusion",
+  "latency_ms": 562
+ },
+ {
+  "case": "test_repeated_fault[odometry-2]",
+  "passed": true,
+  "fields": {},
+  "status": "FAULT stale fusion",
+  "latency_ms": 563
+ }
+]

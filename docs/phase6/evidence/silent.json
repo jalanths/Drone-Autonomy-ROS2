@@ -1,0 +1,16 @@
+{
+  "min_z": 3.763679825429666,
+  "max_z": 3.793659522950792,
+  "response_mps": 0.01328903238861508,
+  "case": "silent",
+  "seconds": {
+    "TAKEOVER_REQUESTED": 0.1748933870003384,
+    "FAILSAFE": 5.201971827998932
+  },
+  "remaining_deadline_s": -0.027078440998593578,
+  "zero_delay_s": 0.18069271999956982,
+  "after_transition_xy_m": 0.031771878735163094,
+  "final_speed": 0.008746091066496433,
+  "final_mode": "GUIDED",
+  "late_commands": 108
+}

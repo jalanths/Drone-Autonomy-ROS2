@@ -1,0 +1,128 @@
+[
+  {
+    "duration_s": 1182,
+    "peak_z_m": 3.845554113104753,
+    "moving_gaps_m": [
+      1.78472523559125,
+      1.8578030338092848,
+      2.9504350955306755,
+      16.703383051007524
+    ],
+    "static_gap_m": 1.3894858823281968,
+    "unmatched": 0,
+    "beyond_8m": 0,
+    "flight": "city1",
+    "passed": true,
+    "modal_event_step_ns": 10000000,
+    "modal_count": 124368,
+    "intervals": 124869,
+    "disarm": {
+      "sim_ns": 1248740000000,
+      "prior_pose_z_m": -0.0074035003781318665
+    },
+    "rejected": 0,
+    "faults": 0,
+    "aborts": [],
+    "hashes": {
+      "events.csv": "da60527b84e840ff6474fa0181084df8fd8c139d509fc73b60aeedd0e65ddb31",
+      "summary.json": "10c7ad28c67f12bf43dc6560267d7a0263da43e8de87621a085542666b8a7b68",
+      "autonomy.log": "1ff4c7f35766fd55eb87033d99dfe6b0242b09b86353c24c0bddba02f903569e",
+      "encounters.json": "2ca07772dacf4723aa2dc6fa54ff4bd71ca4040334708598feaaf10330fe9113"
+    },
+    "waypoints": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "contact_frames": 0,
+    "landed_disarmed": true,
+    "final_z_m": -4.222397820796697e-05
+  },
+  {
+    "duration_s": 1539,
+    "peak_z_m": 3.8445143784116027,
+    "moving_gaps_m": [
+      1.7632846888009996,
+      1.8656665939610615,
+      1.8282061148205875,
+      16.7031819112421
+    ],
+    "static_gap_m": 1.3204924980049473,
+    "unmatched": 0,
+    "beyond_8m": 0,
+    "flight": "city2",
+    "passed": true,
+    "modal_event_step_ns": 10000000,
+    "modal_count": 160288,
+    "intervals": 160743,
+    "disarm": {
+      "sim_ns": 1605560000000,
+      "prior_pose_z_m": -0.3032303750514984
+    },
+    "rejected": 0,
+    "faults": 0,
+    "aborts": [],
+    "hashes": {
+      "events.csv": "6bb69d1dc627402b1610ea0f05944f0af4ebcf15b2938d1ca9ca899bf25986b6",
+      "summary.json": "c9d1c2859a9e8120113851ebb8c5117ceef7882a521e97caab6b00f44b2b92e4",
+      "autonomy.log": "73fc19e1e2c08355ee1fb37ba60d787852f1b2dc60c41f0ffb3e3339422261f1",
+      "encounters.json": "14b4fcfd8bb94372966dfb91c8d9b77586c51bfff895b3838ca846102aca3ab6"
+    },
+    "waypoints": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "contact_frames": 0,
+    "landed_disarmed": true,
+    "final_z_m": -0.00011811474121137255
+  },
+  {
+    "duration_s": 1266,
+    "peak_z_m": 3.864888143421727,
+    "moving_gaps_m": [
+      2.054710946577162,
+      1.6957816199823688,
+      2.563297187460602,
+      16.703234599255065
+    ],
+    "static_gap_m": 1.3453029393716447,
+    "unmatched": 0,
+    "beyond_8m": 0,
+    "flight": "city3",
+    "passed": true,
+    "modal_event_step_ns": 10000000,
+    "modal_count": 133380,
+    "intervals": 133587,
+    "disarm": {
+      "sim_ns": 1332270000000,
+      "prior_pose_z_m": 0.1695999950170517
+    },
+    "rejected": 0,
+    "faults": 0,
+    "aborts": [],
+    "hashes": {
+      "events.csv": "600f59ae2e9d7f85810aa64ddb56b76a25b97edf06863987e357ccecea058a42",
+      "summary.json": "f2951a17129a27cf06c860d879a6e462399c23048f60e7c9b079026e53d23da4",
+      "autonomy.log": "13a72e2c3bc7e54c49e7c40272df710e12c5aae00d3796d1aca7cfe6e76579f5",
+      "encounters.json": "07edb6c872c47f08efb51928c826513bbd6dde39449a0699c5b9cb8d3c8cc2b8"
+    },
+    "waypoints": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "contact_frames": 0,
+    "landed_disarmed": true,
+    "final_z_m": -3.50037614967047e-05
+  }
+]

@@ -1,0 +1,304 @@
+"""Independent SITL command gateway. No imports from the navigation controller."""
+import math
+import time
+
+import numpy as np
+import rclpy
+from geometry_msgs.msg import PoseStamped, Twist, TwistStamped
+from mavros_msgs.msg import State
+from mavros_msgs.srv import CommandBool, CommandTOL, SetMode
+from nav_msgs.msg import OccupancyGrid
+from rclpy.callback_groups import ReentrantCallbackGroup
+from rclpy.clock import Clock, ClockType
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from sensor_msgs.msg import LaserScan
+from std_msgs.msg import String
+
+
+FLYING = ('MISSION', 'RETRACE')
+SERVICES = {
+    'set_mode': (SetMode, 'SET_GUIDED'),
+    'cmd/arming': (CommandBool, 'ARM'),
+    'cmd/takeoff': (CommandTOL, 'TAKEOFF'),
+    'cmd/land': (CommandTOL, 'LAND'),
+}
+
+
+def stamp(msg):
+    return msg.header.stamp.sec * 10**9 + msg.header.stamp.nanosec
+
+
+class SafetySupervisor(Node):
+    """Single-threaded callbacks. Only service replies yield to the executor."""
+
+    def __init__(self):
+        super().__init__('safety_supervisor')
+        self.wall = time.monotonic
+        self.ros_ns = lambda: self.get_clock().now().nanoseconds
+
+        def positive(name, default):
+            value = self.declare_parameter(name, default).value
+            if not 0 < value < math.inf:
+                raise ValueError(name)
+            return value
+
+        self.limits = [positive('horizontal_limit', 1.0), positive('vertical_limit', 1.5),
+                       positive('yaw_limit', 0.4)]
+        self.ceiling = positive('ceiling', 4.0)
+        self.mask = positive('self_filter', 0.7)
+        self.radius = positive('clearance', 1.0)
+        if self.mask >= self.radius:
+            raise ValueError('Self filter obscures safety radius')
+        self.horizon = positive('projection_s', 0.4)
+        self.deadlines = {k: positive(k + '_timeout_s', v) for k, v in
+                          dict(clock=0.5, heartbeat=0.35, scan=0.19, pose=0.5,
+                               costmap=2.0, state=3.0, command=0.35).items()}
+        self.receipts = {}
+        self.stamps = {}
+        self.clock_ns = 0
+        self.phase = ''
+        self.state = State()
+        self.points = np.empty((0, 2))
+        self.yaw = self.z = 0.
+        self.status = ''
+        self.fault = ''
+        self.veto = ''
+        self.started = False
+        self.airborne = False
+        self.landing = False
+        self.sent = set()
+        self.service_pending = {}
+        self.service_timeout = positive('service_timeout_s', 4.0)
+        self.in_flight_phase_seen = False
+        self.forwarded = self.rejected = 0
+
+        self.out = self.create_publisher(Twist, '/mavros/setpoint_velocity/cmd_vel_unstamped', 1)
+        self.status_pub = self.create_publisher(String, '/safety/status', 1)
+        self.events = self.create_publisher(String, '/safety/events', 20)
+        self.create_subscription(State, '/mavros/state', self.on_state, 1)
+        self.create_subscription(PoseStamped, '/mavros/local_position/pose',
+                                 self.on_pose, qos_profile_sensor_data)
+        self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
+        self.create_subscription(OccupancyGrid, '/costmap/costmap', self.on_map,
+                                 QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.create_subscription(String, '/mission/heartbeat', self.on_heartbeat, 1)
+        self.create_subscription(TwistStamped, '/mission/cmd_vel_proposed', self.on_command, 1)
+        self.clients_by_path = {}
+        group = ReentrantCallbackGroup()
+        for path, (srv, _) in SERVICES.items():
+            self.clients_by_path[path] = self.create_client(srv, '/mavros/' + path)
+            self.create_service(srv, '/safety/' + path, self.proxy(path), callback_group=group)
+        self.create_timer(0.025, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
+
+    def touch(self, key, msg=None):
+        if msg is not None:
+            ns = stamp(msg)
+            if ns <= self.stamps.get(key, -1):
+                return False
+            self.stamps[key] = ns
+        self.receipts[key] = self.wall()
+        return True
+
+    def on_state(self, msg):
+        self.state = msg
+        self.touch('state')
+        if self.airborne and not self.landing and not self.authority():
+            self.trip('authority lost', release=True)
+
+    def on_pose(self, msg):
+        p, q = msg.pose.position, msg.pose.orientation
+        if (not math.isfinite(math.hypot(p.x, p.y, p.z))
+                or not 0.95 <= math.hypot(q.x, q.y, q.z, q.w) <= 1.05):
+            self.receipts.pop('pose', None)
+            return
+        if self.touch('pose', msg):
+            self.z = p.z
+            self.yaw = math.atan2(2*(q.w*q.z + q.x*q.y), 1-2*(q.y*q.y + q.z*q.z))
+
+    def on_map(self, msg):
+        m = msg.info
+        if (m.width*m.height == len(msg.data) > 0 and 0 < m.resolution < math.inf
+                and msg.header.frame_id == 'odom'):
+            self.touch('costmap', msg)
+        else:
+            self.receipts.pop('costmap', None)
+
+    def on_scan(self, msg):
+        r = np.asarray(msg.ranges, dtype=float)
+        if (msg.header.frame_id not in ('iris_demo::laser_link', 'laser_link')
+                or r.size < 72 or not 6 <= r.size*msg.angle_increment <= 6.5
+                or not math.isfinite(msg.angle_min)
+                or not 0 <= msg.range_min <= self.mask < self.radius < msg.range_max < math.inf
+                or np.mean(np.isposinf(r) | ((r >= msg.range_min) & (r <= msg.range_max))) < .9):
+            self.receipts.pop('scan', None)
+            return
+        if self.touch('scan', msg):
+            keep = (r > self.mask) & (r <= self.radius + self.limits[0]*self.horizon)
+            a = msg.angle_min + np.flatnonzero(keep)*msg.angle_increment
+            self.points = r[keep, None] * np.column_stack((np.cos(a), np.sin(a)))
+
+    def on_heartbeat(self, msg):
+        if self.in_flight_phase_seen and msg.data in ('CLIMB', 'TAKEOFF'):
+            self.trip('phase regression')
+        if msg.data in FLYING and self.phase not in FLYING:
+            self.in_flight_phase_seen = True
+            # Allow a single initial command interval, never extend on repeated beats.
+            if 'command' not in self.receipts:
+                self.touch('command')
+        self.phase = msg.data
+        self.touch('heartbeat')
+        if self.airborne and not self.landing and self.phase not in (*FLYING, 'CLIMB', 'LAND', 'TAKEOFF'):
+            self.trip('mission ' + self.phase)
+
+    def expired(self, key):
+        return self.wall() - self.receipts.get(key, -math.inf) > self.deadlines[key]
+
+    def authority(self):
+        return (not self.expired('state') and self.state.connected and self.state.armed
+                and self.state.mode == 'GUIDED')
+
+    def trip(self, reason, release=False):
+        if not self.fault or (release and not self.fault.startswith('RELEASED')):
+            self.fault = ('RELEASED ' if release else 'FAULT ') + reason
+
+    def health(self):
+        now = self.ros_ns()
+        if now < self.clock_ns and self.started:
+            self.trip('clock reset')
+        if now > self.clock_ns:
+            self.touch('clock')
+        self.clock_ns = now
+        for path, (start, future) in list(self.service_pending.items()):
+            if self.wall() - start > self.service_timeout:
+                self.service_pending.pop(path)
+                self.landing = False
+                self.trip('service timeout ' + path)
+                future.cancel()
+        if self.landing:
+            return 'LANDING'
+        if self.airborne and not self.authority():
+            self.trip('authority lost', release=True)
+        missing = [k for k in self.deadlines if (k != 'command' or self.phase in FLYING)
+                   and self.expired(k)]
+        if not self.state.connected:
+            missing.append('connection')
+        if missing and self.started:
+            self.trip('stale ' + ','.join(missing))
+        if self.fault:
+            return self.fault
+        if missing:
+            return 'WAIT ' + ','.join(missing)
+        return 'ACTIVE' if self.airborne else 'READY'
+
+    def proxy(self, path):
+        async def handle(request, response):
+            client = self.clients_by_path[path]
+            valid = (self.health() in ('READY', 'ACTIVE') and path not in self.sent
+                     and self.phase == SERVICES[path][1] and client.service_is_ready())
+            if path == 'set_mode':
+                valid &= not self.state.armed and request.custom_mode == 'GUIDED'
+            elif path == 'cmd/arming':
+                valid &= self.state.mode == 'GUIDED' and not self.state.armed and request.value
+            else:
+                valid &= self.authority() and all(math.isfinite(v) for v in
+                         (request.altitude, request.latitude, request.longitude,
+                          request.yaw, request.min_pitch))
+                valid &= request.latitude == request.longitude == 0.
+                if path == 'cmd/takeoff':
+                    valid &= 'cmd/arming' in self.sent and 0 < request.altitude <= self.ceiling
+                else:
+                    valid &= self.airborne and request.altitude == 0.
+            if not valid:
+                self.get_logger().warn('Denied ' + path + ' in ' + self.phase)
+                return response
+            self.started = True
+            self.sent.add(path)
+            if path == 'cmd/land':
+                self.landing = True
+            try:
+                future = client.call_async(request)
+                self.service_pending[path] = (self.wall(), future)
+                result = await future
+            except Exception as exc:
+                self.get_logger().error(str(exc))
+                result = None
+            finally:
+                self.service_pending.pop(path, None)
+            if not getattr(result, 'success', getattr(result, 'mode_sent', False)):
+                self.landing = False
+                self.trip('service failure ' + path)
+                return response
+            if path == 'cmd/takeoff':
+                self.airborne = True
+            self.get_logger().info('Accepted ' + path)
+            return result
+        return handle
+
+    def conflict(self, vx, vy):
+        # Closest point along the proposed short segment in the laser frame.
+        c, s = math.cos(self.yaw), math.sin(self.yaw)
+        velocity = np.array([c*vx + s*vy, -s*vx + c*vy])
+        speed2 = velocity @ velocity
+        if not speed2 or not len(self.points):
+            return False
+        closing = self.points @ velocity
+        t = np.clip(closing/speed2, 0., self.horizon)
+        gap = np.linalg.norm(self.points - t[:, None]*velocity, axis=1)
+        return bool(np.any((closing > 0) & (gap <= self.radius)))
+
+    def on_command(self, msg):
+        if self.health() != 'ACTIVE' or not self.authority() or self.phase not in FLYING:
+            return
+        v, w = msg.twist.linear, msg.twist.angular
+        age = (self.ros_ns() - stamp(msg))*1e-9
+        if (msg.header.frame_id != 'odom' or not -0.1 <= age <= self.deadlines['command']
+                or stamp(msg) < self.stamps.get('command', 0)
+                or not all(math.isfinite(x) for x in (v.x, v.y, v.z, w.x, w.y, w.z))
+                or w.x or w.y or math.hypot(v.x, v.y) > self.limits[0] + 1e-6
+                or abs(v.z) > self.limits[1] or abs(w.z) > self.limits[2] + 1e-6):
+            self.trip('invalid command')
+            self.tick()
+            return
+        self.stamps['command'] = stamp(msg)
+        self.touch('command')
+        self.veto = ''
+        if self.conflict(v.x, v.y):
+            self.veto = 'collision'
+            self.rejected += 1
+            self.out.publish(Twist())
+            if self.status != 'VETO collision':
+                self.tick()
+            return
+        if v.z > 0 and self.z >= self.ceiling:
+            self.veto = 'ceiling'
+            v.z = 0.
+        self.forwarded += 1
+        self.out.publish(msg.twist)
+
+    def tick(self):
+        status = self.health()
+        if status.startswith('FAULT') and self.airborne and self.authority():
+            self.out.publish(Twist())
+        if status == 'ACTIVE' and self.veto:
+            status = 'VETO ' + self.veto
+        self.status_pub.publish(String(data=status))
+        if status != self.status:
+            self.status = status
+            event = (f'{self.clock_ns} {status} forwarded={self.forwarded} '
+                     f'blocked={self.rejected}')
+            self.events.publish(String(data=event))
+            self.get_logger().info(event)
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SafetySupervisor()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()

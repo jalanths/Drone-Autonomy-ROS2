@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When hovering becomes unsafe | JALANTH S</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#071725;color:#eef6fd;font:17px/1.5 system-ui,sans-serif;max-width:1240px;padding:3vw 4vw}a{color:#73e4d5}h1{font-size:clamp(24px,4vw,46px);margin:8px 0}small{color:#83e5d4;letter-spacing:.08em}nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}button{border:none;border-bottom:2px solid #57708b;font:inherit;font-size:15px;cursor:pointer;background:none;color:inherit;padding:.55rem}button[aria-current=true],button:hover{color:#6ee7d6;border-color:#6ee7d6}video{width:100%;display:block;max-height:68vh;background:#0a1b2c}footer{color:#bad1df;font-size:15px}#note{min-height:3em}
+</style>
+<small>DRAWERRR 2026 &nbsp; / &nbsp; SIMULATION CASE STUDY</small>
+<h1>When hovering becomes unsafe</h1>
+JALANTH S &nbsp; · &nbsp; PES UNIVERSITY College &nbsp; · &nbsp; Individual entry
+<nav aria-label="Chapters"></nav>
+<video controls playsinline preload="metadata" src="FlightReview.mp4" aria-label="Silent captioned flight demonstration"></video>
+<p id="note"></p>
+<footer>Choose a chapter to play that section or use the video controls for continuous playback. &nbsp; <a href="CaseStudy.pdf">Case study</a> · <a href="DEMO.md">Transcript</a> · <a href="evidence/cities.csv">Flight data</a></footer>
+<script>
+const chapters=[
+[0,'Hazard','Earlier simulator footage gives context. A stationary drone can still be struck.'],
+[8,'Replay','The square is the moving block. Both dots follow recorded positions. The earlier run made contact and the revised run moved clear.'],
+[26,'Veto','The first recorded separation veto occurred during a scripted hover. Command velocity and measured motion are distinct.'],
+[36,'Scan loss','The first zero command arrived 208 ms after injection. Peak displacement was 0.692 m.'],
+[46,'Handover','One live keyboard trial in SITL. Acknowledgment alone cannot establish manual control.'],
+[60,'Results','Both clean workspaces used the same laptop. The second batch finished unattended.'],
+[67,'Verification','The standard-library checker recomputes four distances and checks the recorded transfer milestones.']];
+const v=document.querySelector('video'),nav=document.querySelector('nav'),note=document.querySelector('#note');
+let end=Infinity;
+chapters.forEach(([time,title],i)=>{const b=document.createElement('button');b.textContent=(i+1)+'  '+title;
+b.onclick=()=>{end=chapters[i+1]?.[0]??Infinity;v.currentTime=time;v.play()};nav.append(b)});
+function show(){if(v.currentTime>=end){v.pause();let stop=end;end=Infinity;v.currentTime=stop-.12;return}
+let i=chapters.reduce((j,ch,k)=>v.currentTime>=ch[0]?k:j,0);
+Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'));note.textContent=chapters[i][2]}
+v.ontimeupdate=show;show();
+</script></html>

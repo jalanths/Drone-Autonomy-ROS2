@@ -1,0 +1,11 @@
+corridor1 OK gap=4.081 z_min=3.776 z_max=3.844 wall_gap=1.707 contacts=0 max_block_y_error=1.300
+corridor2 OK gap=4.204 z_min=3.826 z_max=3.898 wall_gap=1.701 contacts=0 max_block_y_error=1.300
+blocked1 OK gap=4.089 z_min=3.829 z_max=3.915 wall_gap=1.760 contacts=0 max_block_y_error=1.300
+original1 OK gap=2.362 z_min=3.849 z_max=3.911 wall_gap=inf contacts=0 max_block_y_error=1.300
+fast1 OK gap=1.852 z_min=3.841 z_max=3.937 wall_gap=inf contacts=0 max_block_y_error=1.300
+slow1 OK gap=1.696 z_min=3.825 z_max=3.903 wall_gap=inf contacts=0 max_block_y_error=1.300
+mirror1 OK gap=2.339 z_min=3.788 z_max=3.857 wall_gap=inf contacts=0 max_block_y_error=1.300
+opposite1 OK gap=4.185 z_min=3.812 z_max=3.894 wall_gap=1.710 contacts=0 max_block_y_error=1.300
+outbound1 OK gap=1.384 z_min=3.816 z_max=3.903 wall_gap=inf contacts=0 max_block_y_error=0.900
+original2 OK gap=2.261 z_min=3.810 z_max=3.945 wall_gap=inf contacts=0 max_block_y_error=1.300
+blocked2 OK gap=4.185 z_min=3.864 z_max=3.934 wall_gap=1.740 contacts=0 max_block_y_error=1.300

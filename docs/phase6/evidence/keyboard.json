@@ -1,0 +1,23 @@
+{
+  "case": "keyboard",
+  "passed": true,
+  "seconds": {
+    "TAKEOVER_REQUESTED": 0.1797594299987395,
+    "display": 0.17979830599870184,
+    "ack_sent": 1.0570224669991148,
+    "TAKEOVER_ACKNOWLEDGED": 1.0593183219989442,
+    "mode_sent": 1.0593344850003632,
+    "FCU_LOITER": 1.0849476009989303,
+    "MANUAL": 1.0855006519996095,
+    "steer": 6.737538384999425,
+    "land": 12.871675661999689,
+    "FAILSAFE": 12.901172709000093,
+    "disarm": 29.903414483000233,
+    "resume": 52.82063166899934,
+    "RECOVERY_RESTART_REQUIRED": 52.822427835999406
+  },
+  "reaction_s": 0.877224161000413,
+  "response_mps": 0.27093137180201093,
+  "late_commands": 0,
+  "final_z": -0.00020512728858415596
+}

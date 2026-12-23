@@ -1,0 +1,13 @@
+{
+  "scenario": "original",
+  "speed_factor": 1.0,
+  "offset": 0.63,
+  "walls": [],
+  "min_gap": 2.3616725110161894,
+  "min_z": 3.848643919308454,
+  "final_z": 3.9080872655988004,
+  "contact_messages": 67994,
+  "contacts": 0,
+  "armed": true,
+  "status": "ACTIVE"
+}

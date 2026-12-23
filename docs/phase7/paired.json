@@ -1,0 +1,2406 @@
+[
+ [
+  {
+   "case": "test_pair[case000]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case001]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case002]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case003]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case004]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case005]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case006]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case007]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case008]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case009]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case010]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case011]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case012]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case013]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case014]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case015]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case016]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case017]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case018]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case019]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case020]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case021]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case022]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case023]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case024]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case025]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case026]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case027]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case028]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case029]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case030]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case031]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case032]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case033]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case034]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case035]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case036]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case037]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case038]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case039]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case040]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case041]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case042]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case043]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case044]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case045]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case046]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case047]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case048]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case049]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case050]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case051]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case052]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case053]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case054]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case055]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case056]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case057]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case058]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case059]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case060]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case061]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case062]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case063]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case064]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case065]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case066]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case067]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case068]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case069]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case070]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case071]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case072]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case073]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case074]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case075]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case076]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case077]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case078]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case079]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case080]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case081]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case082]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case083]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case084]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case085]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case086]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case087]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case088]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case089]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case090]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case091]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case092]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case093]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case094]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case095]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case096]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case097]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case098]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case099]",
+   "passed": false,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_reversal[0]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[1]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[2]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[3]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[4]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[5]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[6]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[7]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[8]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[9]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[0]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[1]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[2]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[3]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[4]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[5]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[6]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[7]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[8]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[9]",
+   "passed": true,
+   "fields": {}
+  }
+ ],
+ [
+  {
+   "case": "test_pair[case000]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case001]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case002]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case003]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case004]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case005]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case006]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case007]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case008]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case009]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case010]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case011]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case012]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case013]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case014]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case015]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case016]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case017]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case018]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case019]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case020]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case021]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case022]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case023]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case024]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case025]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case026]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case027]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case028]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case029]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case030]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case031]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case032]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case033]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case034]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case035]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case036]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case037]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case038]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case039]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case040]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case041]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case042]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case043]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case044]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case045]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case046]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case047]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case048]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case049]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case050]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case051]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case052]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case053]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case054]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case055]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case056]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case057]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case058]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case059]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case060]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case061]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case062]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case063]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case064]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case065]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case066]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case067]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case068]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case069]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case070]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case071]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case072]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case073]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case074]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case075]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case076]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case077]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case078]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case079]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case080]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case081]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case082]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case083]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case084]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case085]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case086]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case087]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case088]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case089]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case090]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case091]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case092]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case093]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case094]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case095]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-6.123233995736766e-17",
+    "output_y": "-1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case096]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "6.123233995736766e-17",
+    "output_y": "1.0",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case097]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case098]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_pair[case099]",
+   "passed": true,
+   "fields": {
+    "proposal_x": "0.0",
+    "proposal_y": "0.0",
+    "output_x": "-1.0",
+    "output_y": "6.123233995736766e-17",
+    "status": "VETO separation"
+   }
+  },
+  {
+   "case": "test_reversal[0]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[1]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[2]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[3]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[4]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[5]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[6]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[7]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[8]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_reversal[9]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[0]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[1]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[2]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[3]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[4]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[5]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[6]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[7]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[8]",
+   "passed": true,
+   "fields": {}
+  },
+  {
+   "case": "test_other_mover[9]",
+   "passed": true,
+   "fields": {}
+  }
+ ]
+]

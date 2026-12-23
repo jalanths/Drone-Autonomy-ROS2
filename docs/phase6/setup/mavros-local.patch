@@ -1,0 +1,15 @@
+diff --git a/mavros/src/lib/uas_stringify.cpp b/mavros/src/lib/uas_stringify.cpp
+index 8de793f7..8def4fd3 100644
+--- a/mavros/src/lib/uas_stringify.cpp
++++ b/mavros/src/lib/uas_stringify.cpp
+@@ -227,8 +227,8 @@ std::string UAS::str_mode_v10(uint8_t base_mode, uint32_t custom_mode)
+     }
+   } else if (MAV_AUTOPILOT::PX4 == ap) {
+     return str_mode_px4(custom_mode);
+-  } else if (MAV_AUTOPILOT::FLIX == ap) {
+-    return str_mode_cmap(flix_cmode_map, custom_mode);
++//  } else if (MAV_AUTOPILOT::FLIX == ap) {
++//    return str_mode_cmap(flix_cmode_map, custom_mode);
+   } else if (!(base_mode & enum_value(MAV_MODE_FLAG::CUSTOM_MODE_ENABLED))) {
+     return str_base_mode(base_mode);
+   } else {

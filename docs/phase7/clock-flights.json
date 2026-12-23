@@ -1,0 +1,97 @@
+[
+  {
+    "flight": "city1",
+    "passed": false,
+    "modal_event_step_ns": 10000000,
+    "modal_count": 137742,
+    "intervals": 138338,
+    "disarm": {
+      "sim_ns": 1384560000000,
+      "prior_pose_z_m": 0.5483818650245667
+    },
+    "rejected": 0,
+    "faults": 0,
+    "aborts": [
+      " \u2014 Disarm without fresh ground-level pose"
+    ],
+    "hashes": {
+      "events.csv": "73285203f1a75651bf6fe524c9c72718dbc38d8d8b5d0441167f9736d64b4d5b",
+      "summary.json": "01f6d40fc39ac7330ed64b524e4b34fcf87b9b71006dcd6844dffaf7426ebd13",
+      "autonomy.log": "5fc8924d3049fdd93ca962b6fc20dd963f52bd8fece116104482cb0cac5e4cc6",
+      "encounters.json": "e8c94fff3ec5d657edb633384c09313e07f4ba57979f7bc7349faea3c3f40586"
+    },
+    "waypoints": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "contact_frames": 0,
+    "landed_disarmed": false,
+    "final_z_m": 6.163852019397398e-05
+  },
+  {
+    "flight": "city2",
+    "passed": true,
+    "modal_event_step_ns": 10000000,
+    "modal_count": 127372,
+    "intervals": 127662,
+    "disarm": {
+      "sim_ns": 1272850000000,
+      "prior_pose_z_m": -0.13862524926662445
+    },
+    "rejected": 0,
+    "faults": 0,
+    "aborts": [],
+    "hashes": {
+      "events.csv": "2386f577b128307e172dd4d2a982fdb19473813d9c6411048996e98391950f14",
+      "summary.json": "cccf6d09e9f4310ca4d6403352ed1a06f590761fd2aaccd1c21bc7157c7c1411",
+      "autonomy.log": "41322c2efeb3ac33509aa4a22f3bb482c04d99e70a01e8466be5bc8f30914d66",
+      "encounters.json": "fda6f338a27354e6c9242483455e0668bee3d27af84b13e1b3c66a6928ecb440"
+    },
+    "waypoints": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "contact_frames": 0,
+    "landed_disarmed": true,
+    "final_z_m": -1.554817492563365e-05
+  },
+  {
+    "flight": "city3",
+    "passed": true,
+    "modal_event_step_ns": 10000000,
+    "modal_count": 129515,
+    "intervals": 130281,
+    "disarm": {
+      "sim_ns": 1305510000000,
+      "prior_pose_z_m": 0.0780060663819313
+    },
+    "rejected": 0,
+    "faults": 0,
+    "aborts": [],
+    "hashes": {
+      "events.csv": "2654724bd92667d2139ea77febfffe5ba5841d3e1921cc288662e907344f9b4b",
+      "summary.json": "e14dca00e0e9d31496b50628743dae1fb034ff918c8d1613fd299bf0a7d5db98",
+      "autonomy.log": "94179c09ae6fb71f44566ad753ef4b2e56b870b4d0e70400cfdf6c6a4b89c290",
+      "encounters.json": "30d3233d22f2a0860d226dcd8e90ba894f1a5d5bf491edb10fbcd701bcd088e8"
+    },
+    "waypoints": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "contact_frames": 0,
+    "landed_disarmed": true,
+    "final_z_m": -0.00010865019038636126
+  }
+]

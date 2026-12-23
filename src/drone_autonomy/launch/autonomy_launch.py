@@ -16,6 +16,7 @@ straight into a wall.
 """
 
 import os
+from launch.actions import TimerAction
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -87,12 +88,17 @@ def generate_launch_description():
         package='nav2_lifecycle_manager', executable='lifecycle_manager',
         name='lifecycle_manager_costmap', output='screen',
         parameters=[sim_time, {
-            'autostart': True,
+            'autostart': os.getenv('P31_MANAGED_START') != '1',
             'node_names': ['costmap/costmap'],
             'bond_timeout': 0.0,
         }])
 
     # ── The avoidance brain ───────────────────────────────────────────────
+    supervisor = Node(
+        package='drone_autonomy', executable='safety_supervisor',
+        name='safety_supervisor', output='screen',
+        remappings=[("/scan", "/phase22/relay_scan")] if os.getenv("P22_SCAN_TEST") == "1" else [],
+        parameters=[os.path.join(pkg_share, 'config', 'safety.yaml'), sim_time])
     mission = Node(
         package='drone_autonomy', executable='mission_avoidance_node',
         name='mission_avoidance_node', output='screen',
@@ -107,7 +113,7 @@ def generate_launch_description():
     return LaunchDescription([
         rviz_arg, params_arg,
         odom_tf, laser_tf, laser_tf_prefixed,
-        costmap, lifecycle,
-        mission,
+        costmap, TimerAction(period=4.0, actions=[lifecycle]),
+        supervisor, mission,
         rviz,
     ])

@@ -1,0 +1,10 @@
+{
+  "target": "safety_supervisor",
+  "initial_speed_mps": 0.8089146130808328,
+  "late_commands": 0,
+  "final_speed_mps": 0.018117658122042024,
+  "final_z_m": 3.809156217147618,
+  "settled_wall_s": 1.3571430259999033,
+  "peak_displacement_m": 0.9087285697600775,
+  "settled_sim_s": 1.3
+}

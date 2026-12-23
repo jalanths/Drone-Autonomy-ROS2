@@ -1,0 +1,19 @@
+Synthetic voice • Simulation evidence • JALANTH S
+
+00:00  What happens when hovering becomes unsafe? This is a simulated quadcopter. It can reach every waypoint and still be hit on the flight home. A zero velocity request can put it in the path of a moving obstacle.
+
+00:15  The mission planner proposes a velocity. A separate process checks the proposal before it reaches the flight controller. It checks sensor freshness, authority, and predicted conflicts. The simulator records positions and contact independently. Both processes still share a computer.
+
+00:33  Watch the orange square. This replay uses recorded positions. On the left, the earlier build makes contact. On the right, the revised build creates space by moving sideways. Two earlier runs recorded contact. Neither of the two revised runs did. This is a controlled reconstruction. The planner is replaced by a scripted request, and several software changes separate the builds.
+
+00:58  At one point two seconds, the incoming object is still about three seconds from the predicted closest approach. The proposed command is hover. The supervisor substitutes a checked lateral command. In this run the minimum distance from the vehicle origin to the box is just over two metres.
+
+01:16  A sensor outage calls for a different response. In a separate run, we interrupted the laser scan. The first zero command arrived in two hundred and eight milliseconds. The aircraft took longer to slow down. Peak displacement was almost seventy centimetres. Measuring both quantities matters because the vehicle has inertia.
+
+01:36  In this live keyboard trial, the operator saw a takeover alert and pressed space. The system waited for confirmation from the simulated flight controller. The operator then steered, landed, and disarmed. The mission could not restart automatically. In separate tests, silence and acknowledgement alone both led to a fail safe. These times describe one operator in one trial. They do not predict how quickly someone else will respond.
+
+02:04  Two fresh workspaces on one laptop each completed three city flights. An earlier series included a timeout. Eleven crossing variations passed their clearance checks. The distances are measured from the vehicle origin. They do not account for the full rotor span.
+
+02:22  We also tested the software in isolation. Thirty stale inputs, twenty brake decisions, thirty clear paths, and twenty automated transfer sequences passed. These tests call the supervisor with simulated messages. They check command decisions. They cannot measure braking distance, radio performance, or human reaction time.
+
+02:41  To inspect the evidence, run the verification script or open the offline dashboard. Compare the recorded paths, inspect failures, and check the operator timeline. These are simulation results only. Hardware would require independent containment, full volume sensing, and vehicle specific braking tests.

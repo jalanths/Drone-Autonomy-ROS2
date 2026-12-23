@@ -75,6 +75,7 @@ Waypoints are therefore authored in intuitive Gazebo world coordinates
 `waypoint_frame` parameter to 'enu' to bypass the conversion.
 """
 
+from collections import deque
 import heapq
 import math
 import threading
@@ -82,6 +83,8 @@ import time
 
 import numpy as np
 import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.impl.implementation_singleton import rclpy_implementation
 from geometry_msgs.msg import Point, PoseStamped, Twist, TwistStamped
 from mavros_msgs.msg import State
 from mavros_msgs.srv import CommandBool, CommandTOL, SetMode
@@ -91,6 +94,7 @@ from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import LaserScan
+from std_msgs.msg import String
 from std_msgs.msg import ColorRGBA
 from visualization_msgs.msg import Marker, MarkerArray
 
@@ -292,7 +296,7 @@ class MissionAvoidanceNode(Node):
         self.declare_parameter('dynamic_closing_thresh', 0.8)  # m/s of closing
                                                               # our own motion
                                                               # cannot explain
-        self.declare_parameter('hard_stop_distance', 0.7)    # m, fire regardless
+        self.declare_parameter('hard_stop_distance', 1.0)    # m, fire regardless
         self.declare_parameter('threat_persist_ticks', 2)    # consecutive ticks
         self.declare_parameter('brake_hold_s', 1.5)          # s to stay stopped
                                                             # after last detection
@@ -415,6 +419,9 @@ class MissionAvoidanceNode(Node):
         self.collision_horizon_s = p('collision_horizon_s').value
         self.dynamic_closing_thresh = p('dynamic_closing_thresh').value
         self.hard_stop_distance = p('hard_stop_distance').value
+        if not (0 <= self.self_filter_range < self.safety_radius
+                <= self.hard_stop_distance < self.backoff_range < self.lookahead):
+            raise ValueError('Require filter < safety radius <= hard stop < backoff < lookahead')
         self.threat_persist_ticks = int(p('threat_persist_ticks').value)
         self.brake_hold_s = p('brake_hold_s').value
         self.brake_stop_speed = p('brake_stop_speed').value
@@ -442,6 +449,17 @@ class MissionAvoidanceNode(Node):
         self.waypoints = self._load_waypoints()
 
         # ── Live state ────────────────────────────────────────────────────
+        self.home_radius = self.declare_parameter('home_radius', 1.0).value
+        if not 0 < self.home_radius <= self.wp_radius:
+            raise ValueError('Invalid home_radius')
+        self.timeouts = {name: self.declare_parameter(name + '_timeout_s', default).value
+                         for name, default in [('scan', 0.3), ('pose', 0.5),
+                                               ('costmap', 2.0), ('state', 3.0)]}
+        if not all(math.isfinite(t) and t > 0 for t in self.timeouts.values()):
+            raise ValueError('Sensor timeouts must be positive and finite')
+        self.received = {}
+        self.stamps = {}
+        self.pending = None
         self.state = State()
         self.pos = None              # np.array([x, y, z]) in ENU
         self.yaw = 0.0
@@ -454,10 +472,17 @@ class MissionAvoidanceNode(Node):
         self.map_origin = (0.0, 0.0)
         self.costmap_ok = False
 
+        self.closing_lead = self.declare_parameter('closing_lead_s', 0.7).value
+        if not 0 <= self.closing_lead <= 1.0:
+            raise ValueError('closing_lead_s must be within [0, 1]')
+        self.range_history = deque(maxlen=16)
+        self.closing_margin = np.zeros(self.nbins)
+        self.processed_scan = None
         self.scan = None
         self.scan_ok = False
 
         # Mission bookkeeping
+        self.landing_check = None
         self.phase = 'WAIT_FCU'
         self.wp_index = 0
         self.takeoff_time = None
@@ -577,14 +602,18 @@ class MissionAvoidanceNode(Node):
                                      sensor_qos, callback_group=self.ctrl_cbg)
 
         self.vel_pub = self.create_publisher(
-            Twist, '/mavros/setpoint_velocity/cmd_vel_unstamped', 10)
+            TwistStamped, '/mission/cmd_vel_proposed', 1)
+        self.heartbeat = self.create_publisher(String, '/mission/heartbeat', 1)
+        self.supervisor_seen = -math.inf
+        self.create_subscription(String, '/safety/status', self.supervisor_status, 1,
+                                 callback_group=self.ctrl_cbg)
         self.marker_pub = self.create_publisher(MarkerArray, '/mission/markers', 10)
         self.path_pub = self.create_publisher(Path, '/mission/travelled', 10)
 
-        self.set_mode_cli = self.create_client(SetMode, '/mavros/set_mode')
-        self.arm_cli = self.create_client(CommandBool, '/mavros/cmd/arming')
-        self.takeoff_cli = self.create_client(CommandTOL, '/mavros/cmd/takeoff')
-        self.land_cli = self.create_client(CommandTOL, '/mavros/cmd/land')
+        self.set_mode_cli = self.create_client(SetMode, '/safety/set_mode')
+        self.arm_cli = self.create_client(CommandBool, '/safety/cmd/arming')
+        self.takeoff_cli = self.create_client(CommandTOL, '/safety/cmd/takeoff')
+        self.land_cli = self.create_client(CommandTOL, '/safety/cmd/land')
 
         # ArduPilot GUIDED expects a steady setpoint stream, and the rate is
         # matched to the LiDAR's update_rate so we act on every fresh scan and
@@ -597,7 +626,7 @@ class MissionAvoidanceNode(Node):
         # the default single-threaded executor: no two of them ever interleave.
         # Only the planner sits in a group of its own, so its search runs in
         # parallel with the control loop instead of blocking it.
-        self.create_timer(self.dt, self.main_loop, callback_group=self.ctrl_cbg)
+        self.create_timer(self.dt, self.control_tick, callback_group=self.ctrl_cbg)
         self.create_timer(0.5, self.publish_markers,
                           callback_group=self.ctrl_cbg)
         # Polled at 10 Hz but only PLANS when the route is stale or the goal
@@ -661,12 +690,36 @@ class MissionAvoidanceNode(Node):
         """
         return self.get_clock().now().nanoseconds * 1e-9
 
+    def accept_sample(self, key, msg):
+        # MAVROS clocks can have a different epoch. Require forward progress
+        # and use local ROS receipt time for the watchdog.
+        if hasattr(msg, 'header'):
+            stamp = msg.header.stamp
+            ns = stamp.sec * 10**9 + stamp.nanosec
+            if ns <= self.stamps.get(key, -1):
+                return False
+            self.stamps[key] = ns
+        self.received[key] = self.now()
+        return True
+
+    def stale_inputs(self):
+        now = self.now()
+        return [key for key, limit in self.timeouts.items()
+                if not 0 <= now - self.received.get(key, -math.inf) <= limit]
+
     def state_cb(self, msg):
+        self.received['state'] = self.now()
         self.state = msg
 
     def pose_cb(self, msg: PoseStamped):
         p = msg.pose.position
         new = np.array([p.x, p.y, p.z])
+        q = msg.pose.orientation
+        norm = math.hypot(q.x, q.y, q.z, q.w)
+        if not np.isfinite(new).all() or not 0.95 <= norm <= 1.05:
+            return
+        if not self.accept_sample('pose', msg):
+            return
         if self.last_pos is not None:
             self.total_distance += float(np.linalg.norm(new[:2] - self.last_pos[:2]))
         # Own velocity, needed to tell a static wall (closes at our speed)
@@ -700,6 +753,8 @@ class MissionAvoidanceNode(Node):
         drops straight into vel_enu with no conversion.
         """
         v = msg.twist.linear
+        if not math.isfinite(math.hypot(v.x, v.y)) or not self.accept_sample('velocity', msg):
+            return
         self.vel_enu = np.array([v.x, v.y])
         self.vel_fused_t = self.now()
         if not self.vel_ok:
@@ -709,6 +764,12 @@ class MissionAvoidanceNode(Node):
                 'EKF estimate instead of differenced pose.')
 
     def costmap_cb(self, msg: OccupancyGrid):
+        m = msg.info
+        if (not m.width or not m.height or len(msg.data) != m.width*m.height
+                or not 0 < m.resolution < math.inf
+                or not math.isfinite(math.hypot(m.origin.position.x, m.origin.position.y))
+                or not self.accept_sample('costmap', msg)):
+            return
         self.map_res = msg.info.resolution
         self.map_origin = (msg.info.origin.position.x, msg.info.origin.position.y)
         self.costmap = np.array(msg.data, dtype=np.int8).reshape(
@@ -720,6 +781,14 @@ class MissionAvoidanceNode(Node):
                 f'@ {self.map_res:.2f} m/cell')
 
     def scan_cb(self, msg: LaserScan):
+        r = np.asarray(msg.ranges)
+        # Positive infinity is a valid no-return reading in Gazebo.
+        if (r.size < self.nbins or not math.isfinite(msg.angle_min)
+                or not 6.0 <= msg.angle_increment * r.size <= 6.5
+                or not 0 <= msg.range_min < self.hard_stop_distance < msg.range_max < math.inf
+                or np.mean(np.isposinf(r) | ((r >= msg.range_min) & (r <= msg.range_max))) < 0.9
+                or not self.accept_sample('scan', msg)):
+            return
         self.scan = msg
         if not self.scan_ok:
             self.scan_ok = True
@@ -820,7 +889,7 @@ class MissionAvoidanceNode(Node):
             ang_body = s.angle_min + np.arange(r.size) * s.angle_increment
             dz = (-math.sin(self.pitch) * np.cos(ang_body) +
                   math.cos(self.pitch) * math.sin(self.roll) * np.sin(ang_body))
-            zoff = r * dz                      # height of the hit above the drone
+            zoff = np.where(ok, r, 0.0) * dz
             ok &= np.abs(zoff) <= self.max_beam_z_offset
 
             if np.any(ok):
@@ -850,6 +919,9 @@ class MissionAvoidanceNode(Node):
         # drone is actually flying through. So once we have climbed away from
         # cruise, the 2D map describes a plane we are no longer in, and the
         # scan alone is the trustworthy source.
+        # Estimate approach from actual scans only, before costmap inflation.
+        if s is not self.processed_scan and 'scan' in self.stamps:
+            self.update_closing_margin(self.stamps['scan'] * 1e-9, nearest)
         grid = self.costmap
         above_map_plane = self.pos[2] > self.cruise_alt + self.costmap_alt_band
         if above_map_plane:
@@ -884,6 +956,26 @@ class MissionAvoidanceNode(Node):
     # ══════════════════════════════════════════════════════════════════════
     #  STEP 2 — Pick a steering direction out of the free valleys
     # ══════════════════════════════════════════════════════════════════════
+
+    def home_corridor_clear(self, bearing, distance, nearest):
+        """Test the finite route to home without shortening emergency sensing."""
+        if not 0 < distance <= 2 * self.wp_radius:
+            return False
+        # Allow one extra metre beyond the endpoint for braking and pose error.
+        # Retain the normal VFH angular enlargement and symmetric valley inset.
+        width = 2 * math.pi / self.nbins
+        center = int((wrap_pi(bearing) + math.pi) / width) % self.nbins
+        inset = max(1, self.min_valley_bins // 2)
+        for i, d in enumerate(nearest):
+            if d > distance + self.safety_radius + 1.0:
+                continue
+            if not math.isfinite(d) or d <= 0:
+                return False
+            spread = math.ceil(math.asin(min(1., self.safety_radius / d)) / width)
+            delta = abs(i - center)
+            if min(delta, self.nbins - delta) <= inset + spread:
+                return False
+        return True
 
     def choose_heading(self, goal_bearing, blocked, nearest):
         """
@@ -1359,6 +1451,11 @@ class MissionAvoidanceNode(Node):
         while anything genuinely converging is caught from any direction.
         """
         now = self.now()
+        # A single close observation outranks persistence, cooldown and TTC.
+        b = int(np.argmin(nearest))
+        if nearest[b] <= self.hard_stop_distance:
+            bearing = -math.pi + (b + 0.5) * 2 * math.pi / self.nbins
+            return bearing, float(nearest[b]), 0.0
         prev, prev_t = self.prev_nearest, self.prev_nearest_t
         if prev is None:
             self.prev_nearest, self.prev_nearest_t = nearest.copy(), now
@@ -1424,8 +1521,7 @@ class MissionAvoidanceNode(Node):
 
         ttc = np.full(self.nbins, np.inf)
         act = (valid & (closing > 0.3) & (nearest < self.evade_distance) &
-               ((excess > self.dynamic_closing_thresh) |
-                (nearest < self.hard_stop_distance)))
+               (excess > self.dynamic_closing_thresh))
         ttc[act] = nearest[act] / np.maximum(closing[act], 1e-3)
 
         # PERSISTENCE FILTER — the single most important part of this guard.
@@ -1449,10 +1545,7 @@ class MissionAvoidanceNode(Node):
         flagged = np.isfinite(ttc) & (ttc <= self.collision_horizon_s)
         self.threat_ticks = np.where(flagged, self.threat_ticks + 1, 0)
 
-        # Bypass the 0.3s persistence delay if the threat is inside the physical stopping
-        # boundary. Waiting 0.3s at 1.5 m/s eats 0.45m of stopping distance!
-        panic = flagged & (nearest < self.hard_stop_distance)
-        ready = (flagged & (self.threat_ticks >= self.threat_persist_ticks)) | panic
+        ready = flagged & (self.threat_ticks >= self.threat_persist_ticks)
         if not np.any(ready):
             return None
         # Cooldown: one evade may not re-fire every tick. Without it a single
@@ -1528,6 +1621,7 @@ class MissionAvoidanceNode(Node):
               (r < s.range_max) & (r <= self.lookahead))
         dz = (-math.sin(self.pitch) * np.cos(ang_body) +
               math.cos(self.pitch) * math.sin(self.roll) * np.sin(ang_body))
+        r = np.where(ok, r, 0.0)
         ok &= np.abs(r * dz) <= self.max_beam_z_offset
         if not np.any(ok):
             return []
@@ -1698,83 +1792,91 @@ class MissionAvoidanceNode(Node):
     #  Main state machine
     # ══════════════════════════════════════════════════════════════════════
 
-    def main_loop(self):
-        if not self.pose_ok:
-            return
+    def abort(self, reason):
+        self.phase = 'ABORTED'
+        self.get_logger().error(f'MISSION ABORTED — {reason}')
 
+    def supervisor_status(self, msg):
+        if msg.data == 'READY' or msg.data == 'ACTIVE' or msg.data.startswith('VETO '):
+            self.supervisor_seen = time.monotonic()
+        elif msg.data.startswith(('FAULT ', 'RELEASED ')) and self.phase not in (
+                'LANDING', 'DONE', 'ABORTED'):
+            self.abort(msg.data)
+
+    def control_tick(self):
+        # This heartbeat shares the control callback, not an unrelated timer.
+        self.heartbeat.publish(String(data=self.phase))
+        if self.phase not in ('LANDING', 'DONE', 'ABORTED'):
+            if time.monotonic() - self.supervisor_seen > 0.6:
+                if self.phase != 'WAIT_FCU':
+                    self.abort('Supervisor unavailable')
+                return
+        previous = self.phase
+        self.main_loop()
+        if self.phase != previous:
+            self.heartbeat.publish(String(data=self.phase))
+
+    def main_loop(self):
+        if self.phase in ('ABORTED', 'DONE'):
+            return
+        stale = self.stale_inputs()
         if self.phase == 'WAIT_FCU':
-            if self.state.connected:
-                self.get_logger().info('✅ FCU connected.')
+            if self.state.connected and not stale:
                 self.phase = 'SET_GUIDED'
+            return
+        if not self.state.connected or 'state' in stale:
+            self.abort('FCU unavailable')
+            return
+        if self.phase == 'LAND' and self.pending is not None and self.state.mode == 'LAND':
+            self.pending = None
+            self.phase = 'LANDING'
+        if self.phase not in ('SET_GUIDED', 'ARM', 'LANDING') and self.check_fcu_control():
+            return
+        if self.phase == 'ARM' and self.state.mode != 'GUIDED':
+            self.abort('GUIDED lost before takeoff')
+            return
+        if self.phase == 'HOLD' or (stale and self.phase != 'LANDING'):
+            if self.phase != 'HOLD':
+                if not self.state.armed:
+                    self.abort(f'Stale inputs before arming: {stale}')
+                    return
+                self.get_logger().error(f'SAFETY HOLD — stale inputs {stale}, operator required')
+                self.phase = 'HOLD'
+            self.send_velocity(0.0, 0.0, 0.0)
             return
 
         if self.phase == 'SET_GUIDED':
             if self.state.mode == 'GUIDED':
-                self.get_logger().info('✅ GUIDED mode active.')
+                self.pending = None
                 self.phase = 'ARM'
             else:
                 self._call(self.set_mode_cli, SetMode.Request(custom_mode='GUIDED'))
             return
-
         if self.phase == 'ARM':
-            # Wait for perception BEFORE arming, never after.
-            #
-            # This check used to sit in TAKEOFF, i.e. after the motors were
-            # already running. ArduPilot auto-disarms an armed-but-idle copter
-            # after ~10 s (DISARM_DELAY), so whenever the costmap took longer
-            # than that to activate, the sequence deadlocked: motors armed, FCU
-            # disarmed them, and the state machine sat in TAKEOFF logging
-            # "Waiting for the Nav2 costmap" forever at a dead aircraft. One run
-            # burned its entire 10-minute budget without leaving the ground.
-            #
-            # Arming is also simply the wrong thing to do before the drone can
-            # see: spinning props while blind buys nothing.
-            if not self.costmap_ok:
-                self._throttled('⏳ Waiting for the Nav2 costmap before arming...')
-                return
-            if not self.scan_ok:
-                self._throttled('⏳ Waiting for the LiDAR before arming...')
-                return
             if self.state.armed:
-                self.get_logger().info('✅ Armed.')
+                self.pending = None
                 self.phase = 'TAKEOFF'
             else:
                 self._call(self.arm_cli, CommandBool.Request(value=True))
             return
-
         if self.phase == 'TAKEOFF':
-            # If the FCU disarmed us while we were getting here, go back and
-            # re-arm rather than commanding takeoff into the void.
-            if not self.state.armed:
-                self.get_logger().warn('⚠️  Disarmed before takeoff — re-arming.')
-                self.phase = 'ARM'
-                return
-            self._call(self.takeoff_cli,
-                       CommandTOL.Request(altitude=float(self.cruise_alt)))
-            self.takeoff_time = self.now()
-            self.get_logger().info(f'🚀 Takeoff commanded to {self.cruise_alt:.1f} m.')
-            self.phase = 'CLIMB'
+            if self._call(self.takeoff_cli, CommandTOL.Request(altitude=float(self.cruise_alt))):
+                self.pending = None
+                self.takeoff_time = self.now()
+                self.phase = 'CLIMB'
+                self.get_logger().info('Takeoff acknowledged')
             return
-
         if self.phase == 'CLIMB':
-            reached = self.pos[2] >= self.cruise_alt * 0.9
-            timeout = self.now() - self.takeoff_time > self.takeoff_settle_s
-            if reached or timeout:
+            if self.now() - self.takeoff_time > self.takeoff_settle_s:
+                self.abort('Takeoff altitude timeout')
+                return
+            if self.pos[2] >= self.cruise_alt * 0.9:
                 self.mission_start = self.now()
                 self.breadcrumbs = [self.pos[:2].copy()]
                 self.get_logger().info('═══════════════════════════════════════════════')
                 self.get_logger().info(f'  ✈️  MISSION START — {len(self.waypoints)} waypoints')
                 self.get_logger().info('═══════════════════════════════════════════════')
                 self.phase = 'MISSION'
-            return
-
-        # The FCU can take the aircraft away from us at any moment — an EKF
-        # failsafe switches ArduPilot out of GUIDED into LAND, and the crash
-        # detector disarms. Without this guard the node happily kept streaming
-        # velocity setpoints and logging "CRUISE | ahead clear" for ~90 s after
-        # ArduPilot had already landed and disarmed a tumbling airframe. Never
-        # narrate a healthy flight over a vehicle that is no longer ours.
-        if self.phase in ('MISSION', 'RETRACE') and self.check_fcu_control():
             return
 
         if self.phase == 'MISSION':
@@ -1791,7 +1893,7 @@ class MissionAvoidanceNode(Node):
             # bearing to a point 4 m away swings wildly with each step. That
             # thrash — not the outbound flight, which always completed — is why
             # aborts clustered in the retrace.
-            while (self.retrace_index >= 0 and
+            while (self.retrace_index > 0 and
                    float(np.linalg.norm(self.pos[:2] -
                                         self.breadcrumbs[self.retrace_index]))
                    < self.retrace_lookahead):
@@ -1803,33 +1905,115 @@ class MissionAvoidanceNode(Node):
             self.run_leg(self.breadcrumbs[self.retrace_index], leg_kind='retrace')
             return
 
-        if self.phase == 'ABORTED':
-            # Control belongs to the FCU now (it is running its own failsafe).
-            # Stay quiet rather than fighting it with stale setpoints.
-            return
-
         if self.phase == 'LAND':
             self.send_velocity(0.0, 0.0, 0.0, 0.0)
-            self._call(self.land_cli, CommandTOL.Request(altitude=0.0))
+            if not self._call(self.land_cli, CommandTOL.Request(altitude=0.0)):
+                return
+            self.pending = None
             self.get_logger().info('🛬 Landing commanded.')
             self.phase = 'LANDING'
             return
 
         if self.phase == 'LANDING':
-            if not self.state.armed:
-                el = self.now() - self.mission_start if self.mission_start else 0.0
-                self.get_logger().info('═══════════════════════════════════════════════')
-                self.get_logger().info('  ✅ MISSION COMPLETE — landed and disarmed')
-                self.get_logger().info(f'  📏 Distance flown : {self.total_distance:.0f} m')
-                self.get_logger().info(f'  ⏱️  Duration       : {el:.0f} s')
-                self.get_logger().info(f'  🛡️  Obstacle dodges: {self.dodge_count}')
-                self.get_logger().info('═══════════════════════════════════════════════')
-                self.phase = 'DONE'
+            if self.state.armed:
+                if self.landing_check is not None:
+                    self.abort('Rearmed during landing verification')
+                return
+            # FCU state and pose arrive independently. Require a newer
+            # pose after LAND disarm, without issuing any motion commands.
+            if self.state.mode != 'LAND':
+                self.abort('Unexpected disarm outside LAND')
+                return
+            if self.landing_check is None:
+                self.landing_check = (time.monotonic(), self.stamps.get('pose', -1))
+                return
+            started, prior = self.landing_check
+            z = self.pos[2] if self.pos is not None else math.nan
+            if time.monotonic() - started >= 2.0:
+                self.abort(f'Landing verification timeout z={z:.3f} stale={stale}')
+                return
+            if 'pose' in stale or self.stamps.get('pose', -1) <= prior:
+                return
+            if not math.isfinite(z) or abs(z) > 0.5:
+                self.abort(f'Disarm above ground or invalid pose z={z:.3f}')
+                return
+            el = self.now() - self.mission_start if self.mission_start else 0.0
+            self.get_logger().info('═══════════════════════════════════════════════')
+            self.get_logger().info('  ✅ MISSION COMPLETE — landed and disarmed')
+            self.get_logger().info(f'  📏 Distance flown : {self.total_distance:.0f} m')
+            self.get_logger().info(f'  ⏱️  Duration       : {el:.0f} s')
+            self.get_logger().info(f'  🛡️  Obstacle dodges: {self.dodge_count}')
+            self.get_logger().info('═══════════════════════════════════════════════')
+            self.phase = 'DONE'
             return
 
     # ══════════════════════════════════════════════════════════════════════
     #  One navigation tick toward a single target
     # ══════════════════════════════════════════════════════════════════════
+
+    def update_closing_margin(self, stamp, raw):
+        """Extend the retreat trigger for measured approach outside own motion."""
+        if self.range_history and stamp <= self.range_history[-1][0]:
+            return
+        while self.range_history and stamp - self.range_history[0][0] > 0.25:
+            self.range_history.popleft()
+        self.closing_margin.fill(0.)
+        if self.range_history and stamp - self.range_history[0][0] >= 0.15:
+            then, old = self.range_history[0]
+            # Compare with the closest adjacent old ray to reject edge jitter.
+            prev = np.minimum.reduce((old, np.roll(old, 1), np.roll(old, -1)))
+            valid = np.isfinite(prev) & np.isfinite(raw)
+            angles = -math.pi + (np.arange(self.nbins) + 0.5) * 2 * math.pi / self.nbins
+            own = self.vel_enu[0]*np.cos(angles) + self.vel_enu[1]*np.sin(angles)
+            closing = np.zeros_like(raw)
+            closing[valid] = (prev[valid] - raw[valid]) / (stamp - then)
+            moving = valid & (closing - own > self.track_min_speed)
+            self.closing_margin[moving] = self.closing_lead * np.clip(closing[moving], 0., 1.)
+        self.range_history.append((stamp, raw.copy()))
+
+    def proximity_response(self, nearest, blocked):
+        course = (math.atan2(self.vel_enu[1], self.vel_enu[0])
+                  if np.linalg.norm(self.vel_enu) > 0.2 else self.last_heading or 0.0)
+        angles = -math.pi + (np.arange(self.nbins) + 0.5) * 2 * math.pi / self.nbins
+        ahead = np.cos(angles - course) > math.cos(math.radians(self.backoff_arc))
+        # Protect all directions during an encounter, including broadside.
+        if not self.braking and self.backoff_dir is None:
+            active = ahead | (nearest <= self.hard_stop_distance) | (self.closing_margin > 0)
+            nearest = np.where(active, nearest, np.inf)
+        # Never let a prediction mask a closer hard-stop observation.
+        b = int(np.argmin(nearest))
+        if nearest[b] > self.hard_stop_distance:
+            b = int(np.argmin(nearest - self.closing_margin))
+        distance = nearest[b]
+        limit = self.backoff_range + self.closing_margin[b]
+        if self.backoff_dir is not None:
+            limit += self.backoff_release_margin
+        if distance >= limit:
+            self.backoff_dir = None
+            return False
+
+        width = 2 * math.pi / self.nbins
+        toward = -math.pi + (b + 0.5) * width
+        want = wrap_pi(toward + math.pi)
+        # A wall behind the aircraft can block the exact opposite bearing.
+        # Keep a previously selected corridor only while it remains safe.
+        inset = max(1, self.min_valley_bins // 2)
+        candidates = []
+        for i, angle in enumerate(angles):
+            if abs(wrap_pi(angle - want)) > math.radians(75):
+                continue
+            if not any(blocked[j % self.nbins] for j in range(i-inset, i+inset+1)):
+                candidates.append(angle)
+        clear = bool(candidates)
+        preferred = self.backoff_dir if self.backoff_dir is not None else want
+        away = min(candidates, key=lambda a: abs(wrap_pi(a - preferred)), default=want)
+        self.backoff_dir = away if clear else None
+        speed = self.backoff_speed if clear else 0.0
+        self.status = 'BACK-OFF' if clear else 'PROXIMITY-HOLD'
+        self._throttled(f'{self.status} — {distance:.2f} m, lead {self.closing_margin[b]:.2f} m',
+                        2.0, key='backoff')
+        self.send_velocity(math.cos(away)*speed, math.sin(away)*speed, self.climb_vz())
+        return True
 
     def run_leg(self, target, leg_kind):
         tx, ty = float(target[0]), float(target[1])
@@ -1847,7 +2031,8 @@ class MissionAvoidanceNode(Node):
         # obstacle's inflation, where no amount of patience will close the last
         # metre. After final_approach_timeout_s the tolerance reopens to
         # wp_radius so precision can never turn into a livelock.
-        radius = self.wp_radius
+        home = leg_kind == 'retrace' and self.retrace_index == 0
+        radius = self.home_radius if home else self.wp_radius
         final = (leg_kind == 'wp' and self.wp_index == len(self.waypoints) - 1)
         if final and dist < self.wp_radius:
             if self.final_approach_since is None:
@@ -1862,9 +2047,6 @@ class MissionAvoidanceNode(Node):
                     f'  🎯 Final approach timed out at {dist:.2f} m — '
                     f'accepting {self.wp_radius:.1f} m tolerance.', 10.0,
                     key='final_approach')
-        if dist < radius:
-            self.advance(leg_kind, miss=dist)
-            return
 
         goal_bearing = math.atan2(dy, dx)
 
@@ -1880,7 +2062,11 @@ class MissionAvoidanceNode(Node):
 
         # ── Perceive ──────────────────────────────────────────────────────
         blocked, nearest = self.build_histogram()
-        heading, mode = self.choose_heading(goal_bearing, blocked, nearest)
+        if home and self.home_corridor_clear(math.atan2(dy, dx), dist, nearest):
+            goal_bearing = heading = math.atan2(dy, dx)
+            mode = 'clear'
+        else:
+            heading, mode = self.choose_heading(goal_bearing, blocked, nearest)
 
         # Time-to-contact is evaluated HERE, ahead of the trap and terrain
         # reflexes, because both of those can command ZERO lateral velocity
@@ -1898,7 +2084,10 @@ class MissionAvoidanceNode(Node):
         #
         # A moving obstacle is never terrain. When something is closing, the
         # answer is to get out of its way.
-        threat = self.imminent_collision(nearest)
+        fresh_scan = self.scan is not self.processed_scan
+        threat = None
+        if fresh_scan or np.min(nearest) <= self.hard_stop_distance:
+            threat = self.imminent_collision(nearest)
 
         # PREDICTIVE LAYER — strictly additive (enable_prediction, default off).
         #
@@ -1908,90 +2097,44 @@ class MissionAvoidanceNode(Node):
         # is blind to by construction — an obstacle whose closing rate looks
         # ordinary because it is crossing rather than approaching, which is the
         # geometry of every dynamic block on this course.
-        self.update_tracks()
+        if fresh_scan:
+            self.processed_scan = self.scan
+            self.update_tracks()
         if threat is None:
             threat = self.predict_threat()
             if threat is not None:
-                # Throttled, not gated on `braking`. The first version tested
-                # `not self.braking` on the assumption that the flag stays set
-                # for the whole encounter — it does not. The RESUME branch
-                # below clears it on any tick the histogram reads 'clear',
-                # which for crossing traffic is most of them, so the guard
-                # reset constantly and one 279 m flight logged this 86 times.
                 self._throttled(
                     f'  🔮 PREDICTED INTERCEPT — {threat[1]:.1f} m at '
                     f'{math.degrees(threat[0]):.0f}°, CPA in {threat[2]:.1f} s',
                     2.0, key='predict')
 
-        # ── Proximity back-off: outranks EVERY other state ────────────────
-        #
-        # Five separate flights ended the same way. The logs differ in which
-        # state was active — TRAPPED 360, TERRAIN-CLIMB, AVOIDING — but the
-        # last two lines are always the same shape:
-        #
-        #     WP6/6 | 18.5 m to go | alt 3.9 m | ahead 0.8m | AVOIDING
-        #     roll 17.9 -> 66.2 -> 95.9 deg, az -> 0.00   (disarmed, falling)
-        #
-        # Something was 0.8 m away and the drone was still commanding motion.
-        # Every higher-level behaviour here — trap squeeze, terrain climb,
-        # boundary follow, brake sidestep — can command a velocity that closes
-        # the last metre, because each one is reasoning about where to GO. None
-        # of them is responsible for simply not touching anything.
-        #
-        # This is that responsibility, and it is placed first so nothing can
-        # override it: inside backoff_range, drive directly away from the
-        # nearest return and do nothing else. It cannot deadlock, because
-        # retreating always increases the distance that triggered it.
-        # Only what we are MOVING TOWARD can be hit. The first version of
-        # this retreated from the nearest return in any direction, which in a
-        # 7 m street under a 2 m inflation radius meant retreating from walls
-        # it was harmlessly passing abeam: 69 back-offs in 11 minutes and the
-        # drone livelocked between 21 and 26 m from WP6, never closing. A
-        # guard that stops the drone touching things must not also stop it
-        # flying down corridors.
-        if np.any(np.isfinite(nearest)):
-            bin_w = 2.0 * math.pi / self.nbins
-            bearings = -math.pi + (np.arange(self.nbins) + 0.5) * bin_w
-            speed_now = float(np.linalg.norm(self.vel_enu[:2]))
-            if speed_now > 0.2:
-                course = math.atan2(float(self.vel_enu[1]), float(self.vel_enu[0]))
-            elif self.last_heading is not None:
-                course = self.last_heading
-            else:
-                course = 0.0
-            ahead = np.array([abs(wrap_pi(b - course)) for b in bearings]) \
-                < math.radians(self.backoff_arc)
-            cand = np.where(ahead & np.isfinite(nearest), nearest, np.inf)
-            b_min = int(np.argmin(cand))
-            d_min = float(cand[b_min])
-            # HYSTERESIS on the exit: once retreating, the drone must open a
-            # real gap before the reflex lets go, or it chatters in and out of
-            # back-off at the boundary and each transition is a velocity step.
-            trigger = self.backoff_range
-            if self.backoff_dir is not None:
-                trigger += self.backoff_release_margin
-            if d_min < trigger:
-                bin_w = 2.0 * math.pi / self.nbins
-                toward = wrap_pi(-math.pi + (b_min + 0.5) * bin_w)
-                want = wrap_pi(toward + math.pi)
-                away, held = self.committed_bearing('backoff', want)
-                self.backoff_dir = away
-                self.status = 'BACK-OFF'
-                self._throttled(
-                    f'  🚨 BACK-OFF — {d_min:.2f} m at '
-                    f'{math.degrees(toward):.0f}°, retreating along '
-                    f'{math.degrees(away):.0f}° (held {held:.1f} s)',
-                    2.0, key='backoff')
-                self.send_velocity(math.cos(away) * self.backoff_speed,
-                                   math.sin(away) * self.backoff_speed,
-                                   self.climb_vz(), 0.0)
-                return
-            self.release_bearing('backoff')
-            self.backoff_dir = None
+        if threat is not None:
+            bearing, distance, ttc = threat
+            if not self.braking:
+                self.dodge_count += 1
+                self.get_logger().warn(
+                    f'EMERGENCY BRAKE — {distance:.2f} m at '
+                    f'{math.degrees(bearing):.0f}°, TTC {ttc:.2f} s')
+            self.braking = True
+            self.brake_until = self.now() + self.brake_hold_s
 
-        # ── Resting on something ──────────────────────────────────────────
-        # Checked before any other reflex, because none of them are meaningful
-        # while the airframe is in contact with a surface.
+        # A moving object can hit even a stationary drone. Only retreat if
+        # the proposed bearing still opens the gap and has a clear corridor.
+        if self.proximity_response(nearest, blocked):
+            return
+        if self.braking:
+            moving = np.linalg.norm(self.vel_enu) > self.brake_stop_speed
+            if moving or self.now() < self.brake_until or not fresh_scan:
+                self.status = 'EMERGENCY-BRAKE' if moving else 'BRAKE-HOLD'
+                self.send_velocity(0.0, 0.0, self.climb_vz())
+                return
+            self.braking = False
+            self.get_logger().info('Brake released after sustained clearance.')
+
+        if dist < radius:
+            self.advance(leg_kind, miss=dist)
+            return
+
         if self.check_contact():
             self.status = 'CONTACT-ESCAPE'
             room = np.where(np.isfinite(nearest), nearest, self.lookahead)
@@ -2199,95 +2342,6 @@ class MissionAvoidanceNode(Node):
             return
         self.terrain_logged = False
 
-        # ── Dynamic obstacle: EMERGENCY BRAKE, then look for space ────────
-        #
-        # The previous reflex drove AWAY from the threat at speed. Every firing
-        # was an instantaneous velocity reversal, and with the guard made more
-        # sensitive it fired 68 times against 10 genuine steering decisions in
-        # one flight — straight back into "Vibration compensation ON",
-        # "EKF Failsafe: changed to Land Mode", crash-disarm.
-        #
-        # Braking is a far gentler input than reversing: commanding zero
-        # horizontal velocity lets ArduPilot decelerate on its own smoothly,
-        # instead of demanding thrust in the opposite direction. It is also the
-        # correct behaviour. A moving obstacle crossing the route does not need
-        # to be outrun — it needs to be waited out, or stepped around once the
-        # drone is stationary enough to pick a gap deliberately.
-        #
-        #   1. BRAKE     kill forward motion, hold altitude
-        #   2. ASSESS    stopped, and the way to the waypoint is still covered?
-        #                look for a clear corridor
-        #   3. SIDESTEP  ease into that corridor at min_speed
-        #      or HOLD   nothing open yet — wait for the obstacle to pass
-        #   4. RESUME    the moment the path to the waypoint clears
-        if threat is not None:
-            t_bearing, t_dist, t_ttc = threat
-            if not self.braking:
-                self.braking = True
-                self.dodge_count += 1
-                self.get_logger().warn(
-                    f'  🛑 EMERGENCY BRAKE — obstacle {t_dist:.1f} m at '
-                    f'{math.degrees(t_bearing):.0f}°, impact in {t_ttc:.1f} s')
-            # Keep braking for a while after the last detection, so a single
-            # crossing obstacle does not cause stop/go stuttering.
-            self.brake_until = self.now() + self.brake_hold_s
-
-        if self.now() < self.brake_until:
-            speed_now = float(np.linalg.norm(self.vel_enu))
-
-            # 1. BRAKE — still carrying momentum.
-            if speed_now > self.brake_stop_speed:
-                self.status = 'EMERGENCY-BRAKE'
-                self.send_velocity(0.0, 0.0, self.climb_vz(), 0.0)
-                return
-
-            # 4. RESUME — the route opened up while we were stopped.
-            #
-            # THIS CANCELLATION LOOKS WRONG AND IS LOAD-BEARING. `mode` is the
-            # VFH verdict about the GOAL BEARING, so a block crossing abeam
-            # leaves it clear and the window is cancelled a tick after it
-            # opens — which does make brake_hold_s a lie, and costs 123
-            # cancellations, 144 brakes and 18 no-progress replans over a
-            # 279 m flight.
-            #
-            # It was fixed on 2026-08-29 by making the window uncancellable.
-            # Every targeted metric improved — cancellations to 0, brakes to
-            # 54, dodges 120 -> 74 — and the aircraft was lost twice, once on
-            # the retrace and once at WP1, against one clean 279 m mission
-            # plus retrace on this code.
-            #
-            # The reason is that the dynamic blocks run at 1.0 m/s and cruise
-            # is 0.8. Holding the drone stopped or creeping at min_speed for
-            # brake_hold_s after every detection removes the only thing that
-            # can actually open a gap. The second failure is unambiguous: the
-            # threat sat at 161-163 deg — BEHIND — closing 6.2 -> 3.9 -> 1.8 m
-            # while the state machine crept away at 0.4 m/s from something
-            # overtaking at 1.0.
-            #
-            # Braking is the right answer to a crossing obstacle and the wrong
-            # answer to a pursuing one, and this code cannot tell them apart.
-            # Cancelling on a clear goal bearing is semantically incoherent but
-            # operationally returns the speed that constitutes the escape. Do
-            # not "fix" this without a response that keeps the drone fast.
-            if mode == 'clear':
-                self.brake_until = 0.0
-                self.braking = False
-                self.get_logger().info('  ✅ Path clear again — resuming.')
-            else:
-                # 2/3. ASSESS then SIDESTEP, or HOLD if nothing is open.
-                if heading is not None:
-                    self.status = 'BRAKE-SIDESTEP'
-                    self.send_velocity(math.cos(heading) * self.min_speed,
-                                       math.sin(heading) * self.min_speed,
-                                       self.climb_vz(), 0.0)
-                else:
-                    self.status = 'BRAKE-HOLD'
-                    self.send_velocity(0.0, 0.0, self.climb_vz(), 0.0)
-                return
-        else:
-            self.braking = False
-
-        # ── Normal steering ───────────────────────────────────────────────
         if mode == 'dodge':
             if not self.was_avoiding:
                 self.dodge_count += 1
@@ -2405,7 +2459,7 @@ class MissionAvoidanceNode(Node):
         # lifted. min_speed exists so the drone never stalls while travelling;
         # applied to the last metre it guarantees an overshoot, because 0.8 m/s
         # carries the drone straight through a 1 m ball between ticks.
-        if final and dist < self.wp_radius:
+        if (home or final) and dist < self.wp_radius:
             speed = min(speed, max(self.final_approach_speed, dist * 0.5))
 
         self.send_velocity(math.cos(heading) * speed,
@@ -2780,14 +2834,12 @@ class MissionAvoidanceNode(Node):
             self.get_logger().error('     Usually an ArduPilot crash-detect or a')
             self.get_logger().error('     failsafe. Check /mavros/statustext/recv.')
             self.get_logger().error('═══════════════════════════════════════════════')
-            self.send_velocity(0.0, 0.0, 0.0, 0.0)
             self.phase = 'ABORTED'
             return True
         if self.state.mode != 'GUIDED':
             self.get_logger().error(
                 f'⛔ FCU left GUIDED (now {self.state.mode!r}) — the autopilot has '
                 f'taken control (EKF/battery/RC failsafe). Aborting mission.')
-            self.send_velocity(0.0, 0.0, 0.0, 0.0)
             self.phase = 'ABORTED'
             return True
         return False
@@ -2854,20 +2906,35 @@ class MissionAvoidanceNode(Node):
         msg.linear.y = float(self.cmd[1])
         msg.linear.z = float(self.cmd[2])
         msg.angular.z = float(yaw_rate)
-        self.vel_pub.publish(msg)
+        proposal = TwistStamped()
+        proposal.header.stamp = self.get_clock().now().to_msg()
+        proposal.header.frame_id = 'odom'
+        proposal.twist = msg
+        self.vel_pub.publish(proposal)
 
     def commanded_speed(self) -> float:
         """Horizontal speed we are currently ASKING for (post-slew)."""
         return float(np.linalg.norm(self.cmd[:2]))
 
     def _call(self, client, request):
-        if not client.service_is_ready():
-            return
-        client.call_async(request)
-
-    # ══════════════════════════════════════════════════════════════════════
-    #  Logging & RViz visualisation
-    # ══════════════════════════════════════════════════════════════════════
+        """Issue once per phase. ARM and mode additionally require observed state."""
+        if self.pending is None:
+            if not client.service_is_ready():
+                self.abort(f'{self.phase} service unavailable')
+                return False
+            self.pending = (client.call_async(request), self.now())
+        future, started = self.pending
+        if self.now() - started > 5.0:
+            self.abort(f'{self.phase} acknowledgement timeout')
+        elif future.done():
+            if future.cancelled() or future.exception() is not None:
+                self.abort(f'{self.phase} service failed')
+            else:
+                result = future.result()
+                if getattr(result, 'success', getattr(result, 'mode_sent', False)):
+                    return True
+                self.abort(f'{self.phase} rejected')
+        return False
 
     def _throttled(self, text, period=2.0, key=None):
         """Rate-limited log line.
@@ -3021,9 +3088,13 @@ def main(args=None):
     executor.add_node(node)
     try:
         executor.spin()
-    except KeyboardInterrupt:
-        node.get_logger().info('Interrupted — holding position.')
-        node.send_velocity(0.0, 0.0, 0.0, 0.0)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    except rclpy_implementation.RCLError:
+        # Humble can invalidate the wait set between executor iterations.
+        # Never swallow an executor fault while the ROS context is live.
+        if rclpy.ok():
+            raise
     finally:
         executor.shutdown()
         node.destroy_node()

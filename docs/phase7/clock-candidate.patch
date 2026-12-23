@@ -1,0 +1,60 @@
+diff --git a/src/drone_autonomy/config/gazebo_clock.yaml b/src/drone_autonomy/config/gazebo_clock.yaml
+new file mode 100644
+index 0000000..ceff5b9
+--- /dev/null
++++ b/src/drone_autonomy/config/gazebo_clock.yaml
+@@ -0,0 +1,3 @@
++gazebo:
++  ros__parameters:
++    publish_rate: 100.0
+diff --git a/src/drone_autonomy/drone_autonomy/safety_supervisor.py b/src/drone_autonomy/drone_autonomy/safety_supervisor.py
+index 74cb72c..21ba0e5 100644
+--- a/src/drone_autonomy/drone_autonomy/safety_supervisor.py
++++ b/src/drone_autonomy/drone_autonomy/safety_supervisor.py
+@@ -357,7 +357,12 @@ class SafetySupervisor(Node):
+ 
+         # Check for frozen timestamps
+         current_stamp = stamp(msg)
+-        if self.started and not -.10 <= (self.ros_ns()-current_stamp)*1e-9 <= self.scan_deadline:
++        now_ns = self.ros_ns()
++        age_s = (now_ns-current_stamp)*1e-9
++        if self.started and not -.10 <= age_s <= self.scan_deadline:
++            self.get_logger().error(
++                f'Scan rejected age_s={age_s:.9f} clock_ns={now_ns} scan_ns={current_stamp}',
++                throttle_duration_sec=1.0)
+             self.trip('scan time')
+             return
+         if current_stamp <= self.prev_scan_stamp:
+diff --git a/src/drone_autonomy/launch/sim_launch.py b/src/drone_autonomy/launch/sim_launch.py
+index 1745ae3..6062920 100644
+--- a/src/drone_autonomy/launch/sim_launch.py
++++ b/src/drone_autonomy/launch/sim_launch.py
+@@ -75,6 +75,8 @@ def generate_launch_description():
+             'gui': LaunchConfiguration('gui'),
+             'init': 'true',
+             'factory': 'true',
++            # Keep simulated time updates well inside the 100 ms future-scan gate.
++            'params_file': os.path.join(pkg_share, 'config', 'gazebo_clock.yaml'),
+         }.items())
+ 
+     # ── MAVROS ────────────────────────────────────────────────────────────
+diff --git a/src/drone_autonomy/test/test_supervisor.py b/src/drone_autonomy/test/test_supervisor.py
+index 6f7c6d7..65c7c98 100644
+--- a/src/drone_autonomy/test/test_supervisor.py
++++ b/src/drone_autonomy/test/test_supervisor.py
+@@ -245,3 +245,15 @@ def test_supervisor_loss_stops_mission():
+     finally:
+         mission.destroy_node()
+         rclpy.shutdown()
++
++
++@pytest.mark.parametrize('age_ns,expected', [
++    (-100000001, True), (-100000000, False), (-10000000, False),
++    (190000000, False), (190000001, True)])
++def test_timestamp_boundary(gate, age_ns, expected):
++    msg = observation()
++    gate.ros_ns.return_value = 11_000_000_000
++    msg.header.stamp.sec, msg.header.stamp.nanosec = divmod(
++        gate.ros_ns() - age_ns, 10**9)
++    gate.on_scan(msg)
++    assert (gate.health() == 'FAULT scan time') == expected

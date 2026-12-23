@@ -1,0 +1,902 @@
+[
+ {
+  "case": "test_triplet[case000]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case001]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case002]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case003]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case004]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case005]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case006]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case007]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case008]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case009]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case010]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case011]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case012]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case013]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case014]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case015]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case016]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case017]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case018]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case019]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case020]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case021]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case022]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case023]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case024]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case025]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case026]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case027]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case028]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case029]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case030]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case031]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case032]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case033]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case034]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case035]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case036]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case037]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case038]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case039]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case040]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case041]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case042]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case043]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case044]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case045]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case046]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case047]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case048]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case049]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case050]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case051]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case052]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case053]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case054]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case055]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case056]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case057]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case058]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case059]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case060]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case061]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case062]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case063]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case064]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case065]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case066]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case067]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case068]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case069]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case070]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case071]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case072]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case073]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case074]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case075]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case076]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case077]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case078]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case079]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case080]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case081]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case082]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case083]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case084]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case085]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case086]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case087]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case088]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case089]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case090]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case091]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case092]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case093]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case094]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case095]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-6.123233995736766e-17,-1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case096]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "6.123233995736766e-17,1.0,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case097]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case098]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ },
+ {
+  "case": "test_triplet[case099]",
+  "passed": true,
+  "fields": {
+   "legacy": "0.0,0.0,0.0",
+   "hold": "0.0,0.0,0.0",
+   "full": "-1.0,6.123233995736766e-17,0.0"
+  }
+ }
+]

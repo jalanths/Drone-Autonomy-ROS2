@@ -1,0 +1,744 @@
+{
+ "unit": [
+  {
+   "case": "test_first_scan_hard_stop[0.71]",
+   "passed": true
+  },
+  {
+   "case": "test_first_scan_hard_stop[0.95]",
+   "passed": true
+  },
+  {
+   "case": "test_first_scan_hard_stop[1.0]",
+   "passed": true
+  },
+  {
+   "case": "test_retreat_corridor",
+   "passed": true
+  },
+  {
+   "case": "test_clear_goal_cannot_cancel_active_brake",
+   "passed": true
+  },
+  {
+   "case": "test_stale_input[scan]",
+   "passed": true
+  },
+  {
+   "case": "test_stale_input[pose]",
+   "passed": true
+  },
+  {
+   "case": "test_stale_input[costmap]",
+   "passed": true
+  },
+  {
+   "case": "test_stale_input[state]",
+   "passed": true
+  },
+  {
+   "case": "test_frozen_and_corrupt_scan",
+   "passed": true
+  },
+  {
+   "case": "test_no_rearm",
+   "passed": true
+  },
+  {
+   "case": "test_takeoff_timeout",
+   "passed": true
+  },
+  {
+   "case": "test_rejected_takeoff",
+   "passed": true
+  },
+  {
+   "case": "test_home_is_not_an_intermediate_breadcrumb",
+   "passed": true
+  },
+  {
+   "case": "test_mode_change_silences_controller[TAKEOFF]",
+   "passed": true
+  },
+  {
+   "case": "test_mode_change_silences_controller[CLIMB]",
+   "passed": true
+  },
+  {
+   "case": "test_mode_change_silences_controller[MISSION]",
+   "passed": true
+  },
+  {
+   "case": "test_mode_change_silences_controller[RETRACE]",
+   "passed": true
+  },
+  {
+   "case": "test_mode_change_silences_controller[HOLD]",
+   "passed": true
+  },
+  {
+   "case": "test_mode_change_silences_controller[LAND]",
+   "passed": true
+  },
+  {
+   "case": "test_unavailable_takeoff",
+   "passed": true
+  },
+  {
+   "case": "test_successful_takeoff_needs_height",
+   "passed": true
+  },
+  {
+   "case": "test_airborne_disarm_cannot_finish_landing",
+   "passed": true
+  },
+  {
+   "case": "test_landing_mode_confirmation_can_precede_service_response",
+   "passed": true
+  },
+  {
+   "case": "test_home_does_not_override_immediate_danger",
+   "passed": true
+  },
+  {
+   "case": "test_early_broadside_retreat",
+   "passed": true
+  },
+  {
+   "case": "test_own_motion_and_stale_observations_cannot_create_lead",
+   "passed": true
+  },
+  {
+   "case": "test_nearer_panic_has_priority_over_early_retreat",
+   "passed": true
+  },
+  {
+   "case": "test_finite_home_approach[0.0]",
+   "passed": true
+  },
+  {
+   "case": "test_finite_home_approach[3.1405926535897932]",
+   "passed": true
+  },
+  {
+   "case": "test_finite_home_approach[-3.1405926535897932]",
+   "passed": true
+  },
+  {
+   "case": "test_disarm_needs_new_ground_sample",
+   "passed": true
+  },
+  {
+   "case": "test_disarm_fails_closed[timeout]",
+   "passed": true
+  },
+  {
+   "case": "test_disarm_fails_closed[high]",
+   "passed": true
+  },
+  {
+   "case": "test_disarm_fails_closed[invalid]",
+   "passed": true
+  },
+  {
+   "case": "test_disarm_fails_closed[rearmed]",
+   "passed": true
+  },
+  {
+   "case": "test_head_on_collision",
+   "passed": true
+  },
+  {
+   "case": "test_crossing_clear",
+   "passed": true
+  },
+  {
+   "case": "test_receding",
+   "passed": true
+  },
+  {
+   "case": "test_stationary",
+   "passed": true
+  },
+  {
+   "case": "test_track_creation_and_update",
+   "passed": true
+  },
+  {
+   "case": "test_predicted_threat_head_on",
+   "passed": true
+  },
+  {
+   "case": "test_predicted_threat_crossing_clear",
+   "passed": true
+  },
+  {
+   "case": "test_unconfirmed_track_ignored",
+   "passed": true
+  },
+  {
+   "case": "test_slow_track_ignored",
+   "passed": true
+  },
+  {
+   "case": "test_initializing_to_normal",
+   "passed": true
+  },
+  {
+   "case": "test_normal_to_caution_on_elevated_risk",
+   "passed": true
+  },
+  {
+   "case": "test_normal_to_braking_on_critical_risk",
+   "passed": true
+  },
+  {
+   "case": "test_braking_to_hold_when_stopped",
+   "passed": true
+  },
+  {
+   "case": "test_hold_to_normal_on_sustained_clearance",
+   "passed": true
+  },
+  {
+   "case": "test_hold_extends_on_new_threat",
+   "passed": true
+  },
+  {
+   "case": "test_handover_requested_transitions",
+   "passed": true
+  },
+  {
+   "case": "test_handover_timeout_goes_failsafe",
+   "passed": true
+  },
+  {
+   "case": "test_takeover_request_received",
+   "passed": true
+  },
+  {
+   "case": "test_acknowledgement_received",
+   "passed": true
+  },
+  {
+   "case": "test_resume_request",
+   "passed": true
+  },
+  {
+   "case": "test_no_spurious_takeover",
+   "passed": true
+  },
+  {
+   "case": "test_frozen_scan_detected",
+   "passed": true
+  },
+  {
+   "case": "test_corrupt_scan_rejected",
+   "passed": true
+  },
+  {
+   "case": "test_pose_validation",
+   "passed": true
+  },
+  {
+   "case": "test_costmap_validation",
+   "passed": true
+  },
+  {
+   "case": "test_safe_command_forwarded",
+   "passed": true
+  },
+  {
+   "case": "test_unsafe_command_rejected",
+   "passed": true
+  },
+  {
+   "case": "test_ceiling_limit_enforced",
+   "passed": true
+  },
+  {
+   "case": "test_command_limits_enforced",
+   "passed": true
+  },
+  {
+   "case": "test_mission_heartbeat_monitored",
+   "passed": true
+  },
+  {
+   "case": "test_phase_regression_detected",
+   "passed": true
+  },
+  {
+   "case": "test_authority_loss_detected",
+   "passed": true
+  },
+  {
+   "case": "test_odom_cluster_after_vehicle_motion",
+   "passed": true
+  },
+  {
+   "case": "test_earliest_crossing_first",
+   "passed": true
+  },
+  {
+   "case": "test_retrace_hover_would_be_hit",
+   "passed": true
+  },
+  {
+   "case": "test_blocked_escape_and_timeout",
+   "passed": true
+  },
+  {
+   "case": "test_static_or_receding_no_escape[0.0]",
+   "passed": true
+  },
+  {
+   "case": "test_static_or_receding_no_escape[1.0]",
+   "passed": true
+  },
+  {
+   "case": "test_close_range_retreat",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_command_cannot_confirm_track",
+   "passed": true
+  },
+  {
+   "case": "test_outbound_hover_is_protected",
+   "passed": true
+  },
+  {
+   "case": "test_surface_motion_with_pose_delay_and_occlusion[False]",
+   "passed": true
+  },
+  {
+   "case": "test_surface_motion_with_pose_delay_and_occlusion[True]",
+   "passed": true
+  },
+  {
+   "case": "test_lost_surface_cancels_locked_heading",
+   "passed": true
+  },
+  {
+   "case": "test_fresh_stop_or_reverse_cancels_escape[0.0]",
+   "passed": true
+  },
+  {
+   "case": "test_fresh_stop_or_reverse_cancels_escape[1.0]",
+   "passed": true
+  },
+  {
+   "case": "test_replaced_track_cannot_hold_escape",
+   "passed": true
+  },
+  {
+   "case": "test_corridor_checks_rear_and_both_sides",
+   "passed": true
+  },
+  {
+   "case": "test_competing_track_enters_escape_route",
+   "passed": true
+  },
+  {
+   "case": "test_obstacle_appears_on_committed_side",
+   "passed": true
+  },
+  {
+   "case": "test_wall_and_closing_face_do_not_merge",
+   "passed": true
+  },
+  {
+   "case": "test_confirmed_plane_one_edge_blocked[-1.8]",
+   "passed": true
+  },
+  {
+   "case": "test_confirmed_plane_one_edge_blocked[1.8]",
+   "passed": true
+  },
+  {
+   "case": "test_mode_without_receiver_never_confirms",
+   "passed": true
+  },
+  {
+   "case": "test_ack_timeout_locks_out_late_mode",
+   "passed": true
+  },
+  {
+   "case": "test_pending_request_inhibits_proposals",
+   "passed": true
+  },
+  {
+   "case": "test_curved_surface_requires_persistence_at_range[3-4.0-False]",
+   "passed": true
+  },
+  {
+   "case": "test_curved_surface_requires_persistence_at_range[8-4.0-True]",
+   "passed": true
+  },
+  {
+   "case": "test_curved_surface_requires_persistence_at_range[3-2.0-True]",
+   "passed": true
+  },
+  {
+   "case": "test_side_returns_do_not_hide_supported_moving_face",
+   "passed": true
+  },
+  {
+   "case": "test_wide_front_after_discrete_motion",
+   "passed": true
+  },
+  {
+   "case": "test_edge_completion_requires_current_support_and_clear_path",
+   "passed": true
+  },
+  {
+   "case": "test_visible_edge_opens_both_corner_gaps",
+   "passed": true
+  },
+  {
+   "case": "test_plane_jump_rejects_tangential_or_rotated_surfaces",
+   "passed": true
+  },
+  {
+   "case": "test_clear_corner_opens_range_during_velocity_lag",
+   "passed": true
+  },
+  {
+   "case": "test_static_surface_partial_visibility",
+   "passed": true
+  },
+  {
+   "case": "test_crossing_retains_sidestep",
+   "passed": true
+  },
+  {
+   "case": "test_loss_cancels_escape_and_expires",
+   "passed": true
+  },
+  {
+   "case": "test_disagreement",
+   "passed": true
+  },
+  {
+   "case": "test_duplicate_and_regressed_samples",
+   "passed": true
+  },
+  {
+   "case": "test_pose_interpolation_at_yaw_wrap",
+   "passed": true
+  },
+  {
+   "case": "test_canopy_cross_section_is_not_planar_motion",
+   "passed": true
+  },
+  {
+   "case": "test_pitch_projects_laser_height",
+   "passed": true
+  },
+  {
+   "case": "test_fresh_scans_cancel_after_stop_or_reversal[False]",
+   "passed": true
+  },
+  {
+   "case": "test_fresh_scans_cancel_after_stop_or_reversal[True]",
+   "passed": true
+  },
+  {
+   "case": "test_empty_scan_cancels_face",
+   "passed": true
+  },
+  {
+   "case": "test_interrupted_face_requires_new_aligned_scan",
+   "passed": true
+  },
+  {
+   "case": "test_reassociate_after_short_fusion_gap",
+   "passed": true
+  },
+  {
+   "case": "test_straight_retreat_requires_fresh_bounded_face",
+   "passed": true
+  },
+  {
+   "case": "test_deadlines_are_latched[scan]",
+   "passed": true
+  },
+  {
+   "case": "test_deadlines_are_latched[pose]",
+   "passed": true
+  },
+  {
+   "case": "test_deadlines_are_latched[costmap]",
+   "passed": true
+  },
+  {
+   "case": "test_deadlines_are_latched[heartbeat]",
+   "passed": true
+  },
+  {
+   "case": "test_deadlines_are_latched[command]",
+   "passed": true
+  },
+  {
+   "case": "test_deadlines_are_latched[clock]",
+   "passed": true
+  },
+  {
+   "case": "test_no_setpoints_after_authority_loss[mode]",
+   "passed": true
+  },
+  {
+   "case": "test_no_setpoints_after_authority_loss[disarm]",
+   "passed": true
+  },
+  {
+   "case": "test_no_setpoints_after_authority_loss[disconnect]",
+   "passed": true
+  },
+  {
+   "case": "test_no_setpoints_after_authority_loss[stale]",
+   "passed": true
+  },
+  {
+   "case": "test_invalid_proposal[nan]",
+   "passed": true
+  },
+  {
+   "case": "test_invalid_proposal[speed]",
+   "passed": true
+  },
+  {
+   "case": "test_invalid_proposal[yaw]",
+   "passed": true
+  },
+  {
+   "case": "test_invalid_proposal[vertical]",
+   "passed": true
+  },
+  {
+   "case": "test_invalid_proposal[angular]",
+   "passed": true
+  },
+  {
+   "case": "test_invalid_proposal[past]",
+   "passed": true
+  },
+  {
+   "case": "test_invalid_proposal[future]",
+   "passed": true
+  },
+  {
+   "case": "test_invalid_proposal[body]",
+   "passed": true
+  },
+  {
+   "case": "test_projected_collision_and_retreat",
+   "passed": true
+  },
+  {
+   "case": "test_yaw_transform",
+   "passed": true
+  },
+  {
+   "case": "test_ceiling_keeps_lateral_escape",
+   "passed": true
+  },
+  {
+   "case": "test_frozen_scan",
+   "passed": true
+  },
+  {
+   "case": "test_corrupt_scan",
+   "passed": true
+  },
+  {
+   "case": "test_no_climb_setpoints",
+   "passed": true
+  },
+  {
+   "case": "test_unauthorized_service_requests[cmd/takeoff-TAKEOFF-CommandTOL]",
+   "passed": true
+  },
+  {
+   "case": "test_unauthorized_service_requests[cmd/land-LAND-CommandTOL]",
+   "passed": true
+  },
+  {
+   "case": "test_unauthorized_service_requests[set_mode-SET_GUIDED-SetMode]",
+   "passed": true
+  },
+  {
+   "case": "test_unauthorized_service_requests[cmd/arming-ARM-CommandBool]",
+   "passed": true
+  },
+  {
+   "case": "test_takeoff_proxy_once",
+   "passed": true
+  },
+  {
+   "case": "test_frozen_clock_despite_live_topics",
+   "passed": true
+  },
+  {
+   "case": "test_clock_reset",
+   "passed": true
+  },
+  {
+   "case": "test_landing_service_timeout",
+   "passed": true
+  },
+  {
+   "case": "test_mission_cannot_go_back_to_takeoff",
+   "passed": true
+  },
+  {
+   "case": "test_supervisor_loss_stops_mission",
+   "passed": true
+  },
+  {
+   "case": "test_timestamp_boundary[-100000001-True]",
+   "passed": true
+  },
+  {
+   "case": "test_timestamp_boundary[-100000000-False]",
+   "passed": true
+  },
+  {
+   "case": "test_timestamp_boundary[-10000000-False]",
+   "passed": true
+  },
+  {
+   "case": "test_timestamp_boundary[190000000-False]",
+   "passed": true
+  },
+  {
+   "case": "test_timestamp_boundary[190000001-True]",
+   "passed": true
+  }
+ ],
+ "transport": [
+  {
+   "case": "test_repeated_fault[scan-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[scan-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[scan-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[delay-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[delay-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[delay-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[future-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[future-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[future-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[occlusion-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[occlusion-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[occlusion-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[invalid_pose-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[invalid_pose-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[invalid_pose-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[pose_jump-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[pose_jump-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[pose_jump-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[clock_reset-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[clock_reset-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[clock_reset-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[freeze_all-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[freeze_all-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[freeze_all-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[imu-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[imu-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[imu-2]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[odometry-0]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[odometry-1]",
+   "passed": true
+  },
+  {
+   "case": "test_repeated_fault[odometry-2]",
+   "passed": true
+  }
+ ],
+ "avoidance": 146,
+ "source_sha256": "17b332dbb5967f2705896845f94d5c6660b37f9bb5392c07d2b630db43cc20c3"
+}

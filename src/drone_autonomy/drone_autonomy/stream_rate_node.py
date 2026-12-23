@@ -57,6 +57,7 @@ from rclpy.node import Node
 # MAVLink message IDs the autonomy stack depends on.
 MAV_CMD_SET_MESSAGE_INTERVAL = 511
 MESSAGES = [
+    (65,  'RC_CHANNELS'),  # Pilot input readiness during takeover
     (32,  'LOCAL_POSITION_NED'),    # -> /mavros/local_position/pose  (drives TF)
     (33,  'GLOBAL_POSITION_INT'),   # -> /mavros/global_position/global
     (30,  'ATTITUDE'),

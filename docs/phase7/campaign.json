@@ -1,0 +1,2917 @@
+{
+ "interrupted": [
+  "city7_1_city1",
+  "city7b_1_city1"
+ ],
+ "city": [
+  {
+   "id": "city7c_1_city1",
+   "termination": "terminal_event 1154",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.869235200005158,
+   "moving_block_origin_gaps_m": [
+    1.8076775742262035,
+    2.3903620967506214,
+    1.874501133638336,
+    16.70318939650347
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3704074091657614
+  },
+  {
+   "id": "city7c_1_city2",
+   "termination": "terminal_event 760",
+   "passed": false,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "peak_z_m": 3.8350823538756496,
+   "moving_block_origin_gaps_m": [
+    1.9249449375837853,
+    1.8079828474573727,
+    3.5226963382131857,
+    16.769083134994695
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": false,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.4304126995875186
+  },
+  {
+   "id": "city7c_1_city3",
+   "termination": "terminal_event 1122",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.860083847695626,
+   "moving_block_origin_gaps_m": [
+    1.7811335200926781,
+    2.423695301247303,
+    3.455214544392414,
+    16.702549121907296
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3514890182980057
+  },
+  {
+   "id": "city7c_2_city1",
+   "termination": "terminal_event 1152",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.900685587466065,
+   "moving_block_origin_gaps_m": [
+    1.7945176369712124,
+    1.7293110525674642,
+    2.0007013171039314,
+    16.702430694002764
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3240836944004242
+  },
+  {
+   "id": "city7c_2_city2",
+   "termination": "terminal_event 1461",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.8727958530606217,
+   "moving_block_origin_gaps_m": [
+    1.8145237454650653,
+    2.4147814544191775,
+    2.571679211998334,
+    16.711000153885436
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3446595486859145
+  },
+  {
+   "id": "city7c_2_city3",
+   "termination": "terminal_event 1178",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.843567576248514,
+   "moving_block_origin_gaps_m": [
+    1.7338894528748907,
+    2.064708501632487,
+    1.707383318084037,
+    16.758277544758823
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3607298981333633
+  },
+  {
+   "id": "city7c_3_city1",
+   "termination": "terminal_event 1151",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.835686315250765,
+   "moving_block_origin_gaps_m": [
+    1.9385874622593509,
+    2.35072107607769,
+    1.9350574999142545,
+    16.713389414687168
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3107929521802992
+  },
+  {
+   "id": "city7c_3_city2",
+   "termination": "terminal_event 1119",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.85578453738816,
+   "moving_block_origin_gaps_m": [
+    1.9282225422219958,
+    1.8040263405736452,
+    3.020638264555438,
+    16.769811470087465
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3480963487752504
+  },
+  {
+   "id": "city7c_3_city3",
+   "termination": "terminal_event 1208",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.8448613903801063,
+   "moving_block_origin_gaps_m": [
+    1.9520551367511274,
+    2.8609320340790205,
+    1.8495664816311066,
+    16.70312467469132
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.34310592770309
+  },
+  {
+   "id": "city7c_4_city1",
+   "termination": "terminal_event 1153",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.8496100153930826,
+   "moving_block_origin_gaps_m": [
+    1.97786341429025,
+    2.084824763163274,
+    1.5328937083573237,
+    16.775794128392196
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3148896895848274
+  },
+  {
+   "id": "city7c_4_city2",
+   "termination": "terminal_event 1124",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.8577302387099563,
+   "moving_block_origin_gaps_m": [
+    1.8612094738168423,
+    2.165299083999528,
+    1.8565645832180093,
+    16.73102642326262
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3198510004135997
+  },
+  {
+   "id": "city7c_4_city3",
+   "termination": "terminal_event 1121",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.8404655863969244,
+   "moving_block_origin_gaps_m": [
+    1.7838554033823408,
+    1.734671442456422,
+    1.7228564540268536,
+    16.71164048979638
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.4241280030869383
+  },
+  {
+   "id": "city7c_5_city1",
+   "termination": "terminal_event 1156",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.860936782402066,
+   "moving_block_origin_gaps_m": [
+    1.96953781880622,
+    1.8105895639754728,
+    1.457762063197817,
+    16.705614635759023
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.3656359336883295
+  },
+  {
+   "id": "city7c_5_city2",
+   "termination": "terminal_event 1206",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.8477813841365056,
+   "moving_block_origin_gaps_m": [
+    1.733421670931817,
+    1.6485880579030208,
+    3.70278287631808,
+    16.702387542277084
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.2690483117051272
+  },
+  {
+   "id": "city7c_5_city3",
+   "termination": "terminal_event 1124",
+   "passed": true,
+   "waypoints": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "peak_z_m": 3.8367313216907077,
+   "moving_block_origin_gaps_m": [
+    1.697024115890373,
+    1.9977684237468587,
+    1.5418188069289545,
+    16.706106960905664
+   ],
+   "contact_frames": 0,
+   "landed_disarmed": true,
+   "publishers": [
+    [
+     "safety_supervisor"
+    ]
+   ],
+   "static_origin_gap_m": 1.411785542277276
+  }
+ ],
+ "operator": [
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.15062174099966796,
+    "display": 0.15065994999986287,
+    "ack_sent": 1.1982386269996823,
+    "TAKEOVER_ACKNOWLEDGED": 1.2008396399996855,
+    "mode_sent": 1.2008576069997616,
+    "FCU_LOITER": 1.2300587879999512,
+    "MANUAL": 1.2326640119999865,
+    "steer": 4.4034675869997955,
+    "land": 7.325069226999858,
+    "FAILSAFE": 7.350891960999888,
+    "disarm": 24.69373812499998,
+    "resume": 31.72506609999982,
+    "RECOVERY_RESTART_REQUIRED": 31.730756394999844
+   },
+   "reaction_s": 1.0475786769998194,
+   "response_mps": 0.27049041521085015,
+   "late_commands": 0,
+   "final_z": 3.968046664279412e-05,
+   "last_command_to_loiter_s": 0.002472568000030151,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -2.6052240000353777,
+   "steer_to_land_s": 2.9216016400000626,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 3.9179577289996814
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.1720500919996084,
+    "display": 0.17208942799970828,
+    "ack_sent": 0.8373363759997119,
+    "TAKEOVER_ACKNOWLEDGED": 0.8387336009996034,
+    "mode_sent": 0.8387474749997637,
+    "FCU_LOITER": 0.8613574369996968,
+    "MANUAL": 0.864539503999822,
+    "steer": 2.746196461999716,
+    "land": 4.520887637999749,
+    "FAILSAFE": 4.546958003999862,
+    "disarm": 21.862289615999998,
+    "resume": 23.22245850499985,
+    "RECOVERY_RESTART_REQUIRED": 23.22551746199997
+   },
+   "reaction_s": 0.6652469480000036,
+   "response_mps": 0.2895842074189108,
+   "late_commands": 0,
+   "final_z": 2.831400640734838e-05,
+   "last_command_to_loiter_s": 0.014869162000195502,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -3.182067000125244,
+   "steer_to_land_s": 1.774691176000033,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 4.307510587999786
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.20613760700007333,
+    "display": 0.20617366800024683,
+    "ack_sent": 0.6269592120002017,
+    "TAKEOVER_ACKNOWLEDGED": 0.6285390750003899,
+    "mode_sent": 0.628551921000053,
+    "FCU_LOITER": 0.6640563160003694,
+    "MANUAL": 0.6667374500002552,
+    "steer": 1.920805097000084,
+    "land": 3.4058892530001685,
+    "FAILSAFE": 3.42565114800027,
+    "disarm": 21.92835474499998,
+    "resume": 23.999687007000375,
+    "RECOVERY_RESTART_REQUIRED": 24.00199405100011
+   },
+   "reaction_s": 0.4207855439999548,
+   "response_mps": 0.385761959539187,
+   "late_commands": 0,
+   "final_z": 5.233907723728448e-05,
+   "last_command_to_loiter_s": 0.013909627999964869,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -2.6811339998857875,
+   "steer_to_land_s": 1.4850841560000845,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 4.539400156999818
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.18844245499985846,
+    "display": 0.18849842100007663,
+    "ack_sent": 0.6569095529998776,
+    "TAKEOVER_ACKNOWLEDGED": 0.6589477649999935,
+    "mode_sent": 0.6589632479999636,
+    "FCU_LOITER": 0.6842409370001405,
+    "MANUAL": 0.6859485820000373,
+    "steer": 2.3550502299999607,
+    "land": 3.8991732700001194,
+    "FAILSAFE": 3.9130823539999255,
+    "disarm": 21.824598159999823,
+    "resume": 23.932396445999984,
+    "RECOVERY_RESTART_REQUIRED": 23.93500874600022
+   },
+   "reaction_s": 0.468411131999801,
+   "response_mps": 0.38761132967099443,
+   "late_commands": 0,
+   "final_z": -0.0003249098404038975,
+   "last_command_to_loiter_s": 0.02164460299991333,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -1.7076449998967291,
+   "steer_to_land_s": 1.5441230400001587,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 4.502493872999821
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.20709187200009183,
+    "display": 0.2071430779997172,
+    "ack_sent": 0.8336402499999167,
+    "TAKEOVER_ACKNOWLEDGED": 0.83575057500002,
+    "mode_sent": 0.8357633460000216,
+    "FCU_LOITER": 0.8448379100000238,
+    "MANUAL": 0.8530784530003075,
+    "steer": 4.833935624999867,
+    "land": 6.1053257450003,
+    "FAILSAFE": 6.130904456999815,
+    "disarm": 23.836865326000407,
+    "resume": 26.734987304000242,
+    "RECOVERY_RESTART_REQUIRED": 26.736880755999664
+   },
+   "reaction_s": 0.6264971720001995,
+   "response_mps": 0.27406589091068895,
+   "late_commands": 0,
+   "final_z": -0.0001620001274985905,
+   "last_command_to_loiter_s": 0.009594845999345125,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -8.240543000283651,
+   "steer_to_land_s": 1.271390120000433,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 4.354013418999784
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.17563463500027865,
+    "display": 0.17567907800003013,
+    "ack_sent": 0.9506346429998302,
+    "TAKEOVER_ACKNOWLEDGED": 0.9552696689997902,
+    "mode_sent": 0.9552930109994122,
+    "FCU_LOITER": 0.9614571699994485,
+    "MANUAL": 0.9628486229994451,
+    "steer": 3.124715601999924,
+    "land": 4.585469386999648,
+    "FAILSAFE": 4.601052566999897,
+    "disarm": 22.216007975999673,
+    "resume": 68.29042879099961,
+    "RECOVERY_RESTART_REQUIRED": 68.29262083499998
+   },
+   "reaction_s": 0.7749555649998001,
+   "response_mps": 0.29830287188653776,
+   "late_commands": 0,
+   "final_z": -7.81796153065395e-06,
+   "last_command_to_loiter_s": 0.009940862000803463,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -1.3914529999965453,
+   "steer_to_land_s": 1.4607537849997243,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 4.212786012000834
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.20295264400010637,
+    "display": 0.2029974860006405,
+    "ack_sent": 1.281050143000357,
+    "TAKEOVER_ACKNOWLEDGED": 1.2826262950002274,
+    "mode_sent": 1.282639788000779,
+    "FCU_LOITER": 1.2906551480000417,
+    "MANUAL": 1.2932052240003031,
+    "steer": 2.3558131510008025,
+    "land": 3.3373261410006307,
+    "FAILSAFE": 3.3561369560002277,
+    "disarm": 21.232193571000607,
+    "resume": 64.12663145000079,
+    "RECOVERY_RESTART_REQUIRED": 64.12905462000072
+   },
+   "reaction_s": 1.0780526569997164,
+   "response_mps": 0.2640947012358901,
+   "late_commands": 0,
+   "final_z": -4.5559788113741506e-05,
+   "last_command_to_loiter_s": 0.00879402200007462,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -2.5500760002614697,
+   "steer_to_land_s": 0.9815129899998283,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 3.9097474199998032
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.19835374400008732,
+    "display": 0.19844105499942088,
+    "ack_sent": 0.6668783240002085,
+    "TAKEOVER_ACKNOWLEDGED": 0.670192321000286,
+    "mode_sent": 0.6702061240002877,
+    "MANUAL": 0.6798619920000419,
+    "FCU_LOITER": 0.6801110879996486,
+    "steer": 2.001343060999716,
+    "land": 2.9670905860002676,
+    "FAILSAFE": 2.9928626619994247,
+    "disarm": 20.08365065899943,
+    "resume": 59.88315694999983,
+    "RECOVERY_RESTART_REQUIRED": 59.884673704000306
+   },
+   "reaction_s": 0.46843726900078764,
+   "response_mps": 0.3855902177010282,
+   "late_commands": 0,
+   "final_z": -0.00013314341685546904,
+   "last_command_to_loiter_s": 0.011542322999957833,
+   "observer_loiter_first": false,
+   "loiter_minus_manual_ms": 0.24909599960665219,
+   "steer_to_land_s": 0.9657475250005518,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 4.518491752000045
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.18271003300014854,
+    "display": 0.18275957399964682,
+    "ack_sent": 0.6604353189995891,
+    "TAKEOVER_ACKNOWLEDGED": 0.6622780970001259,
+    "mode_sent": 0.6622924000002968,
+    "FCU_LOITER": 0.6865084119999665,
+    "MANUAL": 0.6879302679999455,
+    "steer": 1.7444819820002522,
+    "land": 2.6781884929996522,
+    "FAILSAFE": 2.6838316969997322,
+    "disarm": 19.852776976000314,
+    "resume": 24.85433665799974,
+    "RECOVERY_RESTART_REQUIRED": 24.85969354000008
+   },
+   "reaction_s": 0.47767574499994225,
+   "response_mps": 0.3053231053411566,
+   "late_commands": 0,
+   "final_z": -0.00014416627256649828,
+   "last_command_to_loiter_s": 0.002770875000351225,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -1.421855999979016,
+   "steer_to_land_s": 0.9337065109994,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 4.494779765000203
+  },
+  {
+   "case": "keyboard",
+   "passed": true,
+   "seconds": {
+    "TAKEOVER_REQUESTED": 0.16285465200053295,
+    "display": 0.16289837499971327,
+    "ack_sent": 0.5056715830005487,
+    "TAKEOVER_ACKNOWLEDGED": 0.5085499369997706,
+    "mode_sent": 0.5085652249999839,
+    "FCU_LOITER": 0.5453758809999272,
+    "MANUAL": 0.5479102050003348,
+    "steer": 1.459450463000394,
+    "land": 2.400542401999701,
+    "FAILSAFE": 2.4115010380000967,
+    "disarm": 19.958658080000532,
+    "resume": 21.935742769999706,
+    "RECOVERY_RESTART_REQUIRED": 21.940349913999853
+   },
+   "reaction_s": 0.34277320800083544,
+   "response_mps": 0.43895589307525223,
+   "late_commands": 0,
+   "final_z": 5.533234895419015e-05,
+   "last_command_to_loiter_s": 0.008927003999815497,
+   "observer_loiter_first": true,
+   "loiter_minus_manual_ms": -2.5343240004076506,
+   "steer_to_land_s": 0.9410919389993069,
+   "five_second_wait": false,
+   "remaining_transfer_deadline_s": 4.614944447000198
+  }
+ ],
+ "crossings": {
+  "Seeded crossings": [
+   {
+    "name": "case000",
+    "kind": "original",
+    "speed": 0.95042,
+    "offset": 0.53576,
+    "walls": [],
+    "source": "random7",
+    "passed": true,
+    "detail": "case000 OK gap=2.176 z_min=3.837 z_max=3.908 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 67572,
+    "min_gap": 2.1763841765428813,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "5c99d89ea677c593dc510b3eead88b107946408da62772fa1d53c80ca75391c1",
+     "driver.log": "c8f48e355d9a9d60b16576ecd5b27be71cd57833e4958bfbed821af1117edbd4",
+     "result.json": "811deb93bcbbbaaf415551d242d0a4dc7c9a87096ffd38848b61b7bb3dd6020c",
+     "commands.csv": "5327a333d31a3147b37171f5099081f91123c96ff8f683a48c0ebd2664b45435"
+    }
+   },
+   {
+    "name": "case001",
+    "kind": "mirror",
+    "speed": 0.98655,
+    "offset": -0.40272,
+    "walls": [],
+    "source": "random7",
+    "passed": true,
+    "detail": "case001 OK gap=2.149 z_min=3.795 z_max=3.890 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 66521,
+    "min_gap": 2.1488852807602905,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "f1b6d2b1ee76961fb7bc3812301f93f74e83aa06e13d2eb020eb47cd9df4c270",
+     "driver.log": "427a8dcb4a450818b5208e8abc302b0cf3cae9ee1e5b78a261fb442413700782",
+     "result.json": "137ebed445af5a501a3fa36efe5d883844260041b3e1f2dcf1ea1ca64d4fb1e3",
+     "commands.csv": "2fc63ff3a65a3c96a22f61922b2e6b5020f549ee8d5e82ef3cd5b948d138d7fd"
+    }
+   },
+   {
+    "name": "case002",
+    "kind": "blocked",
+    "speed": 1.0754,
+    "offset": 0.62465,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7",
+    "passed": true,
+    "detail": "case002 OK gap=3.434 z_min=3.834 z_max=3.907 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62442,
+    "min_gap": 3.433928717516438,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "9c215fccd04deda706eb6cb2015f4ccf01f2e1c156c44e3d6339c67a23a5edd5",
+     "driver.log": "b355b5a5426e14f174341ff40a1dc0076fdce8a79949573b8c707aec9d683531",
+     "result.json": "127a02de19cad5781bf00a20e00a4620de7614bccf6124b716fc25f8a42574e8",
+     "commands.csv": "7dc11fbc620c5b810337061c8d7ff527ca281f38370ac0472f11bbd1c6d0ddd7"
+    }
+   },
+   {
+    "name": "case003",
+    "kind": "opposite",
+    "speed": 0.91428,
+    "offset": 0.68519,
+    "walls": [
+     1.85
+    ],
+    "source": "random7",
+    "passed": true,
+    "detail": "case003 OK gap=3.559 z_min=3.809 z_max=3.886 wall_gap=1.670 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 67160,
+    "min_gap": 3.559402671844177,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "3491c61922255ac14bda853bffb5d204c798d52229b8e25f21be92b20351ad33",
+     "driver.log": "8a5aa7bf13ea5fad23c500742def6e7bc36c29917f79b42911bc05cb99374422",
+     "result.json": "2b356cd9f5b37554f6a78b38c67fca051a728794abe1b57b115814c7e91ab972",
+     "commands.csv": "f2cc3bb6b77bc3771aa93e6ede032f9cef378059b29f919cb3f4ffdc74dc08e3"
+    }
+   },
+   {
+    "name": "case004",
+    "kind": "corridor",
+    "speed": 1.01195,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7",
+    "passed": true,
+    "detail": "case004 OK gap=2.235 z_min=3.846 z_max=3.911 wall_gap=1.697 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 66344,
+    "min_gap": 2.2348683557073024,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "9a814998477ef146ca4ab1338954b9a56fd4bc273f51018abd970473cb8966a9",
+     "driver.log": "a374e073fd0632a71586fdbd43b751f6b909443cd55bdb1864664a685b5e377a",
+     "result.json": "246bf6e017abd14867b2fb97c5c99df94cdd36bbdd3fa20e58065533747983fc",
+     "commands.csv": "2ac59206dab336c54f04300aa2ded06e293a5bd09c44581a05fb114a8ecef804"
+    }
+   },
+   {
+    "name": "case005",
+    "kind": "original",
+    "speed": 1.14982,
+    "offset": 0.78378,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case005 OK gap=2.181 z_min=3.835 z_max=3.942 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 52862,
+    "min_gap": 2.1810840407030367,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "9cbda75a2b9f5d932f9ff8f046a66e173cab0cb75617e98fc857a87f990107d9",
+     "driver.log": "b764d9b977b07f9dc5dea0a5fe8d985aa02f0ffd243736eb8cfd15724d9cad92",
+     "result.json": "1543e2db0edb9c7cd3d9899449ec3330ee19e506083368866c6a1cd0e164ff57",
+     "commands.csv": "3f7dbeb51e5122b17bd3f01bf93c31e085a99d3802a78c39e11e076bca5f4ac7"
+    }
+   },
+   {
+    "name": "case006",
+    "kind": "mirror",
+    "speed": 1.00968,
+    "offset": -0.46701,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case006 OK gap=2.274 z_min=3.861 z_max=3.906 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 65359,
+    "min_gap": 2.274171440560556,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "00bb4c181f34300631d6dda6dbba7c4b2f18c1d2732dbab21b202b033ec873ad",
+     "driver.log": "3db35738f4ab56a91d52641b4a611a5a3ceb3b4120af60b3cb254b605caea2a7",
+     "result.json": "efff57f4861d064fc51f597a71e45ac24995727c05c8cc2bc0b5b42b4eecbf6c",
+     "commands.csv": "a0b3c301dce422a4c80353f3f70c4c177ef8a13897d8ec8d406c108e580af579"
+    }
+   },
+   {
+    "name": "case007",
+    "kind": "blocked",
+    "speed": 1.0066,
+    "offset": 0.55794,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case007 OK gap=4.142 z_min=3.819 z_max=3.920 wall_gap=1.759 contacts=0 max_block_y_error=1.400",
+    "contacts": 0,
+    "contact_messages": 66065,
+    "min_gap": 4.14215168438126,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "cb4bd9c630a1614a1c4652da29c83dbfb71912cc68c02aff60ee0ac265869be0",
+     "driver.log": "535d8acd57f1bf15aa1382ad061b6d3b33c018e99e7a68135ffa15c59cbbbf09",
+     "result.json": "1f651c2e79163e1fc3879b39d8275a470e9d458fc132c8b34570645b0465addc",
+     "commands.csv": "dfba6554e50e5633ad28249d4bfdf80b0f731e1576ab9b7bb27da2a134b4daee"
+    }
+   },
+   {
+    "name": "case008",
+    "kind": "opposite",
+    "speed": 0.97925,
+    "offset": 0.45379,
+    "walls": [
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case008 OK gap=3.409 z_min=3.834 z_max=3.942 wall_gap=1.706 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 65284,
+    "min_gap": 3.408745238451125,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "5a86bd11b442d724d5b35eadd68b51d8747da6b3d5bedaaec616e3892906c7a0",
+     "driver.log": "92c712dc3565a2c10d397579ed6ce79865db5fb317500de50166f282c0b8db66",
+     "result.json": "0253663c37d6054ebe29e918820c21f039ef1de9e94c1c959bff1ac3c0ab62a9",
+     "commands.csv": "059b0c7acfdad51c566710d4bc0568e8f0cfb21ab36b816231dd0a342ed08fe0"
+    }
+   },
+   {
+    "name": "case009",
+    "kind": "corridor",
+    "speed": 1.15722,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case009 OK gap=2.681 z_min=3.829 z_max=3.886 wall_gap=1.718 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60018,
+    "min_gap": 2.6814499275607506,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "4880fc7bcfeb3222cbcec58e52a2f278001c51889d694335f857856b206ebcb0",
+     "driver.log": "4c05dc1163c34b1b9e507a0b32d4a7f3611f4008910d4c490736410e2162eff8",
+     "result.json": "4b81cd24745e47fdde59633e1c9c7da85db23de48da12fa840ff7bccd696bbf5",
+     "commands.csv": "caf0b0c614124ea22784b1bd2b3d39ca9e798a45a587d598fc93edbfce30d88d"
+    }
+   },
+   {
+    "name": "case010",
+    "kind": "original",
+    "speed": 0.93986,
+    "offset": 0.78236,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case010 OK gap=2.161 z_min=3.831 z_max=3.928 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62235,
+    "min_gap": 2.161133673423154,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "d4f7878e9cfcddaa8840c0a2276ffc8da1fe8e8d765387f73016863f5f0bd41e",
+     "driver.log": "3aa38ebf3770755c0b198111194365eb359871dcbcadfaec8fd198b6122ddddb",
+     "result.json": "c12d9f3047e879b08a0068d41cfc7918b51c178f4234d600b1b89a14a64c56a1",
+     "commands.csv": "6740d1a058b36297d3b9afc67d9ed1df3a7966b3007457ba8e9c38343dbca201"
+    }
+   },
+   {
+    "name": "case011",
+    "kind": "mirror",
+    "speed": 1.17127,
+    "offset": -0.58096,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case011 OK gap=2.147 z_min=3.799 z_max=3.894 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61012,
+    "min_gap": 2.147429453577261,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "8d3818489ade543e669c891f53b4ff0d2b5db2da57c9febbf86fc2329ab1bc2e",
+     "driver.log": "98c2c87710a50724fd2af22ca4743244c162485a66739bfe4808efd6376b6bca",
+     "result.json": "877468481fb72ae9c06c035a1b7ff386ec1071af0dca3a087f74ea25916ea6be",
+     "commands.csv": "bd84c9911b07a9d22bab05c9912b4329673716b4eb06a649da31599a75321ae1"
+    }
+   },
+   {
+    "name": "case012",
+    "kind": "blocked",
+    "speed": 0.97436,
+    "offset": 0.40864,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case012 OK gap=4.154 z_min=3.819 z_max=3.895 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60883,
+    "min_gap": 4.153545127708242,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "894e6a5c066e3cafea2c839eadd6bad7a528cae2bc255cbb259b15020bc8133b",
+     "driver.log": "05f5e5bf42feb9f796475ff35fd9ade6a0a50009799cd5d7dd4c4f9fc217c057",
+     "result.json": "c227ad2381a868a28b0af4067735a628133e20f246665568032c5f689240bffb",
+     "commands.csv": "2fa6f33aa9913d20c2773ed70c05507adf0fface59d023d23e8bd86da5a66c07"
+    }
+   },
+   {
+    "name": "case013",
+    "kind": "opposite",
+    "speed": 1.12145,
+    "offset": 0.58724,
+    "walls": [
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case013 OK gap=2.328 z_min=3.747 z_max=3.830 wall_gap=1.704 contacts=0 max_block_y_error=1.147",
+    "contacts": 0,
+    "contact_messages": 64412,
+    "min_gap": 2.327969521113906,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "28d54e68847529b4414df88ca61eabd6056336e34e33f398ad24000bd485741d",
+     "driver.log": "4991f4304acb8b3c1145b49ee68eff9e85e1b36eed233010feff870b7fcf597e",
+     "result.json": "376a4c8a6d267ee062a0cdcead2bc81a22c0d1d4c18160d11de43ccc426dac92",
+     "commands.csv": "1bedc2521d114ed2eb4912bf16d63a5c01e6d52d73fec5131c3b302164934c3a"
+    }
+   },
+   {
+    "name": "case014",
+    "kind": "corridor",
+    "speed": 0.97212,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case014 OK gap=4.160 z_min=3.831 z_max=3.915 wall_gap=1.722 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61112,
+    "min_gap": 4.160419510528963,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "9bf4644d396f39b0aa8c2f497e86927aa660b5956248c697772608e860f9b7a9",
+     "driver.log": "b14c3a1e8aff8faa0d96d9c7257ebbbd53b11dd961cf6ff10a5758f466965737",
+     "result.json": "5bdb2cd87a67ad02898c8d5ea0b703219de34e6d6ad1ca03e758188b622ffac1",
+     "commands.csv": "732e07e38fc2fe4babacfba5afc60c215cce83f7395b5c45b12c738ff4fe9d26"
+    }
+   },
+   {
+    "name": "case015",
+    "kind": "original",
+    "speed": 0.94961,
+    "offset": 0.40265,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case015 OK gap=2.830 z_min=3.838 z_max=3.916 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61656,
+    "min_gap": 2.829825704046864,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "859cd022f2ad96f01e5782c3304d2cebe1f980d9c11a962e5c56c25f8498a5ed",
+     "driver.log": "e43b9e77b279302e6039bd92f1a707ad3c4555b28f0e04aa8663c1e9b0f9d1eb",
+     "result.json": "d236164edfc983f45b8b5767aec3b93ee41ef38eeb9632ac423678de7c014c61",
+     "commands.csv": "ec95d85cc056952d40d68a3bbb0cd489a6782403fe07dc541d183e5b7780df48"
+    }
+   },
+   {
+    "name": "case016",
+    "kind": "mirror",
+    "speed": 1.11534,
+    "offset": -0.50551,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case016 OK gap=2.173 z_min=3.836 z_max=3.898 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62478,
+    "min_gap": 2.172909647077157,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "57413f6a8bb06ae5bc9e2df83d12ec03fb1a2f6b509da26bd5a095740c460611",
+     "driver.log": "057a195b6b06ceef0cc4bd6182c75308d70653a30b186738c57a648645c09b5c",
+     "result.json": "29dc58c1b8d303d20231531c2cfc5237dafd9d526676b34e54e602bccab1aabe",
+     "commands.csv": "f2dc5a620ffebe9dbff8dc31761bc3199816ac53215469485645a7d08d871de1"
+    }
+   },
+   {
+    "name": "case017",
+    "kind": "blocked",
+    "speed": 1.16729,
+    "offset": 0.55968,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case017 OK gap=2.558 z_min=3.826 z_max=3.904 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61109,
+    "min_gap": 2.5584947871251273,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "667afe524ec1aa51ad6c159e324be40d26e3ac5773532a18464cbaea0e5f854c",
+     "driver.log": "95c12929e1e1a280439c3c09a88f2e717247f647198d509917a9e35993f34361",
+     "result.json": "396d88271c983fddbf73cee1919fab11f2b1c451e951aaac67a6efee522c4c59",
+     "commands.csv": "6bf0248b2437b4400203afc25cffdac7d73e32c8ed6982ffe6cde4f2f62eed9f"
+    }
+   },
+   {
+    "name": "case018",
+    "kind": "opposite",
+    "speed": 1.15322,
+    "offset": 0.63973,
+    "walls": [
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case018 OK gap=1.775 z_min=3.839 z_max=3.907 wall_gap=1.669 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61932,
+    "min_gap": 1.7745994138008303,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "28d20bae1c296c92449e0f2d4e4c3d271d4f5cda1d4f0054d0c922e5c05e1b4b",
+     "driver.log": "c267c775fa22ac0cfb5a78ab260dca07edac787488928586defe774148a0b104",
+     "result.json": "4a79673a8a84a66d222fbf5f08996c549503e58785b360e97c054e6e1eeef210",
+     "commands.csv": "13828daba0da3b48b259212d0d4a0dacd8cf6edf8ad85865b878dba37228147e"
+    }
+   },
+   {
+    "name": "case019",
+    "kind": "corridor",
+    "speed": 0.97292,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case019 OK gap=4.245 z_min=3.843 z_max=3.915 wall_gap=1.713 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60716,
+    "min_gap": 4.244872081437708,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "2e259f2a56d3894ee339af90a1d758567b5f7cf7a296a9bbbef514e8d27672f9",
+     "driver.log": "d856a3fda74de98b9f315a21e0b595adb0b95a3ac4af84d62c9b2ef2a7097ac9",
+     "result.json": "e41711e7092afaa03c29fea18545312be464479ed7d3faab66b1cbe261426f12",
+     "commands.csv": "e8888d160493bae134788527c560aaae9d3258e7bf909f7cb4a1861e00b0d9ea"
+    }
+   },
+   {
+    "name": "case020",
+    "kind": "original",
+    "speed": 1.09198,
+    "offset": 0.78401,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case020 OK gap=2.698 z_min=3.830 z_max=3.905 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62833,
+    "min_gap": 2.697586185753836,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "de8a576a253617577f71ca18538107ccd3acf49fa9b2727238c2e0e9a611f354",
+     "driver.log": "23c1ad38d6937b5534bdfe9c3cce55d60a809b3c577628a5aab8319f70964b0a",
+     "result.json": "6ef9d02ffdba5590ecdecd220a4456a4a9749a8e558a52eea29494b18cdfdf1c",
+     "commands.csv": "05530f57309b5c61cbff7148f41026f049ea041cfb55c771f98b233bacd0d587"
+    }
+   },
+   {
+    "name": "case021",
+    "kind": "mirror",
+    "speed": 1.11018,
+    "offset": -0.4428,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case021 OK gap=2.368 z_min=3.844 z_max=3.920 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62422,
+    "min_gap": 2.367583365255693,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "d51445c94859f2211b790c32d4c230a36606c10101d8d0ec829fe04edf410526",
+     "driver.log": "e852ff098ce34aabc79b37edfbac055ccd69d06dfce5ec91958794e14561a57b",
+     "result.json": "d6695b8fc8e1db7e14ffa90cb287eb2a03caeed4d52e45bc0f494f53aa136abf",
+     "commands.csv": "160a3ae2b183c0e6a9bd97ecb0f89e709a7f9a74c34dc4d195dcda8b149705e2"
+    }
+   },
+   {
+    "name": "case022",
+    "kind": "blocked",
+    "speed": 1.17312,
+    "offset": 0.68131,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case022 OK gap=2.396 z_min=3.832 z_max=3.905 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60900,
+    "min_gap": 2.396484449210832,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "c6a2efebf98978e8804082e4824788792352a043f1023fa525acdaebe5c2aea6",
+     "driver.log": "2933389ee406de187065a29b410e52bc2e9a90eabc460684e7b31f29a590a5da",
+     "result.json": "6ea9217114fbf54630084498b76d4efebe32911f869494bb92adf477ee67ff4e",
+     "commands.csv": "f7e06ff5137a83c8755fd87f08f50efb8b83cab5276fe8a11cd161b625305823"
+    }
+   },
+   {
+    "name": "case023",
+    "kind": "opposite",
+    "speed": 0.90119,
+    "offset": 0.69562,
+    "walls": [
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case023 OK gap=3.670 z_min=3.849 z_max=3.935 wall_gap=1.700 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 65060,
+    "min_gap": 3.6702906398774093,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "eb768c4a89079d48c627866c7b9e7f7d6af718a6305c3e12ab240907326b23ea",
+     "driver.log": "d6f23a4931ca1f38a139a63705ec1beb1db3002ce77075f129da369560de2154",
+     "result.json": "7d5553800d8d6f054c38bf485504bd56cdf633687b1b7913f4f7a35c1f07df79",
+     "commands.csv": "d1139dba42d6524b54f04ef8f47e69ff109aa1fb04d4cbc35cba85d5dfe40f23"
+    }
+   },
+   {
+    "name": "case024",
+    "kind": "corridor",
+    "speed": 0.90706,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case024 OK gap=4.363 z_min=3.845 z_max=3.910 wall_gap=1.707 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62063,
+    "min_gap": 4.363412123590163,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "3798c10a0e5ec211e015976706ec1408e1dd2cdfc2fa566510508ae81ee6f3c7",
+     "driver.log": "8f833b0a224deac5484b957b55015bceed6e84aa4279c4a6f8d89252051a9530",
+     "result.json": "973cba6a9078a3e8f4e3627c7456d7bdbdf45157d93081d7ad575af501595066",
+     "commands.csv": "97e198114f127d05a774b2be976e9a4fd10def3ce59f97365a04e6f2b37f9aa7"
+    }
+   },
+   {
+    "name": "case025",
+    "kind": "original",
+    "speed": 1.01811,
+    "offset": 0.56167,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case025 OK gap=2.286 z_min=3.823 z_max=3.917 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60316,
+    "min_gap": 2.285664551931887,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "8e795be51f491ed396f4e64533ea945e51f635846d12737d4c250600e2c913a4",
+     "driver.log": "95fcb900a4c4aee80b4438780965ba914879444aaf804b22f46dc3efdcb99124",
+     "result.json": "52797899ae6e8555cbcc18212a172c15e8519c6ea43d53af79baf2048ec9c4bd",
+     "commands.csv": "2307475d622ea4100c5e5b49e58a47681d72f1841122fa29406d3bee3e22bea1"
+    }
+   },
+   {
+    "name": "case026",
+    "kind": "mirror",
+    "speed": 1.09573,
+    "offset": -0.48059,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case026 OK gap=2.442 z_min=3.799 z_max=3.914 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62787,
+    "min_gap": 2.4424098702753665,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "a3c4f503ebfff3b4b34fcb6cb29d9f790ee54187407e3d25831a33046b708cd0",
+     "driver.log": "310a1560a33021ba1d45c0f503fc8ab9b465eb7cce1a91335c1f381f832ca655",
+     "result.json": "8659cbf136a69bd4eb7d469e736e9a91c4f579bc0275be57ef571d477a1bb2bf",
+     "commands.csv": "83a433a2c94292c5257ed2358b13c803c79be102227a503e7da6142bd2d8fe47"
+    }
+   },
+   {
+    "name": "case027",
+    "kind": "blocked",
+    "speed": 1.10542,
+    "offset": 0.73822,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case027 OK gap=3.254 z_min=3.834 z_max=3.923 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61959,
+    "min_gap": 3.2544730067507874,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "a54546a14fe89754d8bcfc86ec2c0a938d195da83e16062fd84d3c776cf8e05a",
+     "driver.log": "fd8ccd10dea13834a477e3a1cee75684450d47f80a0b85e1c1f616eb805602e1",
+     "result.json": "addf536c8fab9e79c92040d87be37471aa067c83254787880e5fde2ce3d5e284",
+     "commands.csv": "565e968dc594b5543d41dff2bf98ac6e3cd18773aa3d0af6b00786e1335fba87"
+    }
+   },
+   {
+    "name": "case028",
+    "kind": "opposite",
+    "speed": 1.16345,
+    "offset": 0.6594,
+    "walls": [
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case028 OK gap=1.947 z_min=3.796 z_max=3.866 wall_gap=1.708 contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 62301,
+    "min_gap": 1.9465632744518597,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "8a8b74843a3071eaf7556fd84cf1aecea576fc714282bb374c71b342bc592d6f",
+     "driver.log": "3f5883d4e46ba4da72fb83a68933e7edc5716d34d2f463db055dfc4dffe7f222",
+     "result.json": "85b2716c1bf2175d6db621322262b067374afe90b8cbe15491db562d4d42a74f",
+     "commands.csv": "43f8bf6a50596c592991ae784b4a5067a0f69fdb04e1b22493ff86c168bd36b2"
+    }
+   },
+   {
+    "name": "case029",
+    "kind": "corridor",
+    "speed": 1.03202,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case029 OK gap=3.948 z_min=3.782 z_max=3.873 wall_gap=1.693 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62155,
+    "min_gap": 3.94752613038437,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "dcea79fbc9ca5a43e23527efe63ddde3504bde4b4c8d4623a722c91ae299ef9e",
+     "driver.log": "f51af889df6ed3012253c69d98ad29d743695c2c58aa540489f5f66f21fd6e23",
+     "result.json": "2271a01cf59c9623eb8503e89367bd78cc29f2507f710293daf76b48f086d856",
+     "commands.csv": "9353cef81ad859f5cf4dc445cdecc1217f1a75ea8ed1b4d6417ca23b1c004c24"
+    }
+   },
+   {
+    "name": "case030",
+    "kind": "original",
+    "speed": 0.95841,
+    "offset": 0.51087,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case030 OK gap=2.161 z_min=3.859 z_max=3.930 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61547,
+    "min_gap": 2.1610831163811524,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "5b7a10248fec22f8f151e20b4728d663a3756abddb50a198475da0233bdbba76",
+     "driver.log": "b67606512ea0cba5c8449cf17e90da927ed9d65f9890caadc980074343dc55ca",
+     "result.json": "772e19a834727a587fd438a1b0185ea17b6553e5c79e40a8bb7d2972ac8fb5f8",
+     "commands.csv": "f4b5e3f383716a735762b1c1adc292f6df9976270f5606b26629eba3291886c1"
+    }
+   },
+   {
+    "name": "case031",
+    "kind": "mirror",
+    "speed": 1.11463,
+    "offset": -0.67952,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case031 OK gap=2.247 z_min=3.828 z_max=3.915 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62699,
+    "min_gap": 2.2474495533540497,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "bda3b1efe5dc3d2a96648944eeae27c210bde97b8f8fee763a0fb0e951f15026",
+     "driver.log": "08e48e19dd723bdce4b7854ec372dd64290457767e243b72696b72d2b6d9549a",
+     "result.json": "d48dd6b46e28fac17061c14161c5c9fb1653fd88d4262aad567439583e424bd8",
+     "commands.csv": "158a97f3ce605c4646f36cae55a7cb3080a81cca21472586cdd9faa659cd9930"
+    }
+   },
+   {
+    "name": "case032",
+    "kind": "blocked",
+    "speed": 0.91988,
+    "offset": 0.78225,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case032 OK gap=4.316 z_min=3.825 z_max=3.907 wall_gap=1.758 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62417,
+    "min_gap": 4.316360778271893,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "55a5bc8ef381a36819e008e7da492d55832b5defe05898b21f217781416b53ed",
+     "driver.log": "4eb21dc8e46db88b0736e9594bc6244d9a05d2588506bb29a9bbaf116bacee12",
+     "result.json": "1bba80cc5f8130c9f57ca88ca4c7f6695ebc252bee51e2b7834887a4aa315adf",
+     "commands.csv": "724127feafbe79c363029be5c2c1f3408adaf9d53e7086f678d180e6c24c1e46"
+    }
+   },
+   {
+    "name": "case033",
+    "kind": "opposite",
+    "speed": 0.97886,
+    "offset": 0.44518,
+    "walls": [
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case033 OK gap=3.416 z_min=3.843 z_max=3.914 wall_gap=1.688 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 64590,
+    "min_gap": 3.415665666355107,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "f9963a0fb5b4226aaf9a41c4bb0afbb6f2961f84adcc448d5d0d7882c983114b",
+     "driver.log": "552b442fdbe09044511920e8435e2cafce1a9e65a4dbbf11c67f91ec39ab4a47",
+     "result.json": "4a3e888df9378798b6fc153d423089b4d798f34ef4d8a9109973ff67985ad5d3",
+     "commands.csv": "b5d8dd48e4d95a7b8e793dbb204d8e81cb900dca0d880ee05ff61644419259e1"
+    }
+   },
+   {
+    "name": "case034",
+    "kind": "corridor",
+    "speed": 0.90426,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case034 OK gap=3.506 z_min=3.821 z_max=3.917 wall_gap=1.671 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62017,
+    "min_gap": 3.506176441639634,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "c735aa5d1a85b46b752dcc8c313801778eebc7cf5727cd2c1b9e84c61e1b7b45",
+     "driver.log": "f929596b98084d6d565687ba5db44a01d7a0116954cdca2177e99fea5f947a05",
+     "result.json": "79d2dbd9301b728b463f7e375f64e4d47edfe244263bba0116f5dc3cbfc98bc1",
+     "commands.csv": "f56415d001666413738f86538207750bf1144a1b14e0cbb46390dbf1cbd86e0f"
+    }
+   },
+   {
+    "name": "case035",
+    "kind": "original",
+    "speed": 0.95205,
+    "offset": 0.42584,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case035 OK gap=2.743 z_min=3.812 z_max=3.872 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62915,
+    "min_gap": 2.743137063066119,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "b0063febb0279c328cfb5a325869827ace6942f82908e5b1c7459bd018210576",
+     "driver.log": "d39d100ea0c3f55ef8352703a25542c7c6b58e2ef74e684c38225df94885f188",
+     "result.json": "acfe149d125a91ddfd2e49233fa39311777dd6c14d1d52d8f65d28963e59e68e",
+     "commands.csv": "2cfcde17342d4166f6322cbe434a8e7002ff5ec7dc33af99e3db526750e4daa5"
+    }
+   },
+   {
+    "name": "case036",
+    "kind": "mirror",
+    "speed": 1.05675,
+    "offset": -0.4079,
+    "walls": [],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case036 OK gap=2.260 z_min=3.814 z_max=3.906 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61073,
+    "min_gap": 2.260085079022382,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "a08f8b900486799a4d676c40900a86e425c406034da520b01793c4899cddc5df",
+     "driver.log": "b762866f72a326f3951acf3b147020a6e4db67765cb270337cbf657de10044d3",
+     "result.json": "b47b7e3090280bc3c05e0f71274a009670ec87a1471bc274245ce24a9d7c40b4",
+     "commands.csv": "6d09109e17a3c9ad7d8a0c450b22a893efe86f031cc74725c23f6acd19ef85cd"
+    }
+   },
+   {
+    "name": "case037",
+    "kind": "blocked",
+    "speed": 1.1441,
+    "offset": 0.61039,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case037 OK gap=2.907 z_min=3.815 z_max=3.905 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62650,
+    "min_gap": 2.906803457141409,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "221fc01f4da11c65a1d3ece43803679fface7506e92a6486af72b0ff9dcf4250",
+     "driver.log": "9e0d98d5699ea2617991a0d7d6559b0549e6fa806a07e41e7f7f46d6cc8b991d",
+     "result.json": "f02dfa88054a4f2d3f2f695d384781b4f7065b1ab0487050a420ed759ae6a94e",
+     "commands.csv": "1cf21c432a6413709acf673f92438e9816d05cd3df7073b78afe712350db1a30"
+    }
+   },
+   {
+    "name": "case038",
+    "kind": "opposite",
+    "speed": 1.16189,
+    "offset": 0.55884,
+    "walls": [
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case038 OK gap=2.041 z_min=3.838 z_max=3.935 wall_gap=1.711 contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 63664,
+    "min_gap": 2.041334482498706,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "e7430057b2afa158d4802960dcf83545443a4749722ce5ed06ae4f68e38ae7fd",
+     "driver.log": "def4f8dba1cd3cf7c737e84bfb34ab41d1dc699884f9d90fc1fa37159a122ad8",
+     "result.json": "32aefe98b0fb074f6b216aa729291c4d13edecd722f7df688a5975569b4dcd1d",
+     "commands.csv": "db4787a1656500474374c8b72bde56c807f16ce3ec65dfa2cfdd84a0cb25be0e"
+    }
+   },
+   {
+    "name": "case039",
+    "kind": "corridor",
+    "speed": 1.03197,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7b",
+    "passed": true,
+    "detail": "case039 OK gap=3.863 z_min=3.822 z_max=3.913 wall_gap=1.709 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62660,
+    "min_gap": 3.8630334244289006,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "c1d2a8fd3437bd2cb2154c64f6d2fb6c72379d7140ccccec6753d3bcfabeec8e",
+     "driver.log": "af22a0d7bbbe9c9da6cd5b03e86d1e71b87dbbfa4e4e9171a28e19c76568446c",
+     "result.json": "8f881f8fd5aaa1355f2048d663443475bf958232cb3a30f45b5ae44352b20919",
+     "commands.csv": "d0f613526b65db1a65f4765fdca1b4e8c8ee2037385f2818231e8fe2d9b96d57"
+    }
+   },
+   {
+    "name": "case040",
+    "kind": "original",
+    "speed": 0.96923,
+    "offset": 0.69744,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case040 OK gap=2.232 z_min=3.803 z_max=3.867 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 59824,
+    "min_gap": 2.232478384909921,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "620ab9489d62274bddf1034e1cb19efc8b772623f0bcb88816bde0240c04455e",
+     "driver.log": "c8cf3ef6a3324819fb10040efac53dcbb1626e2591b99048db93c082105dda5b",
+     "result.json": "b35c850cea1b3fcfffb1594c03d5f3c71826e39f637beed8990825247ff46e3f",
+     "commands.csv": "f27489049eaa05a0d49a2826f7b878c65d0794866ac64bbdf759a6b7d6b9f224"
+    }
+   },
+   {
+    "name": "case041",
+    "kind": "mirror",
+    "speed": 0.94399,
+    "offset": -0.60715,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case041 OK gap=2.244 z_min=3.798 z_max=3.882 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60558,
+    "min_gap": 2.2438637745279064,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "fb8246d77f4e81ebbb5115087c1870883639c5580445aa5dfabf78c906bb406e",
+     "driver.log": "8b6c929800799d532217fdbb7e2f065e37a3626f571e513ec206fa5386143145",
+     "result.json": "53a90227fa59b9452f2fe68da0e548620f61f6a0f1933dd82a7892f94d361ba5",
+     "commands.csv": "3ea7d1bdd418e7857fe99707da7316eed802932eb2a510244c41b245f74093bc"
+    }
+   },
+   {
+    "name": "case042",
+    "kind": "blocked",
+    "speed": 0.91333,
+    "offset": 0.67022,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case042 OK gap=4.211 z_min=3.840 z_max=3.891 wall_gap=1.759 contacts=0 max_block_y_error=1.256",
+    "contacts": 0,
+    "contact_messages": 61634,
+    "min_gap": 4.2111828497779005,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "071a5eed687ba6484ac25aea92a3928f9e7f1e558115acdd31c1a912bf0dec8e",
+     "driver.log": "8865e0e27c593627aa1934184807b59315cf5706860677d6dfdc8398f8282eeb",
+     "result.json": "6cea97e5b01f226d4900335c1c705fb42dc18fe13780f510d3a710c0b6e16293",
+     "commands.csv": "2b1b5249ab39e7dbc7817fe4df0606cbcdcc23400fb2fc0310983277abe398f6"
+    }
+   },
+   {
+    "name": "case043",
+    "kind": "opposite",
+    "speed": 1.07473,
+    "offset": 0.50135,
+    "walls": [
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case043 OK gap=2.744 z_min=3.804 z_max=3.896 wall_gap=1.696 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 65160,
+    "min_gap": 2.743980856644524,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "c7e8ff953dbd70cf2f70f39f017552c5e6bfb5c739cd9519b25971d2e200dbde",
+     "driver.log": "055ecebcc10929522dc070b6c8f84e11272c6a94111b493a34556115818b8c7e",
+     "result.json": "e8a5a1214464c55fabc5df11bd7f73a6513416047e43d7d53c22f02843fa74d5",
+     "commands.csv": "2788dea9f2f98c50f695b35faba3e14e2e58b5b3235469aac038f056e91d9501"
+    }
+   },
+   {
+    "name": "case044",
+    "kind": "corridor",
+    "speed": 1.11126,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case044 OK gap=3.129 z_min=3.831 z_max=3.919 wall_gap=1.725 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 63256,
+    "min_gap": 3.1292756640510975,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "84dcccaf02191bee66618ba686c9d803276439011b83390a481f2a234a59eca4",
+     "driver.log": "5e9e7b4c136b3574cac311a5d04b5d946dee020ec3f5c34f4424d21389e26569",
+     "result.json": "0ae6c085232d02253e36e59e3098b2486b4438f28f0c4695ecde480eda4632a2",
+     "commands.csv": "4b4c45661a8b6ab7d8c53b21424a82869d4637488163d9eae85220ed53967683"
+    }
+   },
+   {
+    "name": "case045",
+    "kind": "original",
+    "speed": 1.03077,
+    "offset": 0.71734,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case045 OK gap=2.737 z_min=3.824 z_max=3.945 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62315,
+    "min_gap": 2.7370241550523193,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "87f8b64f5bbade66e9b49ccbf56f8ab074db40998418431ab51a5b5917c72641",
+     "driver.log": "5645df4987173124b162c720b6dd1c7078c76f60f16eea640a42d64950287405",
+     "result.json": "e5c414bc3b5b76bfd4424057b540a546b1b0fed80be1102db68bc7e500034f96",
+     "commands.csv": "9f7fc8446121e4ad2b86bf3af7ffcd1fd09a4504111c352f7ab8216f77678a52"
+    }
+   },
+   {
+    "name": "case046",
+    "kind": "mirror",
+    "speed": 1.16274,
+    "offset": -0.66004,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case046 OK gap=2.183 z_min=3.797 z_max=3.865 wall_gap=inf contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 61181,
+    "min_gap": 2.1830418573799406,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "3cc79e7cfaab937e3f754978979a52e7f5aae3cbf4c1e8fe0b9b6d130eb51874",
+     "driver.log": "a3f1ee792d0ae1514c4190260c8333d428f5523d0a21d3d32c5734e8c831b8b2",
+     "result.json": "2c8471752e610f0f93403157499956f1b22b4abb219d8354398d605e40927d11",
+     "commands.csv": "5161bd775cb50c6ef42ccefd173d3286a831f926fc88411403f091333d0f5b05"
+    }
+   },
+   {
+    "name": "case047",
+    "kind": "blocked",
+    "speed": 1.05371,
+    "offset": 0.66032,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case047 OK gap=3.732 z_min=3.830 z_max=3.912 wall_gap=1.760 contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 61886,
+    "min_gap": 3.731877702458098,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "8bc00fb480f218a0c3ab7faf20ad5dc779ae5e52a129eb407b9891e4a4162798",
+     "driver.log": "61c3d019b71a4c86e82b24df280a2a8942c637018c89e95f362107eb8a6d3226",
+     "result.json": "cfb63af6b80aa606d52fe32afcf9eee59d28733a9ca26ec6e5e060a372f39d4c",
+     "commands.csv": "5c248918894fb458d86bbd11240afdede5d896be9fcad576a39b07bb1f8a5e6e"
+    }
+   },
+   {
+    "name": "case048",
+    "kind": "opposite",
+    "speed": 1.0387,
+    "offset": 0.66358,
+    "walls": [
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case048 OK gap=2.678 z_min=3.846 z_max=3.914 wall_gap=1.715 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 65022,
+    "min_gap": 2.6780888859309684,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "a1af768e090f772237ebb622570e85cb81c2d256b8e660b99256651ad9868e56",
+     "driver.log": "026c8103900a2632c90f27ba9b42aa9c83a1752bae856f2308fd074139dc2209",
+     "result.json": "8f748dc22c6218aa68ab178db800c40dd54fdff33c7d763086624d7bb031250b",
+     "commands.csv": "7074ea8d33c93623f0dd65a327ef048246f3ea3a2200d51b845d1c7990f01263"
+    }
+   },
+   {
+    "name": "case049",
+    "kind": "corridor",
+    "speed": 1.07815,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case049 OK gap=3.493 z_min=3.819 z_max=3.901 wall_gap=1.726 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60968,
+    "min_gap": 3.4926292315231464,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "a13d3fbeb27cbb89acc10857e62a40cc5dbbbcd5b915d5446fc7b660fe2caae0",
+     "driver.log": "6e74bfc711db643fa3c85dbee7da52d8dbde59f06567460bc54652e3a42782a8",
+     "result.json": "336614fcfeb831c5cab077cf084e0e5b0179029f191dc3254bbea6340420ec24",
+     "commands.csv": "b29c75ca2ec6c40ef7571306603730472c510122a5c81bd8c419ef8b610cf36a"
+    }
+   },
+   {
+    "name": "case050",
+    "kind": "original",
+    "speed": 1.14405,
+    "offset": 0.60418,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case050 OK gap=2.268 z_min=3.804 z_max=3.885 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 63212,
+    "min_gap": 2.268471949258643,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "38fc19cfb2bf4012fe09dd9f9e0204c26e99c8fe924c8063ba9f85feda4914c9",
+     "driver.log": "9f3d413bcf47439489cd63e59f306a5ff1737b27cb387679d10387cd65edfc07",
+     "result.json": "ed1fbb5914794539c801a0e18db4411c024fca87adaf4a8243a2e34351253838",
+     "commands.csv": "250d7ad16ece5ac755b256934838a2e3e2811b2ccc7da0e487bee75571e6387b"
+    }
+   },
+   {
+    "name": "case051",
+    "kind": "mirror",
+    "speed": 1.01278,
+    "offset": -0.66752,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case051 OK gap=2.262 z_min=3.844 z_max=3.926 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61650,
+    "min_gap": 2.261777657770235,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "e8fa5417dc2edfdd7325b203a45333b5b69eea2634753f3f21836c6827cc6402",
+     "driver.log": "9ad0d6dc85224fee4d24f9ef76d586d4220413a991249833cf94ad5d32c64dc7",
+     "result.json": "a74229dd4f50fd807a4a139b6bfceb6816b39c0ce2c9ba891b4332fbcdf9ecbc",
+     "commands.csv": "9eaff4454cc083df4454040a41772726b459dd64a4925faabb1d39f0704450de"
+    }
+   },
+   {
+    "name": "case052",
+    "kind": "blocked",
+    "speed": 1.04788,
+    "offset": 0.60774,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case052 OK gap=3.761 z_min=3.788 z_max=3.874 wall_gap=1.759 contacts=0 max_block_y_error=1.414",
+    "contacts": 0,
+    "contact_messages": 62706,
+    "min_gap": 3.761374606704508,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "3a1b8fd501b49431e8159cb6fc2cb546861c00c35cd9aad56bfdd6f6d31fcdf6",
+     "driver.log": "60aeedf65fa1942eeea31053dfb5bf3345865355360d6d9ef8d417c829396821",
+     "result.json": "b40cb97651aeb2948231f32f7a71ca3bd94b102d161b2deea81375706dbfd385",
+     "commands.csv": "1e0408da9d00737ca708c88f9d54d4f45e49de01037fa9b55ac2d291772b2689"
+    }
+   },
+   {
+    "name": "case053",
+    "kind": "opposite",
+    "speed": 1.05704,
+    "offset": 0.4349,
+    "walls": [
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case053 OK gap=2.803 z_min=3.839 z_max=3.933 wall_gap=1.714 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 65777,
+    "min_gap": 2.8027412270179592,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "577591f964cf04452209a9e62ac874c9b0c6e84112531a47504ae49e932a0410",
+     "driver.log": "43099489318b3c9afd783587c20d89233781880733cdc26ecaa2077f8498fb86",
+     "result.json": "06309fc29b9fb9d40372ea7eedab6e7c3981a55647351c8898ee0d88a2a90adb",
+     "commands.csv": "591aec3c8793dfe9c31e1f1c2ca01c8fbd2444946cdebd3d820695070f3f295b"
+    }
+   },
+   {
+    "name": "case054",
+    "kind": "corridor",
+    "speed": 1.10064,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7c",
+    "passed": false,
+    "detail": "case054 FAIL gap=0.797 z_min=3.828 z_max=3.925 wall_gap=1.703 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60103,
+    "min_gap": 0.7974394833167584,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "f487bb9324f35a10e282b6dfefde0c63d9687499a4825f5c126bf246606ec9d7",
+     "driver.log": "9086a12e396e30a38ec169e90a8a722de91416cdc7bfe2f455005837df9c023c",
+     "result.json": "723d2a6eaba9cff39349346bb5cbd909b4a78b1d0caf9c56f800d14874c4b830",
+     "commands.csv": "840a67ab22a71a88cdaab33d4a1159e13d5d764b29fd84ced2028debe1b09457"
+    }
+   },
+   {
+    "name": "case055",
+    "kind": "original",
+    "speed": 1.11883,
+    "offset": 0.6393,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case055 OK gap=2.222 z_min=3.820 z_max=3.910 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61344,
+    "min_gap": 2.2221304312366237,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "243698d15f4da3d3fb58f7f97831261e5c7c100ccbc8f305b6bb41015c0e1a81",
+     "driver.log": "0797027efed1b426b36791076faaf7586b3607ecb4381619c2da41ff11a58673",
+     "result.json": "ae23deed89d37dd57efe9f5dfb4ef37258d8ab8eb7797899bc82e4b5b600838f",
+     "commands.csv": "fef48ab1364cb81d748e0c7b0879e47fa204a3de41923a8155f9f44ae858024f"
+    }
+   },
+   {
+    "name": "case056",
+    "kind": "mirror",
+    "speed": 0.9291,
+    "offset": -0.54074,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case056 OK gap=2.235 z_min=3.826 z_max=3.906 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61939,
+    "min_gap": 2.23497588340604,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "cd8b9af2f312bba92b246fd7000ca63dc91875bbabae42a40c8e7249c031fe7b",
+     "driver.log": "a88d5c700d8e9927e638ae9bdd24c349abddc1b25a34485a6782444f323e5734",
+     "result.json": "775026a012177bb62b7cb7867827e9e523b7d00e9800c647403a83be4722d692",
+     "commands.csv": "91f38eefe795dc3b544aa2644fe05bb0be529a90813d4d9f438e66462467754c"
+    }
+   },
+   {
+    "name": "case057",
+    "kind": "blocked",
+    "speed": 1.07442,
+    "offset": 0.4257,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case057 OK gap=3.553 z_min=3.819 z_max=3.922 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61780,
+    "min_gap": 3.553454207127902,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "cd3d07bb8cc7e889ae1180b230adf9951d70a21c92a494dd6a15a4116ba1398d",
+     "driver.log": "c88c4ef94b678fea21cdbd50cc49d54e8128254b6052578efdf24e98fb5acb35",
+     "result.json": "552d9312ceb19c4d5b06e219c479ea473ae0d8341ef88eee24fa412754750ae7",
+     "commands.csv": "6d31af28128ca5f56c94b2eec29717aa6e20de4a7bb43f28f761fde38d857fee"
+    }
+   },
+   {
+    "name": "case058",
+    "kind": "opposite",
+    "speed": 1.13813,
+    "offset": 0.50129,
+    "walls": [
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case058 OK gap=2.092 z_min=3.828 z_max=3.948 wall_gap=1.712 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 64133,
+    "min_gap": 2.0916232362639002,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "f6ff9107f29cc73baed2c2aae99f26d46427ea40bdcbc47024fac573fe859e72",
+     "driver.log": "00b733f2b36f139f7d7fc15f28603a686cd8ef80dfb1f3036af3fea2d998654e",
+     "result.json": "33eecef193b7e5df34801c84b291bf307d17b64ef3d9414c15fe05b6cca8c1aa",
+     "commands.csv": "cda5ebdcad98dc6d02b23c020231744ee3e190833d6fa07984f12139e56a940f"
+    }
+   },
+   {
+    "name": "case059",
+    "kind": "corridor",
+    "speed": 0.94417,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case059 OK gap=4.024 z_min=3.807 z_max=3.885 wall_gap=1.673 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60541,
+    "min_gap": 4.0236092147481735,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "82186becc9b9f8952226bcb6474d1822d64561fcf8a62a67e615457a8d9d9481",
+     "driver.log": "81ae6a78d3a6e97cafa46e469220973f6996b9f7396eae963777bf81aec2a209",
+     "result.json": "9b3deddbb38f6d92b14e303753e58ca7e7f317e6f48c7128a0fa656464e1d9d7",
+     "commands.csv": "ee701f3857ad043e629467f413c1db4c03937d397dec96e3c139020e3482dfa4"
+    }
+   },
+   {
+    "name": "case060",
+    "kind": "original",
+    "speed": 1.1709,
+    "offset": 0.41583,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case060 OK gap=2.006 z_min=3.855 z_max=3.945 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60633,
+    "min_gap": 2.0056737975576096,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "f2a1e40ac069656a96703f368a0f6b47e4e714b9a8d49ed3e5c8737c9f15f300",
+     "driver.log": "953ee1742eb2341a23fa4b704d95fb165812515dfe2dfd2f41cdbf54358ba539",
+     "result.json": "b1aa9f21c3a6040bed2af9d2c6025d19007abfba9a3c53ea77098129b464ae9d",
+     "commands.csv": "b87607aabd364a62ea100f72381dac053060a47cf05f47e179b32c95dd4c7c6e"
+    }
+   },
+   {
+    "name": "case061",
+    "kind": "mirror",
+    "speed": 0.98292,
+    "offset": -0.41652,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case061 OK gap=2.119 z_min=3.861 z_max=3.942 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62256,
+    "min_gap": 2.119497744729618,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "3e0bf47a7044d5231909bf78966850ce4e8b5515275275dc10938ce436ca0203",
+     "driver.log": "430dd1781a02e176096f9c1fba1627a0fa3d3f5942febdab7ba2cb849789ea36",
+     "result.json": "ffadee9fddf0e2957ec9539cf4ae40574d557dd89347a40dfd20799689e0264a",
+     "commands.csv": "5e3a6b62821fd51e2db387620d39f4229b71fe6833d17c82b661ca90f39509dd"
+    }
+   },
+   {
+    "name": "case062",
+    "kind": "blocked",
+    "speed": 1.08173,
+    "offset": 0.4986,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case062 OK gap=3.460 z_min=3.832 z_max=3.866 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61309,
+    "min_gap": 3.459880664602138,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "3eb6b8c892fe3e86ffeffd5056f47f475c8b366d4a7ecc68f6efc97070cf0a00",
+     "driver.log": "9684001d5abef74af96170ef3e0be351da3a568d1f655649c7d5fde980e9621a",
+     "result.json": "24de804126517bf43b676a71d9f8ffb72976a60a06b81dc7b960f52ca5231ac4",
+     "commands.csv": "3f60cc67950f5357268ef1233912ffec0a14f03aa331a8ccc6ed749e99c5d6a8"
+    }
+   },
+   {
+    "name": "case063",
+    "kind": "opposite",
+    "speed": 1.07065,
+    "offset": 0.68709,
+    "walls": [
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case063 OK gap=2.417 z_min=3.815 z_max=3.904 wall_gap=1.694 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 64022,
+    "min_gap": 2.4167878339435553,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "edfe3df59e0f50caeef89f9437a7ede51ecf97c71357366ded368b354e9d9a74",
+     "driver.log": "9f30fc80535eb4867b29c179454039fdcc59fd4038992061589e02fd7b4dd0bd",
+     "result.json": "ef65daf4d58c3e663ad31490a8af26511b953c22ad5f95a9bdcf2103b5208033",
+     "commands.csv": "0b84ff06698cf1539a6602b26e35a55e03015bf161f7ffeb67bebd0b4529a7b6"
+    }
+   },
+   {
+    "name": "case064",
+    "kind": "corridor",
+    "speed": 1.09264,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case064 OK gap=3.352 z_min=3.796 z_max=3.873 wall_gap=1.713 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61535,
+    "min_gap": 3.351765657128679,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "ad656db08db612f0155511ac58cb9c2e61b8610fd1adfd9a6c3dae35b8e6d30a",
+     "driver.log": "0ce648d8ba144194783a82ca2460c524fcb51e1ba24763851f7f6c4d58bef689",
+     "result.json": "6a4299ed1673a3c22028988697c37fa7630f26498c9124cce87addd013439c64",
+     "commands.csv": "0c48dd0c0d74142ad778fcbcd34904d0620c04ab2cbaeba6a89a1f9f9b9b0c7a"
+    }
+   },
+   {
+    "name": "case065",
+    "kind": "original",
+    "speed": 0.91588,
+    "offset": 0.52998,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case065 OK gap=2.303 z_min=3.805 z_max=3.897 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61381,
+    "min_gap": 2.3029818922981553,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "25f14a768e67b1ba4a289265d89db9e907435bade1b539e84e1f95865995d70d",
+     "driver.log": "6103a7e290aa5b20fe8060fb7da77db1cb206f119e3db43fcbf870dc6033c7a5",
+     "result.json": "f5f72b21347a39d0c5f072651bf705a5e4b74af7e69f13e25af45b91668b1b3e",
+     "commands.csv": "2737496026efafce386931b790de8c0776c93125fc89c387eb1abaf01756098a"
+    }
+   },
+   {
+    "name": "case066",
+    "kind": "mirror",
+    "speed": 1.11607,
+    "offset": -0.41559,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case066 OK gap=2.205 z_min=3.776 z_max=3.859 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 59547,
+    "min_gap": 2.2049282857338444,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "d8a85c6b3d91bfc1a3c46c554a1a4558eb0b5ecc02c9b2494dd31574af7ca9e1",
+     "driver.log": "e14c2fefdd5921f483047d1c15a2748ef4eafda03aeb2794bd9f7b8bcd67c126",
+     "result.json": "437f7a4ae0dc4dbda1177e33799e186a89c3e90db7e113c0487642ad507d4a54",
+     "commands.csv": "d123918c66a4cdc61953541b858293c29c682e676a4f93d113f802f004f577e1"
+    }
+   },
+   {
+    "name": "case067",
+    "kind": "blocked",
+    "speed": 1.04461,
+    "offset": 0.6793,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case067 OK gap=3.784 z_min=3.794 z_max=3.889 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62018,
+    "min_gap": 3.784141940792333,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "fa24d3aa50545859b70b910b07337df8c02957e32947336ee6948d2138842a31",
+     "driver.log": "b29bb055b7a9c5db6094f1001e8e7a8a75f7c6d2b940240710f21c11ae20c325",
+     "result.json": "b818f2ff38f35a21193c71e23b00b6a2e17216090feb6b04aabfa964302e1507",
+     "commands.csv": "79de750c4c5e6814ec1291c0478cae26f8c27a6533787b83065ebe0f8a8075c0"
+    }
+   },
+   {
+    "name": "case068",
+    "kind": "opposite",
+    "speed": 1.11999,
+    "offset": 0.70218,
+    "walls": [
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case068 OK gap=2.161 z_min=3.845 z_max=3.916 wall_gap=1.711 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 63228,
+    "min_gap": 2.161270292621011,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "e411464b6b26aac8a754d389c4b3ac16667cd0261f668ea04dcac24825a15ecd",
+     "driver.log": "a5c2fea37e24be8e1a7f24440e60cae913c70bd476a630795925b10c997349d8",
+     "result.json": "6f558469329150f09e2d6d94532ce88dbbc8529591eae4eaacd85ee89048737f",
+     "commands.csv": "0f9e04d49d857d6b47c520944236774af0ae03d9491a1bf602330ead5ae6d5d9"
+    }
+   },
+   {
+    "name": "case069",
+    "kind": "corridor",
+    "speed": 0.98222,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case069 OK gap=4.253 z_min=3.808 z_max=3.904 wall_gap=1.720 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60619,
+    "min_gap": 4.252809598673456,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "92fa955bcbc9790d3d6914aaca28a71f709929eadd8c426a34d104951d1c0e65",
+     "driver.log": "dda5fe39d390090358c64f786d5be9a272af55a5552e57684372885bb45d647a",
+     "result.json": "4ab9d0384de81d660e3afcf251205067a66af72e7a7efb3003fea51bb47cd853",
+     "commands.csv": "ccd72db0fabff46124de043b6d18149574ea1d00d769d3bbc4aea8562c4fec6d"
+    }
+   },
+   {
+    "name": "case070",
+    "kind": "original",
+    "speed": 0.93258,
+    "offset": 0.70248,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case070 OK gap=2.280 z_min=3.837 z_max=3.915 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62126,
+    "min_gap": 2.2802584805827704,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "478febcef7a4d820f39ffbd6dead0c421534fcfb9321a7000c35dd592c7be993",
+     "driver.log": "a656a302e60ed1d06087c4a8b3267971bb8554baac5d173e9f6e01453d21b760",
+     "result.json": "397b57aec890e286ed679848a51c51408dfc3ef679f5395adf509579a7480bfd",
+     "commands.csv": "0003161926554cd976f8b3b26d5b455a00c5e307ba10e968c588c6612768217c"
+    }
+   },
+   {
+    "name": "case071",
+    "kind": "mirror",
+    "speed": 1.1569,
+    "offset": -0.41179,
+    "walls": [],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case071 OK gap=2.212 z_min=3.824 z_max=3.911 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 62135,
+    "min_gap": 2.2120070075222196,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "8c1c5391539a7112378c80844e038ae8a8f3823e80b4cadb606130a19ff67e11",
+     "driver.log": "2b3f27f90646a4c26ff63d0326aaca6e2a8598de5ce0c712aea76473a24217b0",
+     "result.json": "ad0629195e0397820d59e30942dd3440186a7552e55fc81f0055540bddfc6f91",
+     "commands.csv": "3295caa9bcf725fd0ce0784ed7ca4d1ab66d26e9dddfbcba89e3b2e124875289"
+    }
+   },
+   {
+    "name": "case072",
+    "kind": "blocked",
+    "speed": 1.15976,
+    "offset": 0.72031,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case072 OK gap=2.806 z_min=3.823 z_max=3.922 wall_gap=1.761 contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 59651,
+    "min_gap": 2.805726774168898,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "7eed7d3d8ad31b69e2483ec328c2c40163dc8ee0dbe6399026cd992a581c7b29",
+     "driver.log": "447f63ea10f7a03d73f2837e0f3fe7ee487fb0cb0e5b7d3a7c038f5fcca5bee8",
+     "result.json": "7d5f5da1b0a044caf2306ed269679a02998febd66c4368b4b177434afd4e089a",
+     "commands.csv": "e48a209dcfd55426415bb824419eea163268cc1c573f76781c08363ec1a9b833"
+    }
+   },
+   {
+    "name": "case073",
+    "kind": "opposite",
+    "speed": 1.12163,
+    "offset": 0.4482,
+    "walls": [
+     1.85
+    ],
+    "source": "random7c",
+    "passed": true,
+    "detail": "case073 OK gap=2.317 z_min=3.766 z_max=3.876 wall_gap=1.691 contacts=0 max_block_y_error=1.147",
+    "contacts": 0,
+    "contact_messages": 63894,
+    "min_gap": 2.316767026906076,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "607f0d16fa1eed24e5ed8677f7ac7a496877c84cf9008d82d19a6f5c2496e148",
+     "driver.log": "82ece88c5836c1a9bf8535c26543c324cd9397da4946c3378b749570e5896f99",
+     "result.json": "c30ea65619271865e80993e349a4b4f53335040a37f5c9c7e82a431392c951ba",
+     "commands.csv": "0cf21bd948bd3400ef7da2c26b93f97c1eb1f3e2f17fdd7e312304096d50edcb"
+    }
+   },
+   {
+    "name": "case074",
+    "kind": "corridor",
+    "speed": 1.09106,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case074 OK gap=3.389 z_min=3.844 z_max=3.958 wall_gap=1.721 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 56405,
+    "min_gap": 3.3892399780177245,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "55288da54b9ab6e1fb4de848063a2a96e498802c7c28e3f7e83456c8d2d75d64",
+     "driver.log": "5926f5bc02ae441a207f40a3864255bff3504e689821fcb4d8c160140297afe9",
+     "result.json": "d6ba3bcbb07f4472787a72696e358fee9e3b6f694f97eb308a076ede88267252",
+     "commands.csv": "11c1510d778c01d890676612cc9ac80225dfcbd436b7cb128aa6606b5e5c3158"
+    }
+   },
+   {
+    "name": "case075",
+    "kind": "original",
+    "speed": 0.91815,
+    "offset": 0.47878,
+    "walls": [],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case075 OK gap=2.334 z_min=3.839 z_max=3.923 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 56499,
+    "min_gap": 2.33372276341881,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "0bf5ad4da037c9f9cd40bc0f650119301eddcea1c02de10b95823d1464cff115",
+     "driver.log": "82c13150618aacf25fdfe029eb6fa78aa1ec8f54c004e2f01d0cd610a14c9280",
+     "result.json": "262596702770342091c55b05698a3cbd2c799658cc69117fd84ae974d341f6e4",
+     "commands.csv": "b9f18df16e41a056f35694f2c50e98246cb9304289aaaaf901a8623735e33eef"
+    }
+   },
+   {
+    "name": "case076",
+    "kind": "mirror",
+    "speed": 1.03065,
+    "offset": -0.57182,
+    "walls": [],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case076 OK gap=2.277 z_min=3.848 z_max=3.942 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 56350,
+    "min_gap": 2.2774268093703864,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "1a420a10a0c900e24a9aa935d6363008aa4177289fa1ed61dfb4b629b150e077",
+     "driver.log": "b64dfb92868797ddc34d0b8054b23c09c9a3e92c3d02f38dd38b832733d73a34",
+     "result.json": "7647864acd4fd533a1719264fedc67228acff4709480ae7a45e3578ffb3c80a6",
+     "commands.csv": "cc1427baa6a3f0cd22d88ff7101d394c3e4bbd70c94cd9edb756d4dbe4cf8cc5"
+    }
+   },
+   {
+    "name": "case077",
+    "kind": "blocked",
+    "speed": 1.17299,
+    "offset": 0.56491,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case077 OK gap=2.718 z_min=3.821 z_max=3.921 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 58704,
+    "min_gap": 2.717660045608876,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "6ee7b9f78bfc7b8d01ce28b08ff89c9a33001b4c31b62d531ff9cb52c05bb115",
+     "driver.log": "e53ff4a6e45386d240e9c85038eecd53e28c21065d15777c937e25c04616657f",
+     "result.json": "93bf66e18be7156969cf6d8b9c13e8d7ebf138d2971c58e9ffc8db975c57573b",
+     "commands.csv": "786428cd1bf223c0e2c86fe16c518a85493b93495266a088bda71edd993dc165"
+    }
+   },
+   {
+    "name": "case078",
+    "kind": "opposite",
+    "speed": 1.09974,
+    "offset": 0.69287,
+    "walls": [
+     1.85
+    ],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case078 OK gap=2.507 z_min=3.811 z_max=3.908 wall_gap=1.677 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 63811,
+    "min_gap": 2.5067473743858937,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "0f7950c9fcbcd032cba72a612dccf021373c0ad26cf87a8324b488a12bb32e83",
+     "driver.log": "9cdaf02df68fa43c2b9e8c2f3496c22658fd927889f000d4ebbc370393f15cc6",
+     "result.json": "2f8e09f989ed21b94f36c620bf86cee3a5d6bcb99449f35dd4f21e147e86b210",
+     "commands.csv": "f5d64d3e4d70c7202edddaee345f40750fb3c3e0d0d0809658bfe00a5a6e094d"
+    }
+   },
+   {
+    "name": "case079",
+    "kind": "corridor",
+    "speed": 1.12117,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case079 OK gap=3.036 z_min=3.814 z_max=3.901 wall_gap=1.716 contacts=0 max_block_y_error=1.145",
+    "contacts": 0,
+    "contact_messages": 60314,
+    "min_gap": 3.0359300888478966,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "4eb3979042a9b5217c4ed4cd0ba5f0972409c05de66f67d5e637355cd430481d",
+     "driver.log": "d76d53478d08d50f8da4fbe4ec84ac15b99a40ed3203ad7680496d9494526daf",
+     "result.json": "1294a4d9844448817b340a84a55dfa241908a4ba9596e0783da22988ed45048f",
+     "commands.csv": "a8e4d624b0c3052138b50948cc1b8eab29d370340c2d30583249d7d9059c2ccc"
+    }
+   },
+   {
+    "name": "case080",
+    "kind": "original",
+    "speed": 0.90732,
+    "offset": 0.78754,
+    "walls": [],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case080 OK gap=2.244 z_min=3.820 z_max=3.893 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61346,
+    "min_gap": 2.2440680774175785,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "3fa50cb49de7beba0c6a9665c2e530b4be2db9ef8868afe10648b9b70ba00006",
+     "driver.log": "dffbff63b292f6ef67751f659014e7d99d326f0cd49335798731dd82ac068723",
+     "result.json": "ceb35e859ed7f0baf33b1a3d2d4d063a641b9056855d82ec08d4b7ac4c45e827",
+     "commands.csv": "23ba923c6c6c436c0efb9c2da4d4f4242fc8ad14e854f446e0214b3d170e9e28"
+    }
+   },
+   {
+    "name": "case081",
+    "kind": "mirror",
+    "speed": 1.13277,
+    "offset": -0.78284,
+    "walls": [],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case081 OK gap=2.259 z_min=3.828 z_max=3.903 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61107,
+    "min_gap": 2.258915760727893,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "75eee4435deed5b13c1e43b378c639a0ec3a7e3854179fddc8db35c193d60c23",
+     "driver.log": "0e1c66a685c5359e29a024f4678cb24e10df06b4e7d6d1df9524ed553ed05b89",
+     "result.json": "8d43cf69d2104dda28a33bf1e8fdfe0f64e8368700f0e09dea4029b0a16add81",
+     "commands.csv": "cb76ee8660b8b83d711c204f601569b2674b3c47217c3a1d864490b602c9b4f7"
+    }
+   },
+   {
+    "name": "case082",
+    "kind": "blocked",
+    "speed": 1.15845,
+    "offset": 0.74212,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case082 OK gap=2.792 z_min=3.833 z_max=3.921 wall_gap=1.756 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61353,
+    "min_gap": 2.791691180297742,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "71c5c558deb0521acd42a04814c6faca2a949c7569dd5e6be7ae0e0d10ed44a6",
+     "driver.log": "dda7ca8d3e856f6e6a48604c72327dcd51f7c1fcb357c926c601147f311b9149",
+     "result.json": "98773c34a861da3ad295e4c64c42c499883dde334414b5eb77bc517881087f99",
+     "commands.csv": "fb61ca4537bd307d548fff0534c9c9d2b2aa931cc0e291e42d457c0019f876ff"
+    }
+   },
+   {
+    "name": "case083",
+    "kind": "opposite",
+    "speed": 1.06791,
+    "offset": 0.45133,
+    "walls": [
+     1.85
+    ],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case083 OK gap=2.737 z_min=3.795 z_max=3.901 wall_gap=1.709 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 63145,
+    "min_gap": 2.73736219869509,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "c60a2581753005d4eb548b7a1bb213f921dcb50e4f2f609cc398b742df03e255",
+     "driver.log": "7df90a50600006229a89ce68ff9dda9903f701dfaf2acc5593eb236daeecf696",
+     "result.json": "fe5a1c4b7e89d0cc747b3529311c65da29061c54a46d907b4258ae2c238d9028",
+     "commands.csv": "f459791936d2e2ef6742582ab43176ea4603cbdd46d02ffe5dc9377218df90c5"
+    }
+   },
+   {
+    "name": "case084",
+    "kind": "corridor",
+    "speed": 1.14539,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case084 OK gap=2.921 z_min=3.812 z_max=3.900 wall_gap=1.708 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 59358,
+    "min_gap": 2.9214181367868717,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "26ba35b25a2a668c6b74b4333f5759a30bcda8174729ef1a92ecec210aa82234",
+     "driver.log": "7bffe40d24ddcf21b1d4fc8dba2d82b30b5b677233fc7ce5aea151ffd2121811",
+     "result.json": "f4a17a0f0a53db35687c83c953e8b57c559c57f61439e8f0b526891b827e5740",
+     "commands.csv": "76082cc17dd8c25d6cdfb8aef956562f3923d91401620c626d204836544a4f97"
+    }
+   },
+   {
+    "name": "case085",
+    "kind": "original",
+    "speed": 0.99231,
+    "offset": 0.78924,
+    "walls": [],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case085 OK gap=2.275 z_min=3.813 z_max=3.870 wall_gap=inf contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 61617,
+    "min_gap": 2.2752935155452527,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "dc0365f793ad96ffca8f75911dd791d31b482af4c6823377aa6d86c4ef0a1418",
+     "driver.log": "12fa9e774308be43107b093b0c402e7a53c9d44736e30de2a14fdacac3a2dd0f",
+     "result.json": "ca5aeda7db32bb7296461babfc2d4c3c0218a1998f0f2e48a819cdd117b95bd0",
+     "commands.csv": "e85d94e8bd67a96b766896dbf76716af9801b59ca6694c7f60ff7ffd66aae592"
+    }
+   },
+   {
+    "name": "case086",
+    "kind": "mirror",
+    "speed": 1.05844,
+    "offset": -0.77531,
+    "walls": [],
+    "source": "random7d",
+    "passed": true,
+    "detail": "case086 OK gap=2.270 z_min=3.822 z_max=3.893 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 59265,
+    "min_gap": 2.2699462013879312,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "8072483089276549e400901028f2552aa152b4a8bb676521474e0d93b1f01797",
+     "driver.log": "a8eb2d47a834a3ec16e5459eb030a0d049f0ef7768f3e05ec3e9a4faa7e9aa13",
+     "result.json": "ab05ff60e4636aeead724fe76f4a112007d0c7ce9e5c679e893b2612fe2fc80e",
+     "commands.csv": "3c5630107f86329a4e337de3395f2eb6d6cb5fc1ab6ff300621cdb3d0fbfc26c"
+    }
+   },
+   {
+    "name": "case087",
+    "kind": "blocked",
+    "speed": 0.92964,
+    "offset": 0.52076,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case087 OK gap=2.309 z_min=3.828 z_max=3.913 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60769,
+    "min_gap": 2.3092359657923613,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "de15f8942bf2de2acb46584647120bd0e5dda5c46d1b27ced62d594b13cb8e8f",
+     "driver.log": "592685d4c413e68da862f617c809dfd3571e060d66073ce2f5393c08b00164f2",
+     "result.json": "6246ad3e593589dd04ae764a84b41a710991271bdd3f46ea648719471542dab3",
+     "commands.csv": "55e13a7476d9a3f86877f018bba456cae05675d309ffd3dd4b14d8ebe423f549"
+    }
+   },
+   {
+    "name": "case088",
+    "kind": "opposite",
+    "speed": 1.13919,
+    "offset": 0.75247,
+    "walls": [
+     1.85
+    ],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case088 OK gap=2.201 z_min=3.832 z_max=3.933 wall_gap=1.719 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 64104,
+    "min_gap": 2.2008606353693203,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "391f966cdbeef0dc99d01411cb5ee99aabd9286cf562e880edbbd1984c0e4394",
+     "driver.log": "5e7e03828dca2e72e14a65ee88e6396fddf5b4ce5ea0faadf476edbdb2ce2ab6",
+     "result.json": "3c8c2ab82dd96255c322cffe0187ea236f73a5ef82346c9fce72f45507fee79b",
+     "commands.csv": "bdce65307fee42d9b4939d52d5bf0214f801b56864f84ee9892df3ee6a97bb7f"
+    }
+   },
+   {
+    "name": "case089",
+    "kind": "corridor",
+    "speed": 1.03996,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case089 OK gap=3.874 z_min=3.812 z_max=3.902 wall_gap=1.715 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61826,
+    "min_gap": 3.8740666682504976,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "0e3a4ac51619e96aafd4cb66efe359a895618197f403948e4eb58eef27361c75",
+     "driver.log": "53878860118e22e90a591b6d1a86df9a342770bdcced5154a239cc8ec5e92b4a",
+     "result.json": "befc5ccfcefbb251df8167a7a3a56dbe30469d79166da5f92a4fa24b53db5651",
+     "commands.csv": "0d96d9ba336fc99fb80707b7da449ae6a57e7ceaa3b0e70ef52988cbc0f18f4b"
+    }
+   },
+   {
+    "name": "case090",
+    "kind": "original",
+    "speed": 1.02048,
+    "offset": 0.48459,
+    "walls": [],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case090 OK gap=2.727 z_min=3.825 z_max=3.892 wall_gap=inf contacts=0 max_block_y_error=1.014",
+    "contacts": 0,
+    "contact_messages": 62024,
+    "min_gap": 2.727125433060267,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "c8540b8785dd8d313f9091d9fd30f5e83b1ef1d21885010d57b39d73a1891a4a",
+     "driver.log": "6272894dc07d0da2926f253dae5ffc8757424c6812ee33b2232ff54d6e4b4868",
+     "result.json": "55e55b16224ea1d4f1de6f06b8b0f12322d2a7aaa6702af6737f89432c98a017",
+     "commands.csv": "8ac3e6f27524268412e7f0c98bea9bced177b5980a43018719f6b5ca9be0b493"
+    }
+   },
+   {
+    "name": "case091",
+    "kind": "mirror",
+    "speed": 0.97107,
+    "offset": -0.45035,
+    "walls": [],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case091 OK gap=2.231 z_min=3.812 z_max=3.874 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 59725,
+    "min_gap": 2.231087951195858,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "cd2e6f2db1e358e15c94d0f6953d075cefff141a5e3212f40fc3a1157c9da9cc",
+     "driver.log": "9dae8869a19d6054ea7e92e52a2244aaa75864f474ea04eea6c97cd8537e7131",
+     "result.json": "928e44fcd4816bc8af3f45750b4f5521170de290979a05e4b25effa23ed5c339",
+     "commands.csv": "7b283232eeed696a94f5994f50bbde79f5ecaaa43e973e9c551a2f454ac11a67"
+    }
+   },
+   {
+    "name": "case092",
+    "kind": "blocked",
+    "speed": 1.09529,
+    "offset": 0.45532,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case092 OK gap=3.346 z_min=3.802 z_max=3.902 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60848,
+    "min_gap": 3.3464635922654224,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "55ba2779fc6d5b54ab1587de4d4e9fd67ff0a5d2302b6a8144b2f30779facc5e",
+     "driver.log": "32ba883313e287213e6065a6742854e70f0a8d387ff2c534b7f62c12c1b2fcd8",
+     "result.json": "03a52f2956afff4b9999cc3722b1f5354799b5f8b0b2689ed2196a866a172119",
+     "commands.csv": "9f8e734270a5b7de73dcf52675913027e6500ea30eb99aba422a7b92474a27c4"
+    }
+   },
+   {
+    "name": "case093",
+    "kind": "opposite",
+    "speed": 0.96347,
+    "offset": 0.5987,
+    "walls": [
+     1.85
+    ],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case093 OK gap=3.470 z_min=3.828 z_max=3.895 wall_gap=1.659 contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 64402,
+    "min_gap": 3.469667018574114,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "a0e3f37146394a2c23ec576abb4485346254913b004a593a0c15354b9c39741e",
+     "driver.log": "0fa770aab1b557ba746956a610b53c5eec3ee5262e1098ec33c95e5408871395",
+     "result.json": "fd2400f5a0f28e5898615630c5998899f3be7e87cc3f6e345a508c2c09fc0865",
+     "commands.csv": "3537508caf4802b66b1eae301e059424e031a8a8cbf2b3410edb9e572c633ec7"
+    }
+   },
+   {
+    "name": "case094",
+    "kind": "corridor",
+    "speed": 1.08842,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case094 OK gap=3.323 z_min=3.811 z_max=3.892 wall_gap=1.701 contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 61329,
+    "min_gap": 3.3234460381246382,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "48d828cbea5c1d3f463e55a76c2b390fcc077637867dcd45244c17a73bef3c4f",
+     "driver.log": "b28a6d91375f20770a55ac8608316ec97513b357f2fb5fe5b88715c6cd92c6bf",
+     "result.json": "8e75cd55fa892b53d7356876fee7937b5621acfe0056d9617e1a33eb6a68ee5e",
+     "commands.csv": "fab1b5ae983e3b11bc10546b022e2c4a065255c3aa03d022e58739f90cad6deb"
+    }
+   },
+   {
+    "name": "case095",
+    "kind": "original",
+    "speed": 1.04643,
+    "offset": 0.55746,
+    "walls": [],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case095 OK gap=2.321 z_min=3.807 z_max=3.907 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61202,
+    "min_gap": 2.3210009755674585,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "0f40aa3836d6f4dbf30507f5a7e2527fce55ead1aba11242bf1e802d19b8a6f9",
+     "driver.log": "66f7470c427610cbcb215de5d7f76926fbac2968ba6a3ed658f62ed164942fc0",
+     "result.json": "16ec85340438860e539df2319470f47895f16ab3451e55dd17d58571e8267721",
+     "commands.csv": "ab501ce40f7c25bd4b2d39dbebc03f0b29984a5b4bd7430fc070586fa7b04108"
+    }
+   },
+   {
+    "name": "case096",
+    "kind": "mirror",
+    "speed": 1.13312,
+    "offset": -0.78917,
+    "walls": [],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case096 OK gap=2.303 z_min=3.858 z_max=3.934 wall_gap=inf contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 61543,
+    "min_gap": 2.3032758231532022,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "e9e114f16da6c7b92513e58c9def13f51d9368ec8875073b50fee28598fc7dcb",
+     "driver.log": "a1b761e221ce34ce75a6b4c60831030e13bb1f2f2c7b5e32a20450316281d25f",
+     "result.json": "f22774bdf946ee48d1371d78aa44a41f88d0086c6614e47b327155934bc15618",
+     "commands.csv": "34c81155b07e5abc8e322cf2cd43096118d112c210726a6f54f15ed82849bb59"
+    }
+   },
+   {
+    "name": "case097",
+    "kind": "blocked",
+    "speed": 1.05346,
+    "offset": 0.43486,
+    "walls": [
+     -1.85
+    ],
+    "source": "random7e",
+    "passed": false,
+    "detail": "case097 FAIL gap=1.013 z_min=3.807 z_max=3.907 wall_gap=1.760 contacts=0 max_block_y_error=1.100",
+    "contacts": 0,
+    "contact_messages": 60913,
+    "min_gap": 1.013331614772694,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "1c90655bdcba60b3d98f47c9783dc79aae4e6b52be4b92af50b49cf44e66e2e0",
+     "driver.log": "5534255c8f01e38d586692ff920f70fc0a49ad84d6b74d7d17624271358e45b4",
+     "result.json": "bfd069947e28389ec2a75e811b7e1182ea05f6fb7b0211b364ba3a79c0597262",
+     "commands.csv": "c64005f8cb4fc2e3a89465352a82159609ea166d8f08b2d18bd7621ca64175f3"
+    }
+   },
+   {
+    "name": "case098",
+    "kind": "opposite",
+    "speed": 0.98687,
+    "offset": 0.67384,
+    "walls": [
+     1.85
+    ],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case098 OK gap=3.316 z_min=3.791 z_max=3.850 wall_gap=1.711 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 64185,
+    "min_gap": 3.315999637793775,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "9e7b238cd7288781dfe67b7d48996d257269e4ed77eb3c71cfa2e102a9c94975",
+     "driver.log": "a4135de14aec0ee6d98d9e5fa06c25ddfeb8ea9dbd62c407111db5d7c8bcd811",
+     "result.json": "6df11d3890b25c9d8bb5e4ffa5dacf693d2502c6cc50fafd47a0528dfed75a58",
+     "commands.csv": "d7757355e63b660745b4c34d100ca0e89e2ce2bd62ea3eb5751124528ca5d050"
+    }
+   },
+   {
+    "name": "case099",
+    "kind": "corridor",
+    "speed": 1.09901,
+    "offset": 0.0,
+    "walls": [
+     -1.85,
+     1.85
+    ],
+    "source": "random7e",
+    "passed": true,
+    "detail": "case099 OK gap=3.264 z_min=3.836 z_max=3.944 wall_gap=1.731 contacts=0 max_block_y_error=1.300",
+    "contacts": 0,
+    "contact_messages": 60820,
+    "min_gap": 3.2640947399835962,
+    "sha256": {
+     "check.py": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+     "motion.csv": "6580370e8523d43c964d21c2afbaccecca3cbe2163e4846d076c635b17049150",
+     "driver.log": "5fb8f398b7c9e7ff0047e78c0d6d2e2d8149c9663228c47ef49bb3acd8b65a71",
+     "result.json": "1969ac7f19bcaf15c5e1497c20eb577daf5e147d6c5c87b267e94bc540d58e9a",
+     "commands.csv": "1bc68b72178498ce55544ae080b5cb8d746ab9a764c5ede5d661d8188a5b203d"
+    }
+   }
+  ],
+  "gust7": [
+   {
+    "name": "gust0",
+    "kind": "original",
+    "speed": 1.0,
+    "offset": 0.63,
+    "walls": [],
+    "force_n": 0.0,
+    "passed": true,
+    "detail": "gust0 OK gap=2.168 z_min=3.827 z_max=3.915 wall_gap=inf contacts=0 max_block_y_error=1.300"
+   },
+   {
+    "name": "gust1",
+    "kind": "original",
+    "speed": 1.0,
+    "offset": 0.63,
+    "walls": [],
+    "force_n": -0.5,
+    "passed": true,
+    "detail": "gust1 OK gap=2.354 z_min=3.791 z_max=3.854 wall_gap=inf contacts=0 max_block_y_error=1.300"
+   },
+   {
+    "name": "gust2",
+    "kind": "original",
+    "speed": 1.0,
+    "offset": 0.63,
+    "walls": [],
+    "force_n": 0.5,
+    "passed": true,
+    "detail": "gust2 OK gap=2.293 z_min=3.831 z_max=3.918 wall_gap=inf contacts=0 max_block_y_error=1.300"
+   },
+   {
+    "name": "gust3",
+    "kind": "original",
+    "speed": 1.0,
+    "offset": 0.63,
+    "walls": [],
+    "force_n": -1.0,
+    "passed": true,
+    "detail": "gust3 OK gap=2.185 z_min=3.795 z_max=3.903 wall_gap=inf contacts=0 max_block_y_error=1.300"
+   },
+   {
+    "name": "gust4",
+    "kind": "original",
+    "speed": 1.0,
+    "offset": 0.63,
+    "walls": [],
+    "force_n": 1.0,
+    "passed": true,
+    "detail": "gust4 OK gap=2.294 z_min=3.825 z_max=3.891 wall_gap=inf contacts=0 max_block_y_error=1.300"
+   }
+  ]
+ },
+ "reaction_median_s": 0.5520864585000709,
+ "reaction_max_s": 1.0780526569997164
+}

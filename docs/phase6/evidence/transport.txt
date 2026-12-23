@@ -1,0 +1,19 @@
+delay status latency 0.036 s, FAULT scan time
+future status latency 0.027 s, FAULT scan time
+occlusion status latency 0.048 s, FAULT stale scan
+invalid_pose status latency 0.026 s, FAULT stale pose
+pose_jump status latency 0.053 s, FAULT pose discontinuity
+clock_reset status latency 0.025 s, FAULT clock reset
+obstacle status latency 0.031 s, VETO collision
+overspeed status latency 0.031 s, FAULT invalid command
+heartbeat status latency 0.352 s, FAULT stale heartbeat
+command status latency 0.351 s, FAULT stale command
+scan status latency 0.207 s, FAULT stale scan
+pose status latency 0.523 s, FAULT stale pose
+costmap status latency 2.017 s, FAULT stale costmap
+clock status latency 0.506 s, FAULT stale clock
+freeze_all status latency 0.212 s, FAULT stale scan
+mode status latency 0.050 s, RELEASED authority lost
+state status latency 3.006 s, RELEASED authority lost
+imu status latency 0.575 s, FAULT stale fusion
+odometry status latency 0.576 s, FAULT stale fusion

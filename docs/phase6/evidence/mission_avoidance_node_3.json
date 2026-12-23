@@ -1,0 +1,15 @@
+{
+  "tail_peak_mps": 0.04157499856471336,
+  "tail_excursion_m": 0.02914216393152916,
+  "injected_wall_s": 11749.092361368,
+  "initial_speed_mps": 0.8101157522173714,
+  "status_delay_ms": 344.19806099867856,
+  "zero_delay_ms": 344.0618029999314,
+  "settled_wall_s": 1.2353998359994875,
+  "settled_sim_s": 1.2000000000000002,
+  "peak_displacement_m": 0.7998657999300214,
+  "final_speed_mps": 0.010657871913778533,
+  "final_z_m": 3.802083496529741,
+  "zero_stream_samples": 467,
+  "nonzero_after_stop": 0
+}

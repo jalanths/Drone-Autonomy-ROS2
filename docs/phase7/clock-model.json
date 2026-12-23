@@ -1,0 +1,62 @@
+[
+  {
+    "hz": 10,
+    "clock_delivery_delay_ms": 0,
+    "phases": 100,
+    "rejections": 0
+  },
+  {
+    "hz": 10,
+    "clock_delivery_delay_ms": 5,
+    "phases": 100,
+    "rejections": 4
+  },
+  {
+    "hz": 10,
+    "clock_delivery_delay_ms": 20,
+    "phases": 100,
+    "rejections": 19
+  },
+  {
+    "hz": 10,
+    "clock_delivery_delay_ms": 90,
+    "phases": 100,
+    "rejections": 89
+  },
+  {
+    "hz": 10,
+    "clock_delivery_delay_ms": 120,
+    "phases": 100,
+    "rejections": 100
+  },
+  {
+    "hz": 100,
+    "clock_delivery_delay_ms": 0,
+    "phases": 100,
+    "rejections": 0
+  },
+  {
+    "hz": 100,
+    "clock_delivery_delay_ms": 5,
+    "phases": 100,
+    "rejections": 0
+  },
+  {
+    "hz": 100,
+    "clock_delivery_delay_ms": 20,
+    "phases": 100,
+    "rejections": 0
+  },
+  {
+    "hz": 100,
+    "clock_delivery_delay_ms": 90,
+    "phases": 100,
+    "rejections": 0
+  },
+  {
+    "hz": 100,
+    "clock_delivery_delay_ms": 120,
+    "phases": 100,
+    "rejections": 100
+  }
+]

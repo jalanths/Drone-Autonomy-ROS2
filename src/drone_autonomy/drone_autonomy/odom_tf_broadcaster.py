@@ -22,6 +22,8 @@ Preserving the source stamp keeps pose and scan on the same timeline.
 """
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.impl.implementation_singleton import rclpy_implementation
 from geometry_msgs.msg import PoseStamped, TransformStamped
 from rclpy.node import Node
 from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
@@ -72,8 +74,13 @@ def main(args=None):
     node = OdomTfBroadcaster()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except rclpy_implementation.RCLError:
+        # Humble can invalidate the wait set between executor iterations.
+        # Never swallow an executor fault while the ROS context is live.
+        if rclpy.ok():
+            raise
     finally:
         node.destroy_node()
         if rclpy.ok():

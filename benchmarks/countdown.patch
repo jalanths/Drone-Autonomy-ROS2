@@ -1,0 +1,13 @@
+--- scripts/operator_recovery.py
++++ operator_recovery.py
+@@ -69,7 +69,9 @@
+                     self.until = now+.8
+                     t['steer'] = now
+                 if 'steer' in t:
+-                    prompt = 'Holding position. L to land'
++                    remaining = 5 - int(now - t['steer'])
++                    prompt = (f'Observe for {remaining}s. L available for early landing.'
++                              if remaining > 0 else 'Observation complete. Tap L to land.')
+                 if key == 'l' or (not self.human and now-t['MANUAL'] > 6):
+                     self.direction = 0
+                     t['land'] = now

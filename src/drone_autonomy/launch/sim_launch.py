@@ -75,6 +75,8 @@ def generate_launch_description():
             'gui': LaunchConfiguration('gui'),
             'init': 'true',
             'factory': 'true',
+            # Keep simulated time updates well inside the 100 ms future-scan gate.
+            'params_file': os.path.join(pkg_share, 'config', 'gazebo_clock.yaml'),
         }.items())
 
     # ── MAVROS ────────────────────────────────────────────────────────────

@@ -1,0 +1,42 @@
+safety_supervisor:
+  ros__parameters:
+    enable_scan_fusion: true
+    # Independent upper bounds for this SITL course, in SI units.
+    horizontal_limit: 1.0
+    vertical_limit: 1.5
+    yaw_limit: 0.4
+    ceiling: 3.9  # Local command guard below the 4 m world limit
+    self_filter: 0.7
+    clearance: 1.0
+    projection_s: 0.4
+    # Wall deadlines remain active if the ROS clock stalls.
+    clock_timeout_s: 0.5
+    heartbeat_timeout_s: 0.35
+    command_timeout_s: 0.35
+    scan_timeout_s: 0.19
+    service_timeout_s: 4.0
+    pose_timeout_s: 0.5
+    costmap_timeout_s: 2.0
+    state_timeout_s: 3.0
+
+    # Predictive tracking parameters
+    track_cluster_gap: 0.22  # Split depth jumps while retaining adjacent beams at 8 m.
+    track_min_points: 3
+    track_assoc_radius: 1.2
+    track_confirm_frames: 4
+    track_max_age_s: 0.6
+    track_min_speed: 0.35
+    track_max_speed: 5.0
+    track_alpha: 0.5
+    track_beta: 0.25
+    track_max_count: 12
+    cpa_horizon_s: 5.0
+    cpa_miss_distance: 2.0
+    vehicle_radius: 0.5
+
+    # Braking state machine parameters
+    brake_hold_s: 1.5
+    brake_stop_speed: 0.25
+    resume_clearance_margin: 2.0
+    resume_clear_s: 2.0
+    handover_deadline_s: 5.0

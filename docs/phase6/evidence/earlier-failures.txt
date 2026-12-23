@@ -1,0 +1,2 @@
+opposite1 FAIL gap=0.986 z_min=3.838 z_max=3.914 wall_gap=1.698 contacts=0 max_block_y_error=1.300
+outbound1 FAIL gap=1.151 z_min=3.826 z_max=3.916 wall_gap=inf contacts=0 max_block_y_error=0.900

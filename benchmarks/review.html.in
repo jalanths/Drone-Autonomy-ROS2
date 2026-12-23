@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When hovering becomes unsafe | Flight evidence</title>
+<style>
+*{box-sizing:border-box}body{background:#091928;color:#eef6ff;font:16px/1.5 system-ui;margin:0 auto;padding:4vw;max-width:1200px}
+header,section{border-top:1px solid #345269;padding:22px 0}small,a{color:#68e5cf}h1{font-size:clamp(30px,5vw,60px);letter-spacing:-.04em;line-height:1.05;margin:16px 0}p{color:#b6cbd9;max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
+article{background:#10283d;border-radius:14px;padding:18px}canvas,input{width:100%}button,select{font:inherit;background:#21415b;color:white;padding:8px 15px;border:none;border-radius:6px}input{accent-color:#67e2c8}output{margin:12px;font-variant-numeric:tabular-nums}
+table{width:100%;text-align:left;border-collapse:collapse}td,th{border-bottom:1px solid #345269;padding:8px}section{overflow:auto}
+</style>
+<header><small>ROS 2 HUMBLE　 /　 GAZEBO CLASSIC　 /　 RECORDED SIMULATION</small>
+<h1>When hovering becomes unsafe</h1>
+<small>FINAL SIMULATION BUILD · DECEMBER 23, 2026</small>
+<div class="grid"><article><h2>100 / 100 crossings</h2><p>Zero recorded contacts. Minimum origin gap 1.523 m against the 1.2 m criterion.</p><a href="validation-crossings.json">Inspect crossing results</a></article>
+<article><h2>3 / 3 city flights</h2><p>All six waypoints, return, landing and disarm. No contact frames or logged scan-age rejections.</p><a href="validation-city.json">Inspect city results</a></article></div>
+<p><a href="README.md">Protocol and limitations</a> · <a href="trajectories.zip">Download 100 crossing traces</a></p>
+<h2>Earlier builds · reconstructed encounters</h2>
+<p>Replay a moving cube crossing a stationary command. The white line traces the drone. The orange square marks the cube. Both views share the same time scale and show the gap from the drone origin to the box, excluding rotor span.</p>
+<button id="play">Play</button> <select id="pair" aria-label="Trial pair"><option value="1">Trial pair 1</option><option value="2">Trial pair 2</option></select><output id="clock"></output>
+<input id="scrub" aria-label="Seconds since crossing began" type="range" min="0" max="16" value="4" step=".02">
+<div class="grid"><article>Earlier build<canvas width="600" height="440"></canvas></article><article>Revised build<canvas width="600" height="440"></canvas></article></div>
+<p id="message"></p><p>The planner was replaced by a scripted proposal. The builds differ in multiple respects. Bumper records independently confirmed contact in both earlier trials and neither revised trial.</p></header>
+<section><h2>Recorded city missions</h2><button id="failures">Show failures only</button>
+<table><thead><tr><th>Series</th><th>Run</th><th>Outcome</th><th>Seconds</th><th>Moving gap (m)</th><th>Contacts</th></tr></thead><tbody id="city"></tbody></table>
+<p>The historical timeout remains visible. The two clean series used the same laptop.</p></section>
+<section class="grid"><article><small>LIVE OPERATOR · ONE RECORDED RUN</small><h2>From alert to control</h2><div id="events"></div></article>
+<article><small>PHASE 7 · SYNTHETIC CALLBACKS</small><h2 id="counts"></h2><p>30 stale inputs, 20 brake decisions, 30 clear paths and 20 automated authority sequences. Clocks and output publishers are mocked. These checks do not measure stopping distance or human response.</p><a href="callbacks.json">Inspect measured cases</a></article></section>
+<section><small>PHASE 7　/　EARLIER SIMULATOR RUNS</small><h2>Operator handovers</h2>
+<p id="operatorSummary"></p><table><thead><tr><th>Run</th><th>Transfer check</th><th>Alert to key</th><th>Fault to manual</th><th>Steer to land</th><th>Late commands</th></tr></thead><tbody id="live"></tbody></table>
+<p>Times in seconds. An asterisk marks a shorter observation than the requested five seconds. This is recorded separately from the transfer criteria. Trial 8 recorded MANUAL 0.249 ms before the observer received LOITER. See the review notes for limits.</p>
+<h2>Sensor faults over localhost</h2>
+<p>Each bar shows the largest of three delays from fault injection to status, including any configured timeout. These are simulated sensor messages, not aircraft stopping times.</p>
+<div id="timings"></div>
+<h2>Keyboard follow-up with countdown</h2><p id="followup"></p><p>Two attempts recorded no acknowledgement and reached FAILSAFE without verified landing. All six final retries passed with full observation windows. <a href="followup.json">Review individual trials</a></p><h2>Clock candidate · 2 of 3 city flights passed</h2><p>All three showed a 10 ms modal time step and no logged scan-age rejections. Flight 1 failed the disarm pose check. <a href="clock-flights.json">Inspect separate candidate results</a></p><h2>Original physics campaign</h2><p id="running"></p><p>Zero contacts in 100 seeded crossings. Two clearance failures below 1.2 m — corridor 054 (0.797 m) and blocked side 097 (1.013 m). Four incomplete attempts were repeated.</p><a href="campaign.json">Inspect the recorded outcomes</a>
+</section>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), slider=el('scrub');
+function draw(){
+ const t=+slider.value,pair=el('pair').value;
+ el('clock').textContent=t.toFixed(2)+' s';
+ el('message').textContent=pair==='1'?'First recorded separation veto in revised trial 1 at '+data.veto.toFixed(2)+' s. '+(t<data.veto?'The proposal is still hover.':'The supervisor has intervened.'):'Trial 2 shows position data only.';
+ document.querySelectorAll('canvas').forEach((canvas,k)=>{
+ const c=canvas.getContext('2d'),rows=data.traces[(k?'original':'old')+pair],past=rows.filter(r=>r[0]<=t),r=past.at(-1)||rows[0];
+ const X=x=>300+x*23,Y=y=>180-y*23;
+ c.clearRect(0,0,600,440);c.strokeStyle='#25445b';
+ for(let i=-12;i<=12;i++){c.beginPath();c.moveTo(X(i),0);c.lineTo(X(i),390);c.moveTo(0,Y(i));c.lineTo(600,Y(i));c.stroke()}
+ c.fillStyle='#ff9c71';c.fillRect(X(r[4]-1.5),Y(r[5]+1.5),69,69);
+ c.strokeStyle='white';c.lineWidth=2;c.beginPath();for(const a of past)c.lineTo(X(a[1]),Y(a[2]));c.stroke();c.lineWidth=1;
+ c.fillStyle='#63ebd2';c.beginPath();c.arc(X(r[1]),Y(r[2]),8,0,Math.PI*2);c.fill();
+ c.font='22px system-ui';c.fillText('Gap '+r[6].toFixed(2)+' m     Altitude '+r[3].toFixed(2)+' m',12,425);
+ })}
+let timer;function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+el('play').onclick=()=>{if(timer)return stop();if(+slider.value>=16)slider.value=0;el('play').textContent='Pause';timer=setInterval(()=>{slider.value=+slider.value+.04;draw();if(+slider.value>=16)stop()},40)};
+slider.oninput=draw;el('pair').onchange=draw;draw();
+let failed=false;function city(){el('city').replaceChildren();for(const r of data.cities){if(failed&&r.passed==='True')continue;const row=el('city').insertRow();for(const v of [r.series,r.trial,r.passed==='True'?'Pass':'Fail',r.duration_s||'—',Number(r.moving_gap_m).toFixed(3),r.contacts])row.insertCell().textContent=v}}
+el('failures').onclick=()=>{failed=!failed;el('failures').textContent=failed?'Show all':'Show failures only';city()};city();
+for(const key of ['display','ack_sent','FCU_LOITER','MANUAL','steer','land','disarm']){const p=document.createElement('p');p.textContent=data.events[key].toFixed(3)+' s　'+key.replaceAll('_',' ');el('events').append(p)}
+el('counts').textContent=data.passed+' / 100 checks passed';
+
+const campaign=data.campaign,operators=campaign.operator,sec=x=>x==null?'—':x.toFixed(3);
+el('operatorSummary').textContent=operators.filter(o=>o.passed).length+' of '+operators.length+' recorded checks passed. Median reaction time '+sec(campaign.reaction_median_s)+' s. Longest '+sec(campaign.reaction_max_s)+' s.';
+operators.forEach((r,i)=>{const row=el('live').insertRow();for(const v of [i+1,r.incomplete?'Incomplete':r.passed?'Pass':'Fail',sec(r.reaction_s),sec(r.seconds?.MANUAL),sec(r.steer_to_land_s)+(r.five_second_wait===false?' *':''),r.late_commands??'—'])row.insertCell().textContent=v});
+const faults=new Map();
+for(const f of data.faults){const k=f.case.split('[')[1].split('-')[0];faults.set(k,Math.max(faults.get(k)||0,f.latency_ms))}
+for(const [k,v] of faults){const line=document.createElement('div');line.textContent=k+' · '+v+' ms';line.style='margin:8px 0;padding:6px;background:linear-gradient(90deg,#215967 '+v/8+'%,transparent '+v/8+'%)';el('timings').append(line)}
+const follow=data.followup,transfers=follow.filter(r=>r.passed);
+el('followup').textContent=transfers.length+' of '+follow.length+' transfer checks passed. '+transfers.filter(r=>r.full_window).length+' full five-second observations. '+transfers.reduce((n,r)=>n+r.nonzero_after_loiter,0)+' nonzero outputs observed after LOITER in successful trials.';
+el('running').textContent=[['City',campaign.city],...Object.entries(campaign.crossings)].map(([k,rs])=>k+' · '+(rs.length?rs.filter(r=>r.passed).length+' of '+rs.length+' passed':'no complete series exported')).join('　')+'　Interrupted city runs · '+campaign.interrupted.length;
+</script></html>

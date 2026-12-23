@@ -1,0 +1,2246 @@
+{
+ "manifest": "17b332dbb5967f2705896845f94d5c6660b37f9bb5392c07d2b630db43cc20c3",
+ "checker": "c38751a249c0b2a018721aae980c35330208e901d59c604638ac78334c5c1940",
+ "records": [
+  {
+   "name": "case000",
+   "kind": "original",
+   "speed": 0.95042,
+   "offset": 0.53576,
+   "walls": [],
+   "passed": true,
+   "detail": "case000 OK gap=2.194 z_min=3.856 z_max=3.943 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57679,
+   "min_gap": 2.193970131173839,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "4831a53ed032bb8c30e46dc64289e422503d61b69bfb4b539c016be0c3ac98ba",
+    "motion.csv": "6ab8f9276902bdfef011546e52526c591a8669d682d24413fc4ffe72814db93b",
+    "commands.csv": "992e808cdedec29904dcfc018e972de7dcc75ec777093f26a5c839c810cbd071",
+    "driver.log": "869c1df0ddff8f10aaf280706f425d2ffc88d40442cff298a423ec74ddc4ddf3"
+   },
+   "redacted_driver_sha256": "00415cfe5594e264776bd884d41f8368da039f1afbf708d64c856de9425ef133"
+  },
+  {
+   "name": "case001",
+   "kind": "mirror",
+   "speed": 0.98655,
+   "offset": -0.40272,
+   "walls": [],
+   "passed": true,
+   "detail": "case001 OK gap=2.026 z_min=3.814 z_max=3.882 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58141,
+   "min_gap": 2.0257964695766826,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "a9b9399e9948098dd68ae2d5d62cdb7bf618de18b82420cbb67ccefcc2c4f254",
+    "motion.csv": "5f7e1f76915dd7b641be93a6caf84161d161580d62285976ef2a3617aeb8e26a",
+    "commands.csv": "10d39a748ccfbe267c643e886c4260633a0025100053fdacb03ef56eb00de8bc",
+    "driver.log": "87713d72bdf5b117ba1724cfddd57f02a9da7fdf974665df8a591ee101960c7a"
+   },
+   "redacted_driver_sha256": "69b584e80cb942cc44a1d5d45477ee8f397c56b1591635e9418d55de429ddbed"
+  },
+  {
+   "name": "case002",
+   "kind": "blocked",
+   "speed": 1.0754,
+   "offset": 0.62465,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case002 OK gap=3.563 z_min=3.826 z_max=3.904 wall_gap=1.761 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 57523,
+   "min_gap": 3.5632048853956917,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "38bb696af77f57b9f62271b9b92c0236f00522a1d71562146cc0ef0458358db5",
+    "motion.csv": "a5a8bfc256c8818187d8801c68f170f8b822b97c7379476f25cdb9ee625e2da3",
+    "commands.csv": "3f3c1794669553ff6b1c86f63f5b21ebdb91231ed98efab883abc8ea8c79a6b4",
+    "driver.log": "ee49d277f78dca92263f3a7836a66c2d790bd5c69ec7ac6a0a613a38f054e9e2"
+   },
+   "redacted_driver_sha256": "c715707c16c716194475319c95321a9b22e785991e4ca11f447b359cb37e686f"
+  },
+  {
+   "name": "case003",
+   "kind": "opposite",
+   "speed": 0.91428,
+   "offset": 0.68519,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case003 OK gap=3.553 z_min=3.817 z_max=3.912 wall_gap=1.712 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 61723,
+   "min_gap": 3.5530361520394615,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "c4a93c1604a9be06d8697ae6ae362ce407c6329b1c99bdbb735cf53ffe7851af",
+    "motion.csv": "ac4cd5f071e6363eeaa543e16625cafe41a5db994c0c44ef572f6e25e6c53f79",
+    "commands.csv": "2fea47bb3990c2c9f506fcd95ca894dc513c9de2b362c36f86f74ffbb1d3bf69",
+    "driver.log": "8f8a8c7ff2d4d12f525462bf0e2795e40cb47fd0e33763a708e13a58267ae38b"
+   },
+   "redacted_driver_sha256": "64a9a79bf312b67087ddb6c8f53e2db2ce7c10f6073ac48a50bb0e6dd7960b5c"
+  },
+  {
+   "name": "case004",
+   "kind": "corridor",
+   "speed": 1.01195,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case004 OK gap=4.102 z_min=3.771 z_max=3.849 wall_gap=1.729 contacts=0 max_block_y_error=1.294",
+   "contacts": 0,
+   "contact_messages": 58285,
+   "min_gap": 4.102059678892408,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "ff8fac08bf8d15f1781dcbc910b610ccb6bf71e16a702a8079562f93dce31413",
+    "motion.csv": "cee87bb84e0a07e6145df05b81ff38230200f27556a699a5cdac44a584645ee4",
+    "commands.csv": "496ba69a8bb0322246153509e2842b148a2daa9f9b4cd417fb696786693613eb",
+    "driver.log": "aba14db332ead2623954b76e82d78a7c64213426c001ee4eb09400b14c0b525f"
+   },
+   "redacted_driver_sha256": "d6eaa333415905b1e4dda197b392f6d8baa24e137d38d7558b4ad7e195e2b743"
+  },
+  {
+   "name": "case005",
+   "kind": "original",
+   "speed": 1.14982,
+   "offset": 0.78378,
+   "walls": [],
+   "passed": true,
+   "detail": "case005 OK gap=2.148 z_min=3.806 z_max=3.923 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58141,
+   "min_gap": 2.1484857017537635,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "e90ecf03dc0a787c0752a88f78fb64f5ed8753882ea4b024eef2c91a39524708",
+    "motion.csv": "c649958379e381bf4cc7be80bf290dd15804d4614746510ee5dedc0a2ddf8ff3",
+    "commands.csv": "9a65632d889642fa4fc659abe6021a79fd495ea95479dae6f67be70fcfde6464",
+    "driver.log": "41fb67a23fa854522663e0bf9d1f69d34460633e0985be71bd7e977186e1b56b"
+   },
+   "redacted_driver_sha256": "8ca8d71e509f1e20535c6e010702a2724b6b79ae738689da729d1aa97d7a12ed"
+  },
+  {
+   "name": "case006",
+   "kind": "mirror",
+   "speed": 1.00968,
+   "offset": -0.46701,
+   "walls": [],
+   "passed": true,
+   "detail": "case006 OK gap=2.143 z_min=3.833 z_max=3.907 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58958,
+   "min_gap": 2.1425386523088954,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "dc50d5506029bba190c01e140cef5f9ae7bef9b9f6c6560f6f14994c451acdab",
+    "motion.csv": "9c6effd954ad53b0ddd4fd13a515c7d39e38eed9b7e2bcb54cc8aec94945611e",
+    "commands.csv": "936728a4faad2ac7d22e93d14b5242bde164f9cc537be99d2224162345e4b2f4",
+    "driver.log": "d3639b943ee0ea6f8204b6b50b84974d7197d29386309d01b1b7045f9ec46a41"
+   },
+   "redacted_driver_sha256": "eea3a010cf9836f8440987ef0e74a15db7e05bd9a12d53862ff8ba82f268da8b"
+  },
+  {
+   "name": "case007",
+   "kind": "blocked",
+   "speed": 1.0066,
+   "offset": 0.55794,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case007 OK gap=4.269 z_min=3.841 z_max=3.931 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57285,
+   "min_gap": 4.268861361024589,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "38ef990d6ae10f9c15c8aef60f6925d442c68c397a7a6c7f410d2987aa00f8ad",
+    "motion.csv": "0f4112e4309fc4214505217344c9d7fd44e6b479e81ff67bc816c5bc14352e9a",
+    "commands.csv": "0f76d525e79145a45fe13f0bf0a0fc84974f8a484695d929f3cab304344c1116",
+    "driver.log": "1eaf6a1da5f0a002933ae13d95af3337963173cdab0dd3a23d623a3a3688ec06"
+   },
+   "redacted_driver_sha256": "ce34b93f3645a62696349ead04f2e8e2d501c01225b60aaf5ed7eeda0227b472"
+  },
+  {
+   "name": "case008",
+   "kind": "opposite",
+   "speed": 0.97925,
+   "offset": 0.45379,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case008 OK gap=4.322 z_min=3.822 z_max=3.926 wall_gap=1.736 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 60352,
+   "min_gap": 4.321917314184213,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "2ef3f7c3f05a7aff99f1313ef242db7bb129d6f5ee55c6abdb7c1eb40cbaba2f",
+    "motion.csv": "25f2ab17f7a5f29c2b164cbf37c74d2312330fcf4d8c2bd4ef265fe21af35aa0",
+    "commands.csv": "4aff499357d0e9f1526d155f9ce2a84061d92b6a8cc07bdcfbfd12daf8611e3b",
+    "driver.log": "d9926dd52651499c8a62172ea1a0db726b05185d2df6a8df7d6e4139fe9c2f56"
+   },
+   "redacted_driver_sha256": "4e92aecad06485073b214e3d2035663c6af4434e3b82a56fad724a3dfb1cbebb"
+  },
+  {
+   "name": "case009",
+   "kind": "corridor",
+   "speed": 1.15722,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case009 OK gap=2.724 z_min=3.826 z_max=3.929 wall_gap=1.730 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58125,
+   "min_gap": 2.724161097254161,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "5670a9677c39d03c7f701a3bc4988d4608e67881a2292d3c67b8ac8e0c5ccd47",
+    "motion.csv": "593f59198d4248fb74e25dcad9d2ad1dc864a187475d4714a97a8eca0bf6a9e7",
+    "commands.csv": "b1c849e27eb834011ec28046a96b17770f516f1c37d4d3290338988aa85c207b",
+    "driver.log": "e100c163feae3df603b841eeb41d29604047f4bbfef12eb9bef1d50943f60f02"
+   },
+   "redacted_driver_sha256": "21b386bccb2fc617aac98476843dfb9220e7a8f6a7af2a54a906555200f49632"
+  },
+  {
+   "name": "case010",
+   "kind": "original",
+   "speed": 0.93986,
+   "offset": 0.78236,
+   "walls": [],
+   "passed": true,
+   "detail": "case010 OK gap=2.204 z_min=3.814 z_max=3.920 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58234,
+   "min_gap": 2.203833996263532,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "b1bbbbe66c66a1e5fc1f5b9530b7fafacebc9da57baad9acec4bcbb60635b569",
+    "motion.csv": "30026dc6a229e651ca5fcc7e3deae581135aa1d2017357c97e695fac7f666369",
+    "commands.csv": "415450b7a4e955f87235388613f79ac6256595f68627383faee18997851b8067",
+    "driver.log": "81bf65cb2180d0ca7687908992404aad70f85a4206173a25827d6066ec4651ba"
+   },
+   "redacted_driver_sha256": "5bd7337335b5f03d58b713704f0d25e61419f87abf0e237d2aa094a9947d56d4"
+  },
+  {
+   "name": "case011",
+   "kind": "mirror",
+   "speed": 1.17127,
+   "offset": -0.58096,
+   "walls": [],
+   "passed": true,
+   "detail": "case011 OK gap=2.098 z_min=3.824 z_max=3.915 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57390,
+   "min_gap": 2.0975298248447514,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "4af3467b90242b6d631f51270aee64660938539c8db4848318d364aee2a6e449",
+    "motion.csv": "27ce9e3c88f60cb696579a212eacb5dbdb413f2c6767d6b8fdd926e17e7ff5e2",
+    "commands.csv": "4031be4bcdad1a3c3b9b7b13d34d31244452d49a5007cbfd0cb7128d4b2d62e5",
+    "driver.log": "622d45e6288ff8cc6437563314de1fd22c21012c4b1311540fe2e08b35f98cff"
+   },
+   "redacted_driver_sha256": "4a269de3d741e9cc0debaaa21ae57ed34d7ecce63e99b8653d0c271e23da9d9b"
+  },
+  {
+   "name": "case012",
+   "kind": "blocked",
+   "speed": 0.97436,
+   "offset": 0.40864,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case012 OK gap=4.339 z_min=3.830 z_max=3.903 wall_gap=1.760 contacts=0 max_block_y_error=1.200",
+   "contacts": 0,
+   "contact_messages": 58275,
+   "min_gap": 4.339284561021162,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "62fe7c8d41e05e6e6e7ef7d54442e8ac2039290f9fd67562b55b25db4d6e253e",
+    "motion.csv": "a1ad24bf643157cd2c5dc0665acbdd77f242624a453c76944342bea56beb2a2a",
+    "commands.csv": "238547221ba9bfcc42d555dee2d50b920a955487ee4e2cb151f7a936e035ef86",
+    "driver.log": "81178c5f8a68d6f571f4e5e8d76fe5db169ba91e96f8e244fabebe4b4a29e110"
+   },
+   "redacted_driver_sha256": "f4b6081b6970019994ef719b4f184cc12e4579738f8c5c0f4e56c70a89567544"
+  },
+  {
+   "name": "case013",
+   "kind": "opposite",
+   "speed": 1.12145,
+   "offset": 0.58724,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case013 OK gap=2.394 z_min=3.830 z_max=3.921 wall_gap=1.724 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 60606,
+   "min_gap": 2.394375535942612,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "3ebfe8b3cc416d4b9dc8297a1311cd2f0cbd3040357ad2bc7380a7e82c9d8bed",
+    "motion.csv": "8cb500c32c4fca0226a2033c5e6427a9d6df2ed3cf54bd7561b6c8a71562c2c9",
+    "commands.csv": "d2b597430353d75de00f0f75caf0fc9a8289af6dc899a35e1263aaf7242fe570",
+    "driver.log": "c621e832235a3dfe39ea8cc19a4715b574f078584c3f9f9f87be8118d0bd2355"
+   },
+   "redacted_driver_sha256": "875530171e9de97c631ec458dbfab009cbe7fef00313ff2461a267d686017949"
+  },
+  {
+   "name": "case014",
+   "kind": "corridor",
+   "speed": 0.97212,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case014 OK gap=4.311 z_min=3.825 z_max=3.931 wall_gap=1.716 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57827,
+   "min_gap": 4.311369157476485,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "305f377a79763811c52558dfee9dd8eddc9080d403cf15f9ed9159640ef38727",
+    "motion.csv": "b5d575495d6d65e666d1d7b76432fb680c7a5c3c7e98846386141935b699cdb2",
+    "commands.csv": "44df42b0aa49578c2f8d6e3bec669aca881a32caabdf9bd83b448a050bd50866",
+    "driver.log": "e375b75b12e61feef810bb6345e2a154bb5de32de9ad4d055f1e463a64507e7f"
+   },
+   "redacted_driver_sha256": "c5b475e4e2db0cb61ab62bc38b20bef4b4aed93ac49013a8bc72c4258db10141"
+  },
+  {
+   "name": "case015",
+   "kind": "original",
+   "speed": 0.94961,
+   "offset": 0.40265,
+   "walls": [],
+   "passed": true,
+   "detail": "case015 OK gap=2.007 z_min=3.814 z_max=3.900 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57397,
+   "min_gap": 2.0065282446505854,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "003c8199a718997be2d1de528d4d4eeecac4c8c8ae6684f3866aceec9d7b33bf",
+    "motion.csv": "51a16982934e7f3c30f44a48e0330196d2eca99f9af15f25cbb30af28378a0ed",
+    "commands.csv": "6760a10458886d43850be8dc85d2b42f7f00a4d211b892d4a275bff6ed2c38e3",
+    "driver.log": "6d732261ead3751c1beac22ba3092bc5a549e088a80cb0433ee31b9ea17f1f58"
+   },
+   "redacted_driver_sha256": "64e9bcb90be041d2f1509edbca91884be499cc625b7703b2e0a6262c5a5ba600"
+  },
+  {
+   "name": "case016",
+   "kind": "mirror",
+   "speed": 1.11534,
+   "offset": -0.50551,
+   "walls": [],
+   "passed": true,
+   "detail": "case016 OK gap=2.157 z_min=3.827 z_max=3.908 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58066,
+   "min_gap": 2.1568519600077374,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "4a74532d35cc5771ff9369304f7ae8ee8828db225e81fd7416285d81dcb7abff",
+    "motion.csv": "372df615ba489a68b10533c2ba769af32d76efea970276cf67034ff652c2454a",
+    "commands.csv": "c0b436c88944bd8feb95f76a4e9b6f43c98a35d363482aac0c484296d3de8a33",
+    "driver.log": "41505679c20eef34d64c359c28ddaf7e98dc5040c0b22b0358afdb9c3a833bb5"
+   },
+   "redacted_driver_sha256": "d933715e6a2e28ccfeae32d10256453128a647ae22d2a8165da3645c55172438"
+  },
+  {
+   "name": "case017",
+   "kind": "blocked",
+   "speed": 1.16729,
+   "offset": 0.55968,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case017 OK gap=2.796 z_min=3.820 z_max=3.923 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57221,
+   "min_gap": 2.796006836885849,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "508c0f0fb74ff802320662d44d3b3fa8587558fffa18b984f3455dd758f7fb14",
+    "motion.csv": "c2722c554303292c9099f20ca00af60164679026cdb32c00ae3fcd4cbcec0a58",
+    "commands.csv": "81303d1df06ffcea66fd66797e9e735d03f3929cf06536f1ef0a5a7561a27175",
+    "driver.log": "04802d1fbe7a061641acba66fea686392fbcdf793a610d9052a824a004c55eb9"
+   },
+   "redacted_driver_sha256": "3301d0107a56156e179256dcc748abc732ede18d21963da33c438df528176563"
+  },
+  {
+   "name": "case018",
+   "kind": "opposite",
+   "speed": 1.15322,
+   "offset": 0.63973,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case018 OK gap=2.920 z_min=3.833 z_max=3.899 wall_gap=1.735 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 60486,
+   "min_gap": 2.9201808444108597,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "43c40455b6c8c1090433a58554164753185afae69d8b29e9d96f361ac43e2098",
+    "motion.csv": "50ee2a71412618bb862ad5e64c923c9137e243ee4c773e416793e3760285e697",
+    "commands.csv": "4951d06fc95866575ec572dd05f7afae4a17deed9e7bc1496926c2043c364533",
+    "driver.log": "d8c9f38cb32c59e2d4b1feb980265495badd72c0e84e896e5022d94d66c4b19a"
+   },
+   "redacted_driver_sha256": "66df58a25b302f10152d185894f73f6cbac87054b12b9eeb387b96e4c159b550"
+  },
+  {
+   "name": "case019",
+   "kind": "corridor",
+   "speed": 0.97292,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case019 OK gap=4.316 z_min=3.842 z_max=3.935 wall_gap=1.719 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58193,
+   "min_gap": 4.31611421029508,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "6677318e129092c493af03f7e2bd75efb46858a7d5943ffe098b5a6804cfa8a2",
+    "motion.csv": "27d720aca8669212c62b4395ecc0a8713988d8927e7830f2cbb8e9ce0bdfa0a4",
+    "commands.csv": "10ed80d304a2d7bd7f533135aba255b947eb490788be591f62cbe20a2c6f0fcd",
+    "driver.log": "b95d75795f9df14e9b68cc726335555fb3a0cab66588ad933f60f26644aed3e4"
+   },
+   "redacted_driver_sha256": "b3f1489b08fd03c94891dad8011d8fad377c82f59b63354267d8f6845f1940a2"
+  },
+  {
+   "name": "case020",
+   "kind": "original",
+   "speed": 1.09198,
+   "offset": 0.78401,
+   "walls": [],
+   "passed": true,
+   "detail": "case020 OK gap=2.153 z_min=3.853 z_max=3.922 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57863,
+   "min_gap": 2.153278835126671,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "a84c531050c216c943cb4f311ddcf44dd2bfae8bb9ea3c8adbfc0e07d613ec62",
+    "motion.csv": "22eaa5a5aa7b4c9857eb5c76498d13015624cde8039354731bb29577f0f91728",
+    "commands.csv": "5cc42d18f8483e065ecc456b56059a607d7592126ed542a0dfc35cd55842413b",
+    "driver.log": "306954df066c161ef6fce759bf67d3889aaf1b9d7419e6e2efa79f8741f0d4f7"
+   },
+   "redacted_driver_sha256": "104a0788b89ab32c1750a6742a9b42ff10ca05285e4529b9f09446fe36db2711"
+  },
+  {
+   "name": "case021",
+   "kind": "mirror",
+   "speed": 1.11018,
+   "offset": -0.4428,
+   "walls": [],
+   "passed": true,
+   "detail": "case021 OK gap=2.108 z_min=3.812 z_max=3.941 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57216,
+   "min_gap": 2.107821815070347,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "291bbf1ec056db5454076c39b86631e6a6495c84625ee5b043f6596b621c4b79",
+    "motion.csv": "da09ddab3b7964de5944b004a8808bbcc678e5990f9a7f6f7d2c13b87fe84f94",
+    "commands.csv": "6f0e0ac85b842431b47d346fc24b9c2e225f1cda7458375f54336cf02a97116f",
+    "driver.log": "eb3ddaa477c40737960b04321c34a70bbd22a6c9933af9792bad69b78eafc646"
+   },
+   "redacted_driver_sha256": "713707c9fc6f6906bf952a0acd700060c07cf2523871c28f552854467121a88a"
+  },
+  {
+   "name": "case022",
+   "kind": "blocked",
+   "speed": 1.17312,
+   "offset": 0.68131,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case022 OK gap=2.728 z_min=3.837 z_max=3.917 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58213,
+   "min_gap": 2.728115023406394,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "4365b451a526ed5fbc7c4676cc9ef77fb322b555c2d54f8477c73f53fef585db",
+    "motion.csv": "b18fc0fcff5ceceb46ac10f0a37c42a9d8cae3d0f96f9507bb27caf7f68b27db",
+    "commands.csv": "fc1b4527b1c6d7872fa1066b027abea5b127e91eecfe3da5541c4ffc1f8dacfe",
+    "driver.log": "354bb04bcee0183f5f4d3410fb1444c6fc34eb25c0e11683ed1dbea53096f1b6"
+   },
+   "redacted_driver_sha256": "d11d8be98d599aa98ca6340d3dc1d00b8d88fab77f4bb25bcfcb8b134c285794"
+  },
+  {
+   "name": "case023",
+   "kind": "opposite",
+   "speed": 0.90119,
+   "offset": 0.69562,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case023 OK gap=3.692 z_min=3.784 z_max=3.887 wall_gap=1.711 contacts=0 max_block_y_error=1.057",
+   "contacts": 0,
+   "contact_messages": 60399,
+   "min_gap": 3.6917716386420754,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "d3633b20170f55307bedef295de07d27791ef58d02ca8c874b9b0aadf76af297",
+    "motion.csv": "00f8aed4a73e6a72c626b46ffef4d846aa273fa88af8fc15f1ace7aca9d87d60",
+    "commands.csv": "963ea7ea7dff44eeb08c5bdb5fee6b9e107de0e7fbc52c6222bb54cc973a4b88",
+    "driver.log": "909dc89dc7c5297688ed0dd7949ee214f59bdffcdc1b90eae5cbc8539f734e28"
+   },
+   "redacted_driver_sha256": "0e4d4fea868c8d66618e21247df0187535c2268c88cd7751469f18375fddde7f"
+  },
+  {
+   "name": "case024",
+   "kind": "corridor",
+   "speed": 0.90706,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case024 OK gap=4.404 z_min=3.837 z_max=3.914 wall_gap=1.729 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58153,
+   "min_gap": 4.403768381087852,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "dfbc8483dcfd0f9ab5ada8429aad4016caa4dd9d0d60dc32b473e1474c951dd8",
+    "motion.csv": "50b08b58fda7a35b8e6963edd9ce6726af1375220c3afe9e332667aa440c0c89",
+    "commands.csv": "a78698975a5b8f1780923ba3c107bf99480e908b2894d066a151b6f56b8793fd",
+    "driver.log": "1b4d135f2cafb7696a20924c1cda1939db95b774724133d0c86d0c4bcd8f2305"
+   },
+   "redacted_driver_sha256": "f34e37f11042c44751fcc2dc01d529963ca29254fdf97573791f2f0c3ce57bf8"
+  },
+  {
+   "name": "case025",
+   "kind": "original",
+   "speed": 1.01811,
+   "offset": 0.56167,
+   "walls": [],
+   "passed": true,
+   "detail": "case025 OK gap=2.239 z_min=3.836 z_max=3.913 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57352,
+   "min_gap": 2.2393450961634116,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "9d74a53b19ac8a9b8446ec6a20ed8c36db71010ee2a301d0a5409d851c4e710e",
+    "motion.csv": "7caf70547c1348b21eb847c53a864ef74441e252e75899bcd87a25503d3a7f5d",
+    "commands.csv": "0eb522e3b2dd737b68083e7bd13ade68a92052fc337ca28f7ea1847a81aa5e7a",
+    "driver.log": "952a40990ace9c93938aa405929fc426c70c01d889685a2ed73c722023b14209"
+   },
+   "redacted_driver_sha256": "0e059bb932ca070089c7fb21d8c65990acfa6889ec1e42f5906f5570a9128298"
+  },
+  {
+   "name": "case026",
+   "kind": "mirror",
+   "speed": 1.09573,
+   "offset": -0.48059,
+   "walls": [],
+   "passed": true,
+   "detail": "case026 OK gap=2.149 z_min=3.787 z_max=3.873 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57578,
+   "min_gap": 2.1494823794567792,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "796788137ac22852a976708d525d7d8c7180bbf8bfdd1a5a6a31f519fb113e8e",
+    "motion.csv": "d3c815a9b22dbb5dad669476f99d1d17883089c97c661e197d2b2c530b90100e",
+    "commands.csv": "c9a8c13939197ca9c6875d75616f9a15b1b457dff93067e4192f7eb5212279bf",
+    "driver.log": "1f4fe27d1c4da56761f35e9c5edc72b214d2b1aa5e7922b780a760f44164d692"
+   },
+   "redacted_driver_sha256": "1d667eae2baff0aaa0974c39fa152cd8f3fbdb00f245d11f414a76e4e85d4c2a"
+  },
+  {
+   "name": "case027",
+   "kind": "blocked",
+   "speed": 1.10542,
+   "offset": 0.73822,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case027 OK gap=3.247 z_min=3.832 z_max=3.916 wall_gap=1.760 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 57537,
+   "min_gap": 3.247121246128959,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "cb76d94e1a511fdf20ee5505608352f5f8a93577b659a3768c335e0ff3d54c5c",
+    "motion.csv": "18c080912ad0a981a5edeb9ec5ba4ffbdb469b739d21d6c189889a0077414a26",
+    "commands.csv": "d499ee2b4786b5bcf43073e1d2f01de673f562c677549a349805c1374f8575cd",
+    "driver.log": "3b6354b15822c12b3bc07823b0db09f836465ecf09bb239aec4e3d5f07818a6d"
+   },
+   "redacted_driver_sha256": "209712b8a76d608ae6f422cf4c3eabdff1beb7b4cc9fb4d7b5502ee8f70c417e"
+  },
+  {
+   "name": "case028",
+   "kind": "opposite",
+   "speed": 1.16345,
+   "offset": 0.6594,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case028 OK gap=2.058 z_min=3.816 z_max=3.893 wall_gap=1.713 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 61064,
+   "min_gap": 2.0577596874389394,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "277f1caba2c9390b2828687ea138a6dc8bc2ab2ef6ac2d0804f849d670383e70",
+    "motion.csv": "69a43837eed50da4dac721218b062fce33414ed38c854fad25dc38a3c3a83167",
+    "commands.csv": "044dedcd2991c2eb9cd7725e4f89e3883da5adffecbadc6ddb5e7e21cb742d64",
+    "driver.log": "6066d0457b4c82fba7bfe83c446026a6e173aaaa0b13f6dbf73b08b61a0e824a"
+   },
+   "redacted_driver_sha256": "df90b5062bb23e675ebe7f346e294469288f20ba65e3805c840fa8461323a646"
+  },
+  {
+   "name": "case029",
+   "kind": "corridor",
+   "speed": 1.03202,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case029 OK gap=3.960 z_min=3.831 z_max=3.934 wall_gap=1.730 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57551,
+   "min_gap": 3.9597645158551664,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "02749ec2459d331273cd35f851d7a6e5ab8c2b9741e3a3c3369fd7f789063cf1",
+    "motion.csv": "3944fe28b0da8939bf63738bcf0fa39045d0ae21c78fe3a398deac7effd1bdc6",
+    "commands.csv": "d46d74bd3062470a977170cb7976910d905ca8d0ef1f7bbae641689e581f7ef6",
+    "driver.log": "3f610724eb8ae52d56e6df590d8bb17729ddc5476a9f701907414e323e5b239e"
+   },
+   "redacted_driver_sha256": "8c83a89cc4db705552c7f7cb804de502d534cb52d4e87cdefae24aa3a1f4b93d"
+  },
+  {
+   "name": "case030",
+   "kind": "original",
+   "speed": 0.95841,
+   "offset": 0.51087,
+   "walls": [],
+   "passed": true,
+   "detail": "case030 OK gap=2.184 z_min=3.859 z_max=3.938 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58078,
+   "min_gap": 2.184414478542429,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "fefee502cdde4f1cc1e894bed0ee3d82cc07953de7abb348a5300c68572159f6",
+    "motion.csv": "f2149c4252a65fa6280e94dbb491401005ce5eb0652822f072f8b300839c68de",
+    "commands.csv": "0f81d2819e21dc5aa56a0f5f3b8aa5869d520fc7af6d267d0898db43842dc420",
+    "driver.log": "182a463085798054baac7cc2582c4b81e3d8bbf8d53657bf3a0f0b5ab072a132"
+   },
+   "redacted_driver_sha256": "ebe33ad61773ae3932ea8637f60795bcff5150088f7fc0758c624f45e77f2875"
+  },
+  {
+   "name": "case031",
+   "kind": "mirror",
+   "speed": 1.11463,
+   "offset": -0.67952,
+   "walls": [],
+   "passed": true,
+   "detail": "case031 OK gap=1.523 z_min=3.814 z_max=3.900 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57630,
+   "min_gap": 1.5231547719444072,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "a584e15ba17dff0823ff5af276b16e061550962f496200f6fc5e0461b27c3b81",
+    "motion.csv": "ffab94b19a81cd10e85a781180d208365e46dacc584bfe2568ad1ac3d0dfb930",
+    "commands.csv": "4266ed48988875659e216ff5f0e0c56d2e0a8bf5b747ff11112c9985ad448f29",
+    "driver.log": "36595c789076fddfc97dc471d9dc5590b1a1b08b29ad9f4934e90f6a7251b97f"
+   },
+   "redacted_driver_sha256": "418e9b221c538705f5be760d762c3cc08c5f5d87605743e805318835ef7d86c9"
+  },
+  {
+   "name": "case032",
+   "kind": "blocked",
+   "speed": 0.91988,
+   "offset": 0.78225,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case032 OK gap=4.378 z_min=3.790 z_max=3.923 wall_gap=1.764 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 56808,
+   "min_gap": 4.378424378782367,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "3ce2a9f0cde0a9af13050343210c4037937197482214b175e45cee362d7dcf89",
+    "motion.csv": "f9f441f9e9b6506f36a908ea7791a64e846c1c803e93d2d69ed9810d0e0406f6",
+    "commands.csv": "5621f5cfc0d9940c3d9183141e2902c6a7eb7537b74ca616c8d5fa1fa0e14059",
+    "driver.log": "694096e25841d264a34830fd7b3683f4ce50e34043dcace6bd5accbdc871f43a"
+   },
+   "redacted_driver_sha256": "d9499b3256f77f125432b82a02857f121757b19341f0bc3632db7025cbd18d60"
+  },
+  {
+   "name": "case033",
+   "kind": "opposite",
+   "speed": 0.97886,
+   "offset": 0.44518,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case033 OK gap=4.312 z_min=3.837 z_max=3.914 wall_gap=1.736 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 60828,
+   "min_gap": 4.3118288156769085,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "cc63b6b7dcf5be1c55f2d791bd7d1ad04874f47b3c9434aa390e2a81de1d96ba",
+    "motion.csv": "808ace3cb1d66cd32b37563c11e01ad88598ebeccee3079f881251766cbf792d",
+    "commands.csv": "a7b339971d826de10503a37ee3b973f2c1f8b1adf37114360a3f14dc869947a7",
+    "driver.log": "712a1e133b64d5217f6ddd8c7ccad5849b036de7cafbf6856a270083f6041542"
+   },
+   "redacted_driver_sha256": "bdb55c5bea76cdd3b04cd338f89ee67022ba881af583b4eddb3c8327bf7716b9"
+  },
+  {
+   "name": "case034",
+   "kind": "corridor",
+   "speed": 0.90426,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case034 OK gap=4.378 z_min=3.824 z_max=3.893 wall_gap=1.708 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57705,
+   "min_gap": 4.378198439752369,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "6b5a7275018935d8406589940d02843eb79c2fcf293e618196e82025bb34dcd0",
+    "motion.csv": "0c7a4bc0ed9411fe73f93d63283f6c30ebf32cd26de25f136f667d21cab5ed49",
+    "commands.csv": "205be82d1643e1312962268cef4fcfd03218c5a9cb2789e104ec4bc065c9207e",
+    "driver.log": "278e7e90129e1f0cdf5ab5474cc6c3ff61350e0cba86333fe2745a6939221d61"
+   },
+   "redacted_driver_sha256": "2e1440894414c5bb721c0b0722c50254d38ec7fe01144ef060dcd2fe50682fe2"
+  },
+  {
+   "name": "case035",
+   "kind": "original",
+   "speed": 0.95205,
+   "offset": 0.42584,
+   "walls": [],
+   "passed": true,
+   "detail": "case035 OK gap=2.070 z_min=3.846 z_max=3.935 wall_gap=inf contacts=0 max_block_y_error=0.855",
+   "contacts": 0,
+   "contact_messages": 58017,
+   "min_gap": 2.06950586698755,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "d7fb47912bd06b899877cb7befd40854fe74fdef190930036f857100c3bcae21",
+    "motion.csv": "866b609e1bdbc1ef5af888eba20fa32150095bddb1d6a9e1c1563156919e19c5",
+    "commands.csv": "0d2998faa0ada1ad6905ad0ea4543d8711a786670acd4d294bf52a04c8c7bb1d",
+    "driver.log": "ac12c8a750839783749b10e4ebcd1c805649b62813a0476c14f7616d6c589e2b"
+   },
+   "redacted_driver_sha256": "c1f949cf317ecd0bfbf3a377b1dbbb431df43aae2472d76f99f5cb90f3e3cbd6"
+  },
+  {
+   "name": "case036",
+   "kind": "mirror",
+   "speed": 1.05675,
+   "offset": -0.4079,
+   "walls": [],
+   "passed": true,
+   "detail": "case036 OK gap=2.026 z_min=3.811 z_max=3.903 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58356,
+   "min_gap": 2.025528824614266,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "bb43490c04442982da33e7e4908c5c4aa747b966f9926d2349873ca93748b72d",
+    "motion.csv": "a13d9a9bf50c6a0429eca7ddd31789bacbff1bdcffe44bdb071e3210e3091dce",
+    "commands.csv": "6a2f48c63601813510ffc538de9443db00477c54cca1fd9ad50363b3e427848d",
+    "driver.log": "490656b74fe1e4f30e5b1a44eaa712a0e34fcd88fbc52d293931660b31e32ca4"
+   },
+   "redacted_driver_sha256": "1b3eb1790aaf699915223d0ff182880bc85e6d8ed44b850841f52f0d0cf701e1"
+  },
+  {
+   "name": "case037",
+   "kind": "blocked",
+   "speed": 1.1441,
+   "offset": 0.61039,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case037 OK gap=2.975 z_min=3.844 z_max=3.950 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57476,
+   "min_gap": 2.975231539380209,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "9bebafd8e9ba4ad941402f15a2f664544e52ae491d0ceca5de8f86c33b1fc0cf",
+    "motion.csv": "566c5c7627343db0eaf19530e7cfd1bd8580f81191ba186a67d5e07561fd6551",
+    "commands.csv": "be048e21d2837748c739a600dc12267f370178861394e6a8f46129dada6c9bb9",
+    "driver.log": "49fca0c3cce49ba0a3404a097ab904833dad7933586b152a623a15533d9bcf74"
+   },
+   "redacted_driver_sha256": "d3486ef3e8432a7993362c3dcbba2b84aefc16a30867d63c4f0557172cd3a05f"
+  },
+  {
+   "name": "case038",
+   "kind": "opposite",
+   "speed": 1.16189,
+   "offset": 0.55884,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case038 OK gap=2.000 z_min=3.801 z_max=3.874 wall_gap=1.689 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 59938,
+   "min_gap": 1.9997305866248922,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "44a12e632e5651467c6655f529a7f43c829b026835956f9fcb24e47535b071fa",
+    "motion.csv": "28e7ce0b190ef129aadab90d995f891c17a95973bcb566441cf8140ccfb4b5cb",
+    "commands.csv": "3cbf392a30a0451144ad5c8e69d0a8201de77c15bc9cc97fa0c5fc1e786e18bc",
+    "driver.log": "f9d32d07471dc044aca1b0b9021a1dbb83b7facd3ed4044c59738c3ec2540eb2"
+   },
+   "redacted_driver_sha256": "e8390943113dd56a14f68118282640449da2592e38dc388fcf24c3ba88f11cd7"
+  },
+  {
+   "name": "case039",
+   "kind": "corridor",
+   "speed": 1.03197,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case039 OK gap=3.984 z_min=3.832 z_max=3.907 wall_gap=1.698 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58214,
+   "min_gap": 3.9843441489395772,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "00a907d54d153e14727b9960fbed738991495423c5f76068fff26ec38aee600f",
+    "motion.csv": "f0de0543688f6a01c1662d304fa12af111675530e7dfb756093728451c2408d1",
+    "commands.csv": "5d2d107411432f009d84b5252375307df6637aab27f9b76b706470e5c188ebe5",
+    "driver.log": "58afa7ea352ca5944f21debe097dc782e6dd0ae7b37848144cb2c9df9a35826f"
+   },
+   "redacted_driver_sha256": "ba27ffc1028832f27730e6b5c11c01a3c2fe4ba9dbe77eb7cb5eb24d8e566108"
+  },
+  {
+   "name": "case040",
+   "kind": "original",
+   "speed": 0.96923,
+   "offset": 0.69744,
+   "walls": [],
+   "passed": true,
+   "detail": "case040 OK gap=2.238 z_min=3.813 z_max=3.883 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57468,
+   "min_gap": 2.2381436785977624,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "3ae1f004b953c0d321bbeefd096501eec05d50e3f14ab96a0106f3ee941ac6de",
+    "motion.csv": "87b390df78adcaef800a498d419fa6c57cebc25e6bea28c144570a229a4668b5",
+    "commands.csv": "b725a173a5ce49846adb7bb35e6663f2f6af759af632b5c1028b318eb01daf18",
+    "driver.log": "ee72f45a5ef30f46dc214a54f08e456f206af61a7ffede9e90b905476bdfa63d"
+   },
+   "redacted_driver_sha256": "3d64c66453ed2997c7a1ac209244f512f98b10fc8be622540765fc69bed5c0f8"
+  },
+  {
+   "name": "case041",
+   "kind": "mirror",
+   "speed": 0.94399,
+   "offset": -0.60715,
+   "walls": [],
+   "passed": true,
+   "detail": "case041 OK gap=2.222 z_min=3.845 z_max=3.929 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57651,
+   "min_gap": 2.2222788999387357,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "dd7ada69512f38b531a0676c75eaa4cb3a23cc342192833fdb574b537c31e066",
+    "motion.csv": "070c794d771f8a3234b079e3f836196a642fe2d095965c3f474de84af3afd190",
+    "commands.csv": "249bce1ea6b9b598eff1e92a00c816ba2562bda05d2e8329cb9ade4d2169ed2b",
+    "driver.log": "ebf8550d2a38c3205680224c37e08ff785c8519fdfbae912717cd6f918983c93"
+   },
+   "redacted_driver_sha256": "02aab5f988e4070d3050724f8e4970cebba9d3f3f149d6ab37faa2b36e4bfb74"
+  },
+  {
+   "name": "case042",
+   "kind": "blocked",
+   "speed": 0.91333,
+   "offset": 0.67022,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case042 OK gap=4.376 z_min=3.821 z_max=3.905 wall_gap=1.759 contacts=0 max_block_y_error=1.256",
+   "contacts": 0,
+   "contact_messages": 57408,
+   "min_gap": 4.376133562222921,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "0abd7ebcacd9ffb2a3f9b81f68628983efd4e6f0c38c4ed94acf2946d983cd19",
+    "motion.csv": "08a06a7bcdcebc309e0a402afa8a75a926f538b1625b70fd3937fd518b0229f4",
+    "commands.csv": "a5f3f8ead508b25c2648a8f903251621ac930d00a3ef32d8a65a4def03d2065d",
+    "driver.log": "794b27f69834f0cb00c02fe4cd2a9c697348c1ad53196efc6f78d55d3bee7fd7"
+   },
+   "redacted_driver_sha256": "bb7484e72c171628bed4f2aafb7485503831323dbaf80043317a8dba9d68b4d7"
+  },
+  {
+   "name": "case043",
+   "kind": "opposite",
+   "speed": 1.07473,
+   "offset": 0.50135,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case043 OK gap=2.664 z_min=3.869 z_max=3.949 wall_gap=1.710 contacts=0 max_block_y_error=0.952",
+   "contacts": 0,
+   "contact_messages": 60089,
+   "min_gap": 2.664199805885141,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "1d7ccdf363d4d7b8a1765e4fd91ec6d821a9eda186f378cfe3f9f6c6c3df9b11",
+    "motion.csv": "8a37f792c6a02de1152316d192e68dfac8eda96de0ce5de5f7314d813207ffd1",
+    "commands.csv": "f2b895809473cf21523dcc284965971b63202b3f566074a772e1c8468bef844c",
+    "driver.log": "13f97743dbcf8585f39d5adfa32f19330e1b7a4838f66546ed9133ca3790c4af"
+   },
+   "redacted_driver_sha256": "4ec489bb50f6fdefd4fc6eddbbe8aa40287c601917bb9e94c10aed8b84a9fc20"
+  },
+  {
+   "name": "case044",
+   "kind": "corridor",
+   "speed": 1.11126,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case044 OK gap=3.323 z_min=3.837 z_max=3.932 wall_gap=1.697 contacts=0 max_block_y_error=1.185",
+   "contacts": 0,
+   "contact_messages": 58457,
+   "min_gap": 3.322921470163222,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "9d842ae5662080d735aa0d34a603ef829b49f36da8442f7112ece38183440908",
+    "motion.csv": "7ff403f603b7d94a262539d6dde9817a3567cd08e592dc3a346cd98e1ffd0f27",
+    "commands.csv": "442d3f81f17236670adabff38314ba96e62a229330e87ad76bc336b668b0e7a9",
+    "driver.log": "f0b02ecf6a81cda35ed6973f8a89ffe672f0661e8f3a8d6f8cb33f1016fb42d4"
+   },
+   "redacted_driver_sha256": "fb2831b7346926da6c3fc0ebe0c28da14c9a241552fdfa12251ff343edf0483b"
+  },
+  {
+   "name": "case045",
+   "kind": "original",
+   "speed": 1.03077,
+   "offset": 0.71734,
+   "walls": [],
+   "passed": true,
+   "detail": "case045 OK gap=2.215 z_min=3.820 z_max=3.911 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57838,
+   "min_gap": 2.2152469823165135,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "2e2aeb0c60c176bfb745ff96d659550be65a63a5d6df4e8618f0e9ad2e74f99c",
+    "motion.csv": "6385b64a11e3f146a3ece2bc286203cb0d76628d2554b86d6feb8bf27f00030d",
+    "commands.csv": "47fff1be55a3fc95055006c3d32ba639f11d358b8dc56294e9a78dd38987aea5",
+    "driver.log": "4020aee2c91f5e2c43c3960a745a6092bb0212ac54902e7727b96cece758767a"
+   },
+   "redacted_driver_sha256": "6359094b2628569667d4a7b98a370474e5fb3090714e8fc143062cd8ae01d59a"
+  },
+  {
+   "name": "case046",
+   "kind": "mirror",
+   "speed": 1.16274,
+   "offset": -0.66004,
+   "walls": [],
+   "passed": true,
+   "detail": "case046 OK gap=2.158 z_min=3.795 z_max=3.884 wall_gap=inf contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 58513,
+   "min_gap": 2.15805853664071,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "f6ca431d1a03df85d2b62e1c20f8404d9952f910509ba55baf1006ae60178e43",
+    "motion.csv": "e929fbf3c3e6e711569fea8173fccf337aec8c41902c0fca248752e29a6acc7b",
+    "commands.csv": "28c0b49ba7b6bb3176f2b2442fd29cde4f6da7f6faf6d898b064c44911dad706",
+    "driver.log": "f01fd07772a7b99b734d252a0b71197bcdecb02e1b07d2087a3999277171c36c"
+   },
+   "redacted_driver_sha256": "3c6c1a7610b51b5d7dc1d5338be0fb974a74296ebfbf7dd77a52bccf41bf5a78"
+  },
+  {
+   "name": "case047",
+   "kind": "blocked",
+   "speed": 1.05371,
+   "offset": 0.66032,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case047 OK gap=1.650 z_min=3.826 z_max=3.909 wall_gap=1.757 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 58274,
+   "min_gap": 1.6501285696457657,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "f604ee876e17b1c61183eb3acc4638944363ac92dcf4c8b521dd400c02b20b7e",
+    "motion.csv": "c3a2625b0d1d370c6a1dc91063505e20445dcd4b867ad908c3e45af795ccda8f",
+    "commands.csv": "f3c185e6d229ffa1ef22d7109db453ed2d550fe50a4ea30ef9c4257bcb6d25cb",
+    "driver.log": "97c367d385cb873923389481faaf6363262e4efa30d563f1ec27470f9e6be10b"
+   },
+   "redacted_driver_sha256": "5a1b3c1217327ec291cb5a2afde9dc760b0b219b086d0021bab8b02b63754f29"
+  },
+  {
+   "name": "case048",
+   "kind": "opposite",
+   "speed": 1.0387,
+   "offset": 0.66358,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case048 OK gap=3.061 z_min=3.797 z_max=3.857 wall_gap=1.710 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 61049,
+   "min_gap": 3.06110734566653,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "1e91594ed5d0a057e44e48a6e3982af2a9b8a5b7f977f6a8559d2dbfcbc958fb",
+    "motion.csv": "5db408d19c036c35a874e3d87e924092e25707a353fd6c95c937cf6a9ff49332",
+    "commands.csv": "d9d31f19111980b95739b16e3a99898fe14729db65f4edc2083ba54d81038ab9",
+    "driver.log": "75f9515798730cf992ebae20aa1f0d4b947b04440bc5620ba7f4bef2caf9c49d"
+   },
+   "redacted_driver_sha256": "b7e2b07cd32516ba3656d04ad4134f298d1de3dfae55a241d012b8804ab2702a"
+  },
+  {
+   "name": "case049",
+   "kind": "corridor",
+   "speed": 1.07815,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case049 OK gap=3.573 z_min=3.833 z_max=3.913 wall_gap=1.700 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58802,
+   "min_gap": 3.5731266863811477,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "03841c746837be51c94d6195112a458f34568537bdda5d74d5e5b786eef46ed0",
+    "motion.csv": "576d11c6ba26edd4f165e99c42f81bfbb868cc9bd760d7026eb7b8f04195a4e2",
+    "commands.csv": "1dddd7613dbd311c485e877b05e4434abd7556dbe737dc236a42ef07b183d7b8",
+    "driver.log": "895a56a63d7cbfa6c28688ce131646e529d6d6de24103151ee5c9bcbda556eb3"
+   },
+   "redacted_driver_sha256": "25dcc7b651e3ac327565a3033675f2cbe0f3834a8c5c401089d8d4e4fe3bfdf7"
+  },
+  {
+   "name": "case050",
+   "kind": "original",
+   "speed": 1.14405,
+   "offset": 0.60418,
+   "walls": [],
+   "passed": true,
+   "detail": "case050 OK gap=2.189 z_min=3.825 z_max=3.918 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58397,
+   "min_gap": 2.1888458389182324,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "eb893ffdb0c643c5d3f821affb8ec5e1ff059a18ef4ccea64b0009974a18c083",
+    "motion.csv": "0c121a98e8012f29f0272baead49ef69334f85277482ab7d06b323262b170f16",
+    "commands.csv": "5ddf5b5336f028776c98c92ef8bfae8e2eecd5e67adc10350114d4c7ea30e617",
+    "driver.log": "b917c0786fcdb7f52a290f6053e917b86683e8a222bf7b82fc9deb87ca9e5c31"
+   },
+   "redacted_driver_sha256": "4f9696e20ac04ac007632a67d2ff2766d96b4fdf8a497ac4a708f07ef872aecd"
+  },
+  {
+   "name": "case051",
+   "kind": "mirror",
+   "speed": 1.01278,
+   "offset": -0.66752,
+   "walls": [],
+   "passed": true,
+   "detail": "case051 OK gap=2.198 z_min=3.843 z_max=3.929 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58157,
+   "min_gap": 2.1976339081396006,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "9385f8b25b096a8ea821a85bc9439d8394757e72378ab89ea1c6038b24733df0",
+    "motion.csv": "1157e3b7e6eedce66dbae3e2cf0b99225c1c002c67026ed195e7b553176dba05",
+    "commands.csv": "4662da5cdca52a7b70bc881d5c0128e201b7496b1e0c668220791b3b6a1bc176",
+    "driver.log": "4de7bde926e9f5ce7a62f60256a81fab28029edf77d3509c936813a6ca41db26"
+   },
+   "redacted_driver_sha256": "cd183486765d82bbfe064cd20e5770399653b9f0b0b536937307ed1a8f8d0b14"
+  },
+  {
+   "name": "case052",
+   "kind": "blocked",
+   "speed": 1.04788,
+   "offset": 0.60774,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case052 OK gap=3.765 z_min=3.823 z_max=3.896 wall_gap=1.759 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57951,
+   "min_gap": 3.7650826990733997,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "066615cb9dca77bc9d4a94ce1e33830c1bd8b6dedc0a2230cfc90d71301c534c",
+    "motion.csv": "c19dc8d9975d35663cc1f25e624e1b08f61185201169adaf889b0b67ddaae739",
+    "commands.csv": "2381409cb109e9bf1acb34a618ec854386b766d2f71cc8351011cb2c8c1c58aa",
+    "driver.log": "90db44c350430ce10d3cad138150afef88973ebefb3d641f6b000cbc2ecc1842"
+   },
+   "redacted_driver_sha256": "c76ec751756d51b27c8777c5063c5908299100b8e3e4115171df25d7f35c7cd5"
+  },
+  {
+   "name": "case053",
+   "kind": "opposite",
+   "speed": 1.05704,
+   "offset": 0.4349,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case053 OK gap=2.869 z_min=3.814 z_max=3.875 wall_gap=1.703 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 60914,
+   "min_gap": 2.8688678821092033,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "b14105416ad7dcab360e240a3deca411ac64c46bee34cb5325f7198e9599b65e",
+    "motion.csv": "9be898dd50fb7098f135acb9f5eebd7cfce13cd113d08e338537552a045a33c4",
+    "commands.csv": "490c5d555393d2c3bfa3b3e4cf50650ab38dff116964c554d48ec75b70b9b316",
+    "driver.log": "5208728cb603b0238dad9dc357d5c1c0e494f7f2fad73972df9bf9995d8e50c4"
+   },
+   "redacted_driver_sha256": "3d81217812c9a894360468079881a6dd70dd6f091003484a51514e081b5a8148"
+  },
+  {
+   "name": "case054",
+   "kind": "corridor",
+   "speed": 1.10064,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case054 OK gap=3.354 z_min=3.824 z_max=3.889 wall_gap=1.716 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58235,
+   "min_gap": 3.354047935186104,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "f48e910e3932a6287d61bcc2206802cded3383a19b33c1d98f572cdaceb09bd0",
+    "motion.csv": "086e5bf6e89d4eded94f7821240042503f4924f4ca6ad66389cf53533be9a0c2",
+    "commands.csv": "94572221cae4b0edbff035d46ded2640450a890f85ca31e748903a4961782d78",
+    "driver.log": "be5f2cc16563f8c6e5952b5e76dfd9567896eb96b87610d6046025ccee3cbf02"
+   },
+   "redacted_driver_sha256": "a1e6378175b5037cc6237d84c92d2da3c3e7540e2afce43ac8954a8be3db73dd"
+  },
+  {
+   "name": "case055",
+   "kind": "original",
+   "speed": 1.11883,
+   "offset": 0.6393,
+   "walls": [],
+   "passed": true,
+   "detail": "case055 OK gap=2.490 z_min=3.845 z_max=3.910 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57915,
+   "min_gap": 2.4895494133354514,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "272919fa2301d19fd778639d8dc6bab739158490fce0a94b18438419180d8c8e",
+    "motion.csv": "51216f6cfecd07519bad89e418c26fbe40848e20faf173424e16b133b2e2629f",
+    "commands.csv": "8b47e94a7717e412fbe1fef355266655f67b6c3a3bf7a2b75af7f8bf71d4d206",
+    "driver.log": "c1636b407fce01b221c5a5ad3f1bd6a35243ebe885c94b9b9d144a872d129bbf"
+   },
+   "redacted_driver_sha256": "adeafb3413555bcc2cb74f91973732ef06a7698ddff97f9277ae321d12b9807b"
+  },
+  {
+   "name": "case056",
+   "kind": "mirror",
+   "speed": 0.9291,
+   "offset": -0.54074,
+   "walls": [],
+   "passed": true,
+   "detail": "case056 OK gap=2.232 z_min=3.834 z_max=3.891 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57051,
+   "min_gap": 2.231716065389174,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "7ef5cb39098f533a6c714b36cd8c9386a321ee76175f56da7f644503e66363aa",
+    "motion.csv": "9101af514fa049ce4d5e13d426194e401b89f68a04e047c0844cecdb653973cb",
+    "commands.csv": "586058c4923977f36d55d0fa705bcfdbe5e3b182228ee310d7fdefdc4f742058",
+    "driver.log": "289ccb569f7ca0a4cb6e082a88ae28ef1ac05a9f1fbfb3b63b3f05979d2023b2"
+   },
+   "redacted_driver_sha256": "b65efd98ebc3c1cf3cf36f4872a9adc58f10c7a7da5ce742da2e7c0c84b086ad"
+  },
+  {
+   "name": "case057",
+   "kind": "blocked",
+   "speed": 1.07442,
+   "offset": 0.4257,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case057 OK gap=3.568 z_min=3.821 z_max=3.881 wall_gap=1.760 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 59157,
+   "min_gap": 3.5684862045768098,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "3a897ae753bdf502d23ff3f92bbd9e63e787adad1b4f36cee47114056df6b3d0",
+    "motion.csv": "a8d448c03925fc35c027f94a90227b3e49103d6ce433c23c1189f7cc35b0388a",
+    "commands.csv": "10539fe2581471e8b717065bd5e95a28214a6222f6defa15cb2d0856fa6b1be7",
+    "driver.log": "f6323dfe38db3410953e2bf363d046dac72bc68c6b41fc482332fc2dfc03caf0"
+   },
+   "redacted_driver_sha256": "1c15a0c30a381980b1a2680b6c5b57f92360c0dee08f6da90c60343941faf6df"
+  },
+  {
+   "name": "case058",
+   "kind": "opposite",
+   "speed": 1.13813,
+   "offset": 0.50129,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case058 OK gap=2.132 z_min=3.854 z_max=3.934 wall_gap=1.715 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 59581,
+   "min_gap": 2.1318172290028325,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "9ec36adaf9f5622576f639aeeec1675b468127e786bc8706f9bc86687166c53f",
+    "motion.csv": "2c2570da62abfca41538cfb45405a5b6a858a5e33c8170f47a04c87e2bbd3f03",
+    "commands.csv": "3dffd15a66ce63967d6e67c7271d0a0e95e12abaa963975092485210007540dd",
+    "driver.log": "9d58c89ab0c102aece666249ca3282b8dd10e27d4c62f014069320486c167307"
+   },
+   "redacted_driver_sha256": "cbdd3950bb17613ebb8755047ab2e591612d22da44269b296c0a5a81f58341c3"
+  },
+  {
+   "name": "case059",
+   "kind": "corridor",
+   "speed": 0.94417,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case059 OK gap=4.190 z_min=3.824 z_max=3.921 wall_gap=1.695 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57984,
+   "min_gap": 4.189584097255726,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "3d4d634f441c38bdb6fd96adcb5d8e5fff9dae933d501932ae3fa19c3dd476e7",
+    "motion.csv": "de3bfedec2f11bbc461a199899a5548281daa62b6a70eafacfb9680b1fd85120",
+    "commands.csv": "90a7da766c48e3a6f69fdcfbf8a5bea586ead514b261ef300e30503cd7d39d1e",
+    "driver.log": "13eaf6e66c1b7fb818db985b640d595bdb83b07c2240d1f72e35fad806a344fd"
+   },
+   "redacted_driver_sha256": "61a499611ae849945d174c49aa7959504df02064fc42616566c6f5bc2ac899da"
+  },
+  {
+   "name": "case060",
+   "kind": "original",
+   "speed": 1.1709,
+   "offset": 0.41583,
+   "walls": [],
+   "passed": true,
+   "detail": "case060 OK gap=2.232 z_min=3.836 z_max=3.931 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58482,
+   "min_gap": 2.2319401405139057,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "1becea6051336d7a31ad0101c7794fcf826f6bda77a99ef6135c8e891665effd",
+    "motion.csv": "0f030dc522cddb0b90f4b04533f04503128c5bddb104a9e2278deabb289602b2",
+    "commands.csv": "75d5d9997b57551f4486e65e30402c7197c3dd3e610773ac6d5c89ad08e1b180",
+    "driver.log": "1c0928d4ff330b7c078495feb0a0d4fe2445e211115e3bbb1579f78fb7e1011c"
+   },
+   "redacted_driver_sha256": "ebb4887096f1315bce67f347e41fa81dd1c9b12910ca3b1382063f183c626c8a"
+  },
+  {
+   "name": "case061",
+   "kind": "mirror",
+   "speed": 0.98292,
+   "offset": -0.41652,
+   "walls": [],
+   "passed": true,
+   "detail": "case061 OK gap=2.110 z_min=3.834 z_max=3.916 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58358,
+   "min_gap": 2.109522773698449,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "a320285a0b7adfc9c90bd086b5463c7768ce5f8f661fc3913b15949093af16e3",
+    "motion.csv": "4b79b5f151ced151121b5b2f5093d894a91806322c0a6d8c66ca70d7c40c4197",
+    "commands.csv": "6996f39ab00bdf2fff27e7d0716d240dc145556d96f56d274eae3e7f6efa1feb",
+    "driver.log": "398e54e0deeaa2c5c1d2ef54c8c9f9a38b0f5b2919cb95a1ba7e062470f76683"
+   },
+   "redacted_driver_sha256": "c22047622c1aaff030808ed368f29dc51036da66b2e39809cc7551c12390392e"
+  },
+  {
+   "name": "case062",
+   "kind": "blocked",
+   "speed": 1.08173,
+   "offset": 0.4986,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case062 OK gap=3.495 z_min=3.821 z_max=3.906 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58076,
+   "min_gap": 3.495398036930422,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "a82af8884ce9989850227b3cdc009d06706a1f7f6fdcd29cf8d7c40f90d0fb69",
+    "motion.csv": "5d294c591aee1c7c41cec703c02d8e32bd9c92aaf311764e82f4cc98faf053b8",
+    "commands.csv": "048bb5d0f3dbb2283840c696f679f5de542c6468b89351efc8e3501557e54fd2",
+    "driver.log": "1383961534997e486829693133cde4aadc7ebcdc05e244c8c18c155ea56b5d5d"
+   },
+   "redacted_driver_sha256": "2d076a30e622a3389110ba100202a478a49761cfc3deb89d34d8b34b4c51e7ad"
+  },
+  {
+   "name": "case063",
+   "kind": "opposite",
+   "speed": 1.07065,
+   "offset": 0.68709,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case063 OK gap=2.806 z_min=3.819 z_max=3.910 wall_gap=1.675 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 61891,
+   "min_gap": 2.806341147938145,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "f1b9c39fee581a023a9b527258ea16c0e49fd0c9ffcc2b5f5797c078502334e6",
+    "motion.csv": "ef69fcb0d7b9eb087c0d7ad35f7a84383cd64fec7edb793c32562d26ba0f6ac8",
+    "commands.csv": "84ef86143a5d68228701ecbdcec796faa05b2bdf20e77a8ac9629bf910263627",
+    "driver.log": "7447257c4ad6a64d2108307be4bf663d73715937f033e74696e0498d03f926f8"
+   },
+   "redacted_driver_sha256": "433e62d6c27da42534342105cd425a306e9fd265b4c59049345acc3d7ea18695"
+  },
+  {
+   "name": "case064",
+   "kind": "corridor",
+   "speed": 1.09264,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case064 OK gap=3.305 z_min=3.852 z_max=3.939 wall_gap=1.716 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57836,
+   "min_gap": 3.304756283857852,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "470a4f189b24ff1b0cf9cda166eb4918b9abb707af0a0388eb810fe2eb3f6377",
+    "motion.csv": "deae5a03c7c2ebcae834dd9e708a906dd88cf07618d38a382a7afd505bce7ea4",
+    "commands.csv": "1dcb71123ad1c91a039c99c729fcbfb23e2163fa693e609b71b04dcb498584f7",
+    "driver.log": "c54440fc3f0ec25b9a7b7c41f5a45bb09ce192b612f5cc4be4e4916e318054ed"
+   },
+   "redacted_driver_sha256": "a0548400aaeb0e3ebf95c9994628aaf5df31c9e522fac9ff54a17dc4f0e7c35c"
+  },
+  {
+   "name": "case065",
+   "kind": "original",
+   "speed": 0.91588,
+   "offset": 0.52998,
+   "walls": [],
+   "passed": true,
+   "detail": "case065 OK gap=2.210 z_min=3.774 z_max=3.884 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58049,
+   "min_gap": 2.209553949260385,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "4672201f3e553bec0da74c7e221320d860fce28173c1be368a9d0781df6e3610",
+    "motion.csv": "8f018408eaf6153945f9e519ad72f4cf3c614d9555afed8af2ddd00ca05936db",
+    "commands.csv": "14cf194bc8e317e888b8eef88de5fd6b87e80d321d159eaea6293a379a5fc216",
+    "driver.log": "3571c66d113ddc4a19c02a3d69d895b02cd55978b8e3412291851b92a3d92328"
+   },
+   "redacted_driver_sha256": "f744852473dbe05ccc6d3cb863800b59975e8fd18976360ffd288310f39b6400"
+  },
+  {
+   "name": "case066",
+   "kind": "mirror",
+   "speed": 1.11607,
+   "offset": -0.41559,
+   "walls": [],
+   "passed": true,
+   "detail": "case066 OK gap=2.322 z_min=3.785 z_max=3.879 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58422,
+   "min_gap": 2.3217082747917708,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "9efb63922f95bac0edca2273bcc92691e1a6acd28aa1e46344499a1841dc436d",
+    "motion.csv": "c879def8fd735fcb8b963f1ad6f45cdf3f65ef26e5250077ec1a1aee5d613f6a",
+    "commands.csv": "563730cf2a76cdc3fe5a7db9d611fd9a8f2ccad332a9e12955872f3659060c6a",
+    "driver.log": "35458dacf8aca4ced75277e998e5fc22814dbc0ef1d34677c83f6f781c96b99b"
+   },
+   "redacted_driver_sha256": "530e583733f862a73dae931bce73582daaff1b23e5ee652221d47921b45ee308"
+  },
+  {
+   "name": "case067",
+   "kind": "blocked",
+   "speed": 1.04461,
+   "offset": 0.6793,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case067 OK gap=3.816 z_min=3.807 z_max=3.900 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57346,
+   "min_gap": 3.81568846816962,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "fb16154d28335b0dc7c26caa06992eb49d1839d2487c96b24e57cf3aae0e0807",
+    "motion.csv": "01ae8a243962cb8877a33e838fa3e7f8531826f49256727c3d0ad1e4face1c44",
+    "commands.csv": "2dd42685361cb7b53061f5ade438fa093b013ad4750aca365f470f4de8da0138",
+    "driver.log": "6234d103e57f1b2b4a7cb68da84e5a3dcd60bf91d72dafc515d2a8f5c6451612"
+   },
+   "redacted_driver_sha256": "43d91669f7ec2470b74185714021972df172b7b7957b774a4723a3f2e9a04e8a"
+  },
+  {
+   "name": "case068",
+   "kind": "opposite",
+   "speed": 1.11999,
+   "offset": 0.70218,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case068 OK gap=2.372 z_min=3.852 z_max=3.928 wall_gap=1.706 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 60903,
+   "min_gap": 2.3722944572693905,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "e1eb004e9b1acb9d16ae4412cc00bf0525fde60c28911214eb33e8573e047e66",
+    "motion.csv": "0a3de2864e3e2143114d29d14c43bb197a5a2854140e04c52fd4bb38960c2a36",
+    "commands.csv": "32f52b7614511f85d8458d7e914759c61b048f53dabf9d2f91dbfd9a44841ff8",
+    "driver.log": "ee232a5fe3590fe7056ac3abd7945b3c1e157905a588519dff58b85a74efa082"
+   },
+   "redacted_driver_sha256": "c904ec1883a529a4625ec5de66c4c4a807d616ebb148a7d1c432aa8c1b4cd36b"
+  },
+  {
+   "name": "case069",
+   "kind": "corridor",
+   "speed": 0.98222,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case069 OK gap=4.246 z_min=3.862 z_max=3.961 wall_gap=1.711 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57529,
+   "min_gap": 4.245662570486678,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "0cf538f6979b0eda251e150a3f1cc41cab3825ab748d1127dc06a4b35a72042a",
+    "motion.csv": "7218dfaaed144a40ddc093f799cc53b6c653a1ea09cabc9f97000d2d12e67c09",
+    "commands.csv": "d42e1f0c7de1b3c49e455e566e449b9fc880d0d65ef194400411c09e4c4569c8",
+    "driver.log": "e7ad09fa4678ffe0e14185d9bbd37a4ef514e96763753b940f6e6a1aa45f265b"
+   },
+   "redacted_driver_sha256": "2047f85dd43fa0e4722f52b0ff619975584d818ed44722b919859ed9d7e6be8d"
+  },
+  {
+   "name": "case070",
+   "kind": "original",
+   "speed": 0.93258,
+   "offset": 0.70248,
+   "walls": [],
+   "passed": true,
+   "detail": "case070 OK gap=2.190 z_min=3.830 z_max=3.910 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58010,
+   "min_gap": 2.189511455160755,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "e809564da1495891ee0783a0f17b83285d64909099e8e8a2b0108555c484659e",
+    "motion.csv": "dbc0ba3f51a879590701bc441b3a40c669f6abcfb3e6683279d54707a5ac78f4",
+    "commands.csv": "a0715082fa6895ccc9037a9c77275f8590c12401ababc0138f53279a28511fb4",
+    "driver.log": "5af3432e48806321cdb55b7541087235e888d12e4bd4b2c5893bc2e147a09d7d"
+   },
+   "redacted_driver_sha256": "453852cdecb80073661a7228ee00beff57e6adcc81ec0d0fd8e15a2836a9cdcc"
+  },
+  {
+   "name": "case071",
+   "kind": "mirror",
+   "speed": 1.1569,
+   "offset": -0.41179,
+   "walls": [],
+   "passed": true,
+   "detail": "case071 OK gap=2.142 z_min=3.820 z_max=3.894 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58281,
+   "min_gap": 2.1418846003011396,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "b2963037c25c26eedefcbe52ac3adec035f9adaf8ef3a3aa4d0ec42cf8e6ab31",
+    "motion.csv": "f6794834d257d8f91558e5a3146d08f3739387caffa0cc80aec69aa886aa96fd",
+    "commands.csv": "60b26d1553a5009914426747b7f4e7f660e539db473fd96d35a43953ff477db4",
+    "driver.log": "e4e5b47e5b9b34d609987590d013c2038795e1791c1094a5cf1f20b50c9ab89d"
+   },
+   "redacted_driver_sha256": "3f5da8a29cfe99e8db29fca68cb11599dac9f6683d210a48a0775f446c9815ac"
+  },
+  {
+   "name": "case072",
+   "kind": "blocked",
+   "speed": 1.15976,
+   "offset": 0.72031,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case072 OK gap=2.773 z_min=3.838 z_max=3.909 wall_gap=1.752 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 58136,
+   "min_gap": 2.7728626618638117,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "6695a9a908a5f6daa8ca2e6f994bd06d33dfee64d08efa5ae7954aed456e50b4",
+    "motion.csv": "02a12e140a308ad329b2870ab7dec83c6c84ec3c8f9be8b7cba3344ccf683853",
+    "commands.csv": "2468530c3de5babb22446f825621c000e7d7ac43516791220375f50ade81f872",
+    "driver.log": "b677f54748b36558de4c6d2ca6ff19d27e1589183ef218e4b8df8461365809fe"
+   },
+   "redacted_driver_sha256": "378c870cb6c2a94760cef7a69b95f6a7fac962a8fd184a47824643affb8e0c7b"
+  },
+  {
+   "name": "case073",
+   "kind": "opposite",
+   "speed": 1.12163,
+   "offset": 0.4482,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case073 OK gap=2.356 z_min=3.828 z_max=3.925 wall_gap=1.708 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 60814,
+   "min_gap": 2.355564559644371,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "6de706d94e4cfe42269a9bbe5d89bf7e01835556daef4d156072a8a54a7692fc",
+    "motion.csv": "7842a45ddd9323dcb54353516f14bca5a0b8738d1eb734d6c9189068165d0c4a",
+    "commands.csv": "77f78473b4e488ffe4d3e599ec9149322819f8d22d4c7a78875cee14d3c1372c",
+    "driver.log": "02d66bf98b9f245f5d16ddfc7d65a6e83a55ee5ef576f08552b274adc2d3bfc8"
+   },
+   "redacted_driver_sha256": "9a595d0553589ffa50d0c662d7f9d2877a697d853723a2968b91ab7acaad9c36"
+  },
+  {
+   "name": "case074",
+   "kind": "corridor",
+   "speed": 1.09106,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case074 OK gap=3.384 z_min=3.825 z_max=3.909 wall_gap=1.721 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58419,
+   "min_gap": 3.3844501693236086,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "d051fe3b75f8f3d6cd52ad637e96aeb7abbddb79053bd92befcf8eea0168101c",
+    "motion.csv": "9677f212d891064a41e25ad4a5696fcd2e903446f766a5156287deafd976c8e5",
+    "commands.csv": "9c3ba0454c7aa2b9bbd399d1e24cbfa6ffd31c7ff42f571fdd1c014d2000d1b7",
+    "driver.log": "df4224d04aeb708bcbe14fdf6d60f2e850d59895f6617ac540d217fa893648de"
+   },
+   "redacted_driver_sha256": "fb84443ab38989a7b09c0031967a6484a637dc00ab723c2d95d1fd13c6bd38ae"
+  },
+  {
+   "name": "case075",
+   "kind": "original",
+   "speed": 0.91815,
+   "offset": 0.47878,
+   "walls": [],
+   "passed": true,
+   "detail": "case075 OK gap=1.705 z_min=3.839 z_max=3.924 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57880,
+   "min_gap": 1.7050654694430472,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "db5a5aa04d37078be9d21b3a11f36b29ba8d08542ec98edda74589bd188f87bd",
+    "motion.csv": "cea1cfa518fd1a32e2fd1525f7eed300ce92c0a5cacb37e25d863406fb2e10c8",
+    "commands.csv": "e03f0c1eba764cd6e84c91e4f0287708fe5d8880a8db287941cbb5f87b2394d7",
+    "driver.log": "4682bd3d36edc6ed87b1166a4afb9984ad8d4394084c35e758f2bbb4dd03ebfd"
+   },
+   "redacted_driver_sha256": "46d27c058f3a01bd124b601045b16a6fadc03541338e65e355cb1a0e901bc89f"
+  },
+  {
+   "name": "case076",
+   "kind": "mirror",
+   "speed": 1.03065,
+   "offset": -0.57182,
+   "walls": [],
+   "passed": true,
+   "detail": "case076 OK gap=1.826 z_min=3.845 z_max=3.897 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58069,
+   "min_gap": 1.825636582775481,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "d02cdd7f81616f76baa1c9cad7d9300d27e5b28f98296598933a75a78f3c2983",
+    "motion.csv": "39988dd0d10f6112eb987b3ee673caeebfd3d5564de981b0f55fd76786833013",
+    "commands.csv": "bcd3c141a61f1c20c054a9b8e4da86b8f7ed66378841d14a1f398a04b2668fe6",
+    "driver.log": "b11e480f0d456e7c3c98bb1644a9450c31563781dcb21ed89de343498bf861d8"
+   },
+   "redacted_driver_sha256": "58ece88ab350c900bb5f29959589198dca7634e1083eb9ef81736eb08b6d425a"
+  },
+  {
+   "name": "case077",
+   "kind": "blocked",
+   "speed": 1.17299,
+   "offset": 0.56491,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case077 OK gap=2.552 z_min=3.803 z_max=3.885 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57772,
+   "min_gap": 2.55225943425018,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "696f50727e396614af189b39bc14a5c4acc43ff9f036c3a89cfdff5b0520861b",
+    "motion.csv": "887a2e1758c6eaa8488b8efa298b24daded35495140b094bf373281d31b8441b",
+    "commands.csv": "078c62bee8c77f3417f1f6ec693965957471b4664d241b2d4cbb0bf11861d323",
+    "driver.log": "d63bf2b52f397785f8a675ddc74393bc4d511d68d398e4ccf3268020219610b8"
+   },
+   "redacted_driver_sha256": "c786dd233542b2d827d6b691250d40601c9d705ca7ed99c3e2c336f4c240e9c4"
+  },
+  {
+   "name": "case078",
+   "kind": "opposite",
+   "speed": 1.09974,
+   "offset": 0.69287,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case078 OK gap=2.532 z_min=3.821 z_max=3.908 wall_gap=1.710 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 60519,
+   "min_gap": 2.532324165648885,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "735d2c6fb7c86cadd37a040592089e6982fadb7067e8de4d9263674dd57d5725",
+    "motion.csv": "057cb42ff0dcaeb42a682af0482b3b5dea00060d828b7fc7cc2e589f050435c8",
+    "commands.csv": "b30c068ae2373b1b4b3097a00bb1e851fe1d4e47fa890e4bed39ebd86be3ac0d",
+    "driver.log": "ad261ffdd4cab8aaff30c0da89e62503c136a51c19a002b92b4787b6073113ef"
+   },
+   "redacted_driver_sha256": "cade3ec894e478f88f2e3c10dcc8e1a9696e61bb6fdcab4081774fc107c4a16b"
+  },
+  {
+   "name": "case079",
+   "kind": "corridor",
+   "speed": 1.12117,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case079 OK gap=3.110 z_min=3.756 z_max=3.850 wall_gap=1.714 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 57957,
+   "min_gap": 3.1101381052894537,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "3b53a4f19ab7e35d4115ebdb136babb5386cd3a1ddda05981862f1ab169ca816",
+    "motion.csv": "564fd648b41c2e7b8463e27eab21e3d2ed76aeaa10c42ff877e1ee27f5ae8c17",
+    "commands.csv": "6b18360a756f6e4e716fbb1e112ffaceca04d7c99eaca19301674c2c2a80b682",
+    "driver.log": "37c75a8fb59414c6a09e0ddfc43db5e802b05146c45a33f386c703ac5f075502"
+   },
+   "redacted_driver_sha256": "e20ae0e4e462e355d26beeb600aa87d27b2135c6c3a6ea2ede7a68de6ad2c5e6"
+  },
+  {
+   "name": "case080",
+   "kind": "original",
+   "speed": 0.90732,
+   "offset": 0.78754,
+   "walls": [],
+   "passed": true,
+   "detail": "case080 OK gap=2.058 z_min=3.829 z_max=3.920 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57353,
+   "min_gap": 2.0578950409028987,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "d6d837541107655856909d77356a288b122b83c4817120c8e301bba572596a25",
+    "motion.csv": "4f6e15737e757d207145be56a6c0548bd9228c78249ebf017bf63769ea99cb7c",
+    "commands.csv": "70a8c2b18332a2198f170dfc83e80bf9a9827c9d8247f82bac503140f0797bda",
+    "driver.log": "570f52b9279dad136471f853b0a16636592db70e77445757ae8923aab92b960a"
+   },
+   "redacted_driver_sha256": "8502090d6b23a4a441ad218e4a41b93c63caf3cb7a926b09880c3935b4aea19b"
+  },
+  {
+   "name": "case081",
+   "kind": "mirror",
+   "speed": 1.13277,
+   "offset": -0.78284,
+   "walls": [],
+   "passed": true,
+   "detail": "case081 OK gap=2.221 z_min=3.813 z_max=3.878 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57375,
+   "min_gap": 2.220951970623238,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "3b1a2f2a728f7cd2a03cbd6f85fad1c183f6e8d09d4f5c86fda63be9736161f8",
+    "motion.csv": "8bac1982a185d573ad822dbde3a86b905f07357edb7b11e7a91e3636cc8625a2",
+    "commands.csv": "76bbc33652ade774c70e1209670f223c9d701f815dd1fc37f81ccdafa39cf44f",
+    "driver.log": "97233693e8456d64890a882aa7daea820e9ddc9731189a36da6021ff64419bbd"
+   },
+   "redacted_driver_sha256": "57abb8ece9121c8495c0f2fe8ef9f0ebb5e51c034c909de31f881550c72da549"
+  },
+  {
+   "name": "case082",
+   "kind": "blocked",
+   "speed": 1.15845,
+   "offset": 0.74212,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case082 OK gap=2.726 z_min=3.791 z_max=3.867 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58827,
+   "min_gap": 2.7256965103847257,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "91a684242ca8bb286571c0ee404cd7e9f1297475a703bb043728417c86a952bd",
+    "motion.csv": "b64fb7b4fbb83e2375b500514b51f0c9dd8d21c2c7dbb724534621f011092e9d",
+    "commands.csv": "6c7a21898fc456a3a06a9c6d30eda364c129c214cf108e7e91a583fdf09e8b8b",
+    "driver.log": "b2c667315c143563ee3ba17a0813021086c3ff1eb636c566d1ae3129435f6120"
+   },
+   "redacted_driver_sha256": "6769ea3ea0ed4e1408ff897bf96cea416d1a0463e085e32d6b3db11aa3c4d922"
+  },
+  {
+   "name": "case083",
+   "kind": "opposite",
+   "speed": 1.06791,
+   "offset": 0.45133,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case083 OK gap=3.611 z_min=3.841 z_max=3.923 wall_gap=1.735 contacts=0 max_block_y_error=1.045",
+   "contacts": 0,
+   "contact_messages": 61023,
+   "min_gap": 3.6105686027647224,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "cc1245a27475fb54688e5ced01a926adf8563cc1a65d416858668c9c7629aaaf",
+    "motion.csv": "ba80505466409c7b779237d1e6f1c3047d67dc782f9ac15e8e950e47b5d7fdf8",
+    "commands.csv": "020df337cfc430d59296051a5b063bb1745da98ba5e3299d6d7fa479850fb32b",
+    "driver.log": "a4b5d54260d64aaab5bd61ee31e18308032c8b79b5080cf20e091ce28c433bf4"
+   },
+   "redacted_driver_sha256": "f4952ff3b8e3bc956b733eeb14ac2cee08942a8e9883ff33c31e1ba441011a14"
+  },
+  {
+   "name": "case084",
+   "kind": "corridor",
+   "speed": 1.14539,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case084 OK gap=2.982 z_min=3.836 z_max=3.921 wall_gap=1.699 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57106,
+   "min_gap": 2.981897501302723,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "3a49ff11870c8ff1b27ab37675e79eb3c49489fad63719831460e318d8502689",
+    "motion.csv": "712cba9174ac7be528ba3a880ec97c1b12442fb91bf6a79547fba95e8b3b619f",
+    "commands.csv": "aaaba8e3d9d0ef073c7141951bf2896b73e101d5f6c31076c6f2a32759589f00",
+    "driver.log": "def72b89a8f1bb47fa1d14d4b67463eaecac86d14d079381356c110f6d8c7376"
+   },
+   "redacted_driver_sha256": "62a7f92c3816f3981eb36a21c82b716ae1ecee056d240cc43501ea0499bc7b61"
+  },
+  {
+   "name": "case085",
+   "kind": "original",
+   "speed": 0.99231,
+   "offset": 0.78924,
+   "walls": [],
+   "passed": true,
+   "detail": "case085 OK gap=2.216 z_min=3.826 z_max=3.916 wall_gap=inf contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 58090,
+   "min_gap": 2.2157738155827236,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "635967931c4e56403990381e4f1cd627ac19c02fe44ce97733eec8f9b8561eab",
+    "motion.csv": "0896b7d26c77ad80487148f6d328735c99192449910f4123776d1af09f863388",
+    "commands.csv": "776745c4934ce039c5390dc9cdde52c067215bea8d032163ce04de756ff40828",
+    "driver.log": "612247c81f78acc668f5f9c1fa86cfd037c3e33bdf8a3fd066c91a4dcf7bd82a"
+   },
+   "redacted_driver_sha256": "e839689bfc7adac064cabc9f268aba567b160a53fadac54dcde730f27c2ff81d"
+  },
+  {
+   "name": "case086",
+   "kind": "mirror",
+   "speed": 1.05844,
+   "offset": -0.77531,
+   "walls": [],
+   "passed": true,
+   "detail": "case086 OK gap=2.206 z_min=3.801 z_max=3.900 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58825,
+   "min_gap": 2.205962581606808,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "ae3b9cd74179645cbbf8bac5ce9b2f132832b18940e535f8463b1cfb61cb933f",
+    "motion.csv": "dceabb27398a7189e24deb6171f8e30c9629f82b5e6c1be338cb2e1e5c4b6693",
+    "commands.csv": "e9bfff60efdc071f2374ef596f088d066c94e9360a4fc673c3146716b4da391f",
+    "driver.log": "025b299c5d109e769833b65b9d2e17f48389c441ba605d787b9fe0ba8c6d2a94"
+   },
+   "redacted_driver_sha256": "1d5b20397d5721ab5a230179af27c33a5dab97473950fd7c374577b5076f40dd"
+  },
+  {
+   "name": "case087",
+   "kind": "blocked",
+   "speed": 0.92964,
+   "offset": 0.52076,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case087 OK gap=4.319 z_min=3.810 z_max=3.907 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58419,
+   "min_gap": 4.319471315687508,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "08515fd58f96873dd56b3cf204e069e53d295d14406dac421f9e2a68c916ddf5",
+    "motion.csv": "3a75820c4716d103e6b007988595d8f633fea6923304a1ee87007f430e7f5972",
+    "commands.csv": "1090618dbfd3e8c0fec515fcd0d95a7200d9d6d6ea703ddaf28e51208e372730",
+    "driver.log": "f75b89afd2e2cfcb63bbb1a669fd8cd3c1c43a494de938c428dc98165ebec932"
+   },
+   "redacted_driver_sha256": "f194f23443d0c83308a3d982c50e5fc99dbb123ff95717e5432039ad50619b42"
+  },
+  {
+   "name": "case088",
+   "kind": "opposite",
+   "speed": 1.13919,
+   "offset": 0.75247,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case088 OK gap=2.171 z_min=3.835 z_max=3.915 wall_gap=1.722 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 60625,
+   "min_gap": 2.170782838069604,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "b44bc937d2c7c543e6934f47ede64fb696198916bf319397e26b736623499436",
+    "motion.csv": "8514a073f74c424d2a0e4cfe60961bae0f57b39f3e7847e25d7850b44b75463d",
+    "commands.csv": "207f56a3546fd564e73665650cb718a2ded9d6af14031df65c2f1b3835d6938e",
+    "driver.log": "8aa4bc2d0169447ae3c62217b2ce52cde58d6fb40f6f5d475559e724b01c9792"
+   },
+   "redacted_driver_sha256": "7f8c28f1e9d0bde5f86ff489c1879fbe95d03c9217cd868ba8b84e3b8c9482de"
+  },
+  {
+   "name": "case089",
+   "kind": "corridor",
+   "speed": 1.03996,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case089 OK gap=3.884 z_min=3.817 z_max=3.897 wall_gap=1.717 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 57392,
+   "min_gap": 3.884463830779503,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "eb83c637320647d87adfbe3bf5af8f445be10737e92c98e670f97727ca725785",
+    "motion.csv": "ba333a3d480a17823389ab5a8c7b136b564f50046c1e18c708405a7fc69e5fb7",
+    "commands.csv": "c4e066b8fca09b5c7250a7d96ee29c08c7c8026bf01fd7a52f75cc5130047dce",
+    "driver.log": "f32a1ee3f04854ca510d98d7210f1408064f963d5b36f0f0ca49b4dc3e165343"
+   },
+   "redacted_driver_sha256": "482ecd531eab5d662dcfe664967e556249ca9bdcb687aadc6ba08c637e1837fa"
+  },
+  {
+   "name": "case090",
+   "kind": "original",
+   "speed": 1.02048,
+   "offset": 0.48459,
+   "walls": [],
+   "passed": true,
+   "detail": "case090 OK gap=2.674 z_min=3.834 z_max=3.903 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58008,
+   "min_gap": 2.674007587310074,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "4953106e3e065d88b281a05b261bc098367b7aefa4d7ee067e03efe069ee2017",
+    "motion.csv": "71ebf24ed4a519790ea8c6ff8d85a1d980773e9757f94f6d4d130e170936cda1",
+    "commands.csv": "531a9eedd718a0c91916705d774b23cec1a5052d91f45b5a676da777d3134c9d",
+    "driver.log": "bd8ef351af450c38f71d2d0db50571d4ddfe2480cb1924d3b4921b1a8104bdf3"
+   },
+   "redacted_driver_sha256": "f69c078a417c10fc625fcfb008807b3add7d5c3642f3d1a76165e7daa19c5ee3"
+  },
+  {
+   "name": "case091",
+   "kind": "mirror",
+   "speed": 0.97107,
+   "offset": -0.45035,
+   "walls": [],
+   "passed": true,
+   "detail": "case091 OK gap=2.158 z_min=3.850 z_max=3.940 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58329,
+   "min_gap": 2.158449841625038,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "481bc73699ff37bebbc0b5020574565d6190daabf12c6a949d1fa7a9f8c70c1b",
+    "motion.csv": "5fe924ce481db99145b3fbff2f1bba4db24b4545bd828326e64f8af0165b3ba0",
+    "commands.csv": "0a5e58d0822a18bde9684c8cefad933931281ff3d11458eed68fba8c07425768",
+    "driver.log": "0c77c87996155c3496f7b677e80e979d84d3a2653049bdca2ae971ac05266fe5"
+   },
+   "redacted_driver_sha256": "4c22c6d762477d7dbf6caf7ddecbf0cc309687e86889928a2b46c417f2e8367d"
+  },
+  {
+   "name": "case092",
+   "kind": "blocked",
+   "speed": 1.09529,
+   "offset": 0.45532,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case092 OK gap=3.377 z_min=3.827 z_max=3.903 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57897,
+   "min_gap": 3.377189647734994,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "ce22528e9c961f07c19b660df7bd694548580c8984326a068e1783f8cec87f4f",
+    "motion.csv": "6601f161bfd9ac0438a292a169017dc1b33a88a2e3789d7c5d54218e74bef882",
+    "commands.csv": "ba92e7ce925653dec2a8877857858537a78c64734a9f72252780c5d6526d7281",
+    "driver.log": "0eeb52bded1932123ab2a37006058bfda949373747369f1278185a0874815542"
+   },
+   "redacted_driver_sha256": "64430a04cfbd4440ccf63e65bacbc2add1106c3df888c1e91d3d8281295f3aac"
+  },
+  {
+   "name": "case093",
+   "kind": "opposite",
+   "speed": 0.96347,
+   "offset": 0.5987,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case093 OK gap=4.300 z_min=3.831 z_max=3.895 wall_gap=1.735 contacts=0 max_block_y_error=0.800",
+   "contacts": 0,
+   "contact_messages": 60697,
+   "min_gap": 4.300235928817,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "668d72dbf8abcb06c073b896cdf863a15ee9f640ae50ffb6f48062c7929d1bd8",
+    "motion.csv": "c14fa1e3b01e930808f59015c46cc2412ae1d9d5e11e1d77b96aac6bd8a66fe3",
+    "commands.csv": "00362319a478e77e99cd7543c7ab15f9ea50d3c5840d429b93e168b6bab495e5",
+    "driver.log": "a56599c8a34ee5e2a55d4ad68b0205f115091365f717e5faff411e1e69695a39"
+   },
+   "redacted_driver_sha256": "742bd2002ae682cc0db17d96662e9acf350f6c63d8338d58b736bfc03e30026f"
+  },
+  {
+   "name": "case094",
+   "kind": "corridor",
+   "speed": 1.08842,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case094 OK gap=3.475 z_min=3.808 z_max=3.874 wall_gap=1.716 contacts=0 max_block_y_error=0.917",
+   "contacts": 0,
+   "contact_messages": 57355,
+   "min_gap": 3.4751079659267026,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "f987529fb98ffe95329f4950a22cd45de96107814dd2cc34109c032bffd542f4",
+    "motion.csv": "963b07d0bc2c143c2b2b791061ac73f2b7301effa6a8affcfacb1ca04d594b34",
+    "commands.csv": "4bc0c3c6138366875a373ab2f7b9e2c0a3f46dc1d17226f154092c1eeb4c84bc",
+    "driver.log": "495f5fc46ffe4d3762931264c90b4ec8e460628d142a4b9537d453bcbe8dca55"
+   },
+   "redacted_driver_sha256": "87422ae8086a39ed966824034c5bd3ae9d3e03e37ecbe254dec8b0293c9c40aa"
+  },
+  {
+   "name": "case095",
+   "kind": "original",
+   "speed": 1.04643,
+   "offset": 0.55746,
+   "walls": [],
+   "passed": true,
+   "detail": "case095 OK gap=2.129 z_min=3.830 z_max=3.946 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58836,
+   "min_gap": 2.1285158030415077,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "34b3d802e1299f59eab4d96b2e2ac06c659fed401488c2973f3c28775965fa66",
+    "motion.csv": "4e829cdb32e22944cfad95cc28536f2c44fde5e310608e5e3b54a0de49a0a65b",
+    "commands.csv": "e2071718590c07901b8fbd0c3dfa557d4e1fd525fc943f2de11ac93715ee476f",
+    "driver.log": "23e391bca80473faea9081ec0fa7399b167b373d95c1cac5a85f437cac540ce8"
+   },
+   "redacted_driver_sha256": "b4bac5794fc4fcc882baddc7bce36353a1a57b0aff1ffb82fb97be526fb00281"
+  },
+  {
+   "name": "case096",
+   "kind": "mirror",
+   "speed": 1.13312,
+   "offset": -0.78917,
+   "walls": [],
+   "passed": true,
+   "detail": "case096 OK gap=2.138 z_min=3.867 z_max=3.951 wall_gap=inf contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 57875,
+   "min_gap": 2.1377031716645627,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "123c90115ebae2d9212aaa358e0cfbbe2c1da8ee33b79908002e145ef7f0ca99",
+    "motion.csv": "bdf2bc3f259ebcdf95b0bb9546e5417ba76baf32d6bff7b7b2395e6a86e8881c",
+    "commands.csv": "f74ac547acef1b8150d00c970f626fc9d618ecda40c50e0f7774d6f1796879c0",
+    "driver.log": "9f7b6c68bfd2512f1c13ec3b5d0afa085511f032ae29da81ccb1de926689b61e"
+   },
+   "redacted_driver_sha256": "3f7a79077c7014ea01a49b682c00e1930042c8408e3e4918070e50a9a3d58f75"
+  },
+  {
+   "name": "case097",
+   "kind": "blocked",
+   "speed": 1.05346,
+   "offset": 0.43486,
+   "walls": [
+    -1.85
+   ],
+   "passed": true,
+   "detail": "case097 OK gap=3.678 z_min=3.808 z_max=3.927 wall_gap=1.761 contacts=0 max_block_y_error=1.100",
+   "contacts": 0,
+   "contact_messages": 58578,
+   "min_gap": 3.6782437629952085,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "1910788148db96682cf7b3956bfaa1937df01e4c2a9dc5db84016b52cbcdf2d4",
+    "motion.csv": "1d3e634a1e48b7515d12a6fa74adf74e1ef22625cc561189fb1ffbd23385ac2d",
+    "commands.csv": "146f7e5984b716f9c57c876e95fe03df92dbf0914666ffe0eefd39b40fb420e0",
+    "driver.log": "5189928c65c541a9d2a3135bef170b3bdf45ac0b5c68a8cca65dc1ed9222790a"
+   },
+   "redacted_driver_sha256": "6df3020d431efc200ba5acb2ccd0605889d7be9353ea66303349d8063d33c5db"
+  },
+  {
+   "name": "case098",
+   "kind": "opposite",
+   "speed": 0.98687,
+   "offset": 0.67384,
+   "walls": [
+    1.85
+   ],
+   "passed": true,
+   "detail": "case098 OK gap=3.393 z_min=3.843 z_max=3.921 wall_gap=1.691 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 60338,
+   "min_gap": 3.392626800774181,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "fae08a70b084e58df1485c9d7a21e3f1f59a898e05989d437914dcb2c3f93e26",
+    "motion.csv": "17a3bfc65c76d01881ab4cdd9a128dc58f482e989649384fe16d8f02f86e758a",
+    "commands.csv": "5d11d04e8d991be0abf0c56600e32f109a1ba3c7191ee83aef5209b26fc46699",
+    "driver.log": "6f10da6b5069099eb4f884e00dd45383306b9cbcd5a169fdbd4a32d3b0c668c1"
+   },
+   "redacted_driver_sha256": "332e38d96717f65fcd023ef8669f05ab60b99d6a11a6fc7da7579944744d2b02"
+  },
+  {
+   "name": "case099",
+   "kind": "corridor",
+   "speed": 1.09901,
+   "offset": 0.0,
+   "walls": [
+    -1.85,
+    1.85
+   ],
+   "passed": true,
+   "detail": "case099 OK gap=3.391 z_min=3.819 z_max=3.917 wall_gap=1.709 contacts=0 max_block_y_error=1.300",
+   "contacts": 0,
+   "contact_messages": 58037,
+   "min_gap": 3.3910576375748853,
+   "status": "ACTIVE",
+   "armed": true,
+   "hashes": {
+    "result.json": "6a13a16b60dfa14dec3e681031c4badbf5d422569e751aace23e266b59e30593",
+    "motion.csv": "5166cf80e9a82a69850d83146f6574c463ab63787c41ede783bfcd035520bdb8",
+    "commands.csv": "46ae83f70958cdcf98a92e5a5439142ccf79abb91cf80a29b7de6edc7239a987",
+    "driver.log": "f7fc86fb2b1ce33e1bd86ded7584694f036f1dba37e77837ddc958a710076212"
+   },
+   "redacted_driver_sha256": "20da332c9fcd677a4385ff3aae41f3ef334f7b9d913ac1c05c4373c92989a878"
+  }
+ ]
+}

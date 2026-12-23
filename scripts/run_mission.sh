@@ -8,7 +8,7 @@
 #         /scan, /clock                              MAVLink (TCP 5760)
 #            |                                              |
 #            +--------------->  ROS 2  <--------------------+
-#                     Nav2 costmap -> mission_avoidance_node -> RViz2
+#                     Nav2 costmap -> mission_avoidance_node -> safety_supervisor
 #
 #  ORDERING IS NOT OPTIONAL
 #  ------------------------
@@ -26,7 +26,7 @@
 #      ./scripts/run_mission.sh              # headless Gazebo + RViz2
 #      ./scripts/run_mission.sh --gui        # Gazebo GUI as well
 #      ./scripts/run_mission.sh --no-rviz    # no RViz2
-#      ./scripts/run_mission.sh --stop       # kill everything and exit
+#      ./scripts/run_mission.sh --stop       # stop this workspace’s simulation
 # ══════════════════════════════════════════════════════════════════════════
 # NOTE: deliberately NOT using `set -u`. ROS 2 and Gazebo setup scripts
 # dereference unset variables internally (AMENT_TRACE_SETUP_FILES and friends),
@@ -36,7 +36,7 @@ set -o pipefail
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 AP="${ARDUPILOT_HOME:-$HOME/ardupilot}"
 APG="${ARDUPILOT_GAZEBO_HOME:-$HOME/ardupilot_gazebo}"
-LOGDIR="${WS}/.run_logs"
+LOGDIR="${DRONE_RUN_DIR:-$WS/.run_logs}"
 RUNDIR="${LOGDIR}/sitl"
 
 GUI=false
@@ -47,14 +47,19 @@ for a in "$@"; do
   case "$a" in
     --gui)      GUI=true ;;
     --no-rviz)  RVIZ=false ;;
-    --stop)     echo "Stopping…"
-                pkill -9 -f mission_avoidance_node 2>/dev/null
-                pkill -9 -f dynamic_obstacle_node 2>/dev/null
-                pkill -9 -f "ros2 launch drone_autonomy" 2>/dev/null
-                pkill -9 rviz2 2>/dev/null; pkill -9 mavros_node 2>/dev/null
-                pkill -9 arducopter 2>/dev/null
-                pkill -9 gzserver 2>/dev/null; pkill -9 gzclient 2>/dev/null
-                sleep 2; echo "Stopped."; exit 0 ;;
+    --stop)
+      # Signal only this workspace's owning launcher. Never kill arbitrary
+      # MAVROS, Gazebo or safety processes by executable name.
+      if read -r owner start 2>/dev/null < "$WS/.run_logs/mission.owner" &&
+         [[ "$owner" =~ ^[1-9][0-9]+$ ]] && [[ -r /proc/$owner/stat ]] &&
+         [[ "$(awk '{print $22}' "/proc/$owner/stat")" == "$start" ]] &&
+         grep -aq 'run_mission.sh' "/proc/$owner/cmdline"; then
+        kill -TERM "$owner"
+        echo "Shutdown requested."
+      else
+        echo "No running launcher for this workspace."
+      fi
+      exit 0 ;;
     -h|--help)  sed -n '2,30p' "$0"; exit 0 ;;
     *) echo "Unknown option: $a"; exit 1 ;;
   esac
@@ -77,7 +82,7 @@ done
 # is confirmed twice as slowly as intended.
 MODEL_SDF="$APG/models/iris_with_ardupilot/model.sdf"
 if [ -f "$MODEL_SDF" ]; then
-  LIDAR_HZ=$(grep -A4 '<sensor name="rplidar"' "$MODEL_SDF" \
+  LIDAR_HZ=$(grep -A15 '<sensor name="rplidar"' "$MODEL_SDF" \
              | grep -o '<update_rate>[0-9.]*' | grep -o '[0-9.]*$' | head -1)
   LOOP_HZ=$(grep -o 'control_rate_hz: *[0-9.]*' \
             "$WS/src/drone_autonomy/config/mission_params.yaml" \
@@ -89,7 +94,11 @@ if [ -f "$MODEL_SDF" ]; then
   fi
 fi
 
-mkdir -p "$RUNDIR"
+mkdir -p "$RUNDIR" "$WS/.run_logs" || exit 1
+LOGDIR="$(realpath "$LOGDIR")"
+RUNDIR="$LOGDIR/sitl"
+exec 9>"$WS/.run_logs/mission.lock"
+flock -n 9 || { echo "Mission already running in this workspace."; exit 1; }
 
 # ── Environment ───────────────────────────────────────────────────────────
 source /opt/ros/humble/setup.bash
@@ -105,23 +114,68 @@ echo "  workspace : $WS"
 echo "  logs      : $LOGDIR"
 echo "════════════════════════════════════════════════════════"
 
+if [ ! -x "$WS/install/drone_autonomy/lib/drone_autonomy/safety_supervisor" ]; then
+  echo "Rebuild drone_autonomy to install the safety supervisor."
+  exit 1
+fi
+groups_started=()
 cleanup() {
-  echo ""; echo "Shutting down…"
-  pkill -9 -f mission_avoidance_node 2>/dev/null
-  pkill -9 -f "ros2 launch drone_autonomy" 2>/dev/null
-  pkill -9 rviz2 2>/dev/null; pkill -9 mavros_node 2>/dev/null
-  pkill -9 arducopter 2>/dev/null
-  pkill -9 gzserver 2>/dev/null; pkill -9 gzclient 2>/dev/null
-  exit 0
+  trap - EXIT
+  trap '' INT TERM
+  echo "Shutting down this simulation…"
+  if [ -n "$tail_pid" ]; then kill -TERM "$tail_pid" 2>/dev/null || true; fi
+  # Stop the owned autonomy group while Gazebo and MAVROS still provide
+  # live samples. Never suppress the supervisor watchdog to hide teardown.
+  if [[ -n ${autonomy_pid:-} ]]; then
+    # Only use the lifecycle service on the dedicated localhost test
+    # domain and with a manager in this launcher's own process group.
+    if [[ ${ROS_LOCALHOST_ONLY:-} == 1 && ${ROS_DOMAIN_ID:-} == 87 ]] &&
+       pgrep -g "$autonomy_pid" -x lifecycle_manag >/dev/null; then
+      pkill -INT -g "$autonomy_pid" -x 'mission_avoidan|safety_supervis' || true
+      timeout -k 1 6 ros2 service call /lifecycle_manager_costmap/manage_nodes \
+        nav2_msgs/srv/ManageLifecycleNodes '{command: 1}' || echo "Costmap deactivation incomplete"
+    fi
+    kill -INT -- "-$autonomy_pid" 2>/dev/null || true
+    for ((i=0; i<20; i++)); do
+      kill -0 -- "-$autonomy_pid" 2>/dev/null || break
+      sleep .1
+    done
+    if kill -0 -- "-$autonomy_pid" 2>/dev/null; then
+      kill -TERM -- "-$autonomy_pid" 2>/dev/null || true
+      sleep .5
+    fi
+  fi
+  for pid in "${groups_started[@]}"; do
+    kill -INT "$pid" 2>/dev/null || true
+  done
+  sleep 5
+  for pid in "${groups_started[@]}"; do
+    kill -TERM -- "-$pid" 2>/dev/null || true
+  done
+  sleep 2
+  for pid in "${groups_started[@]}"; do
+    kill -KILL -- "-$pid" 2>/dev/null || true
+  done
+  wait 2>/dev/null || true
+  : > "$WS/.run_logs/mission.owner"
 }
-trap cleanup INT TERM
+trap cleanup EXIT
+trap 'exit 0' INT TERM
+echo "$$ $(awk '{print $22}' "/proc/$$/stat")" > "$WS/.run_logs/mission.owner"
 
 # ── 1. Gazebo + MAVROS ────────────────────────────────────────────────────
 echo "[1/4] Gazebo (gui=$GUI) + MAVROS…"
 setsid ros2 launch drone_autonomy sim_launch.py \
-    gui:="$GUI" > "$LOGDIR/sim.log" 2>&1 < /dev/null &
+    gui:="$GUI" > "$LOGDIR/sim.log" 2>&1 < /dev/null 9>&- &
+sim_pid=$!
+groups_started+=("$sim_pid")
 sleep 18
-pgrep -x gzserver >/dev/null || { echo "❌ gzserver failed — see $LOGDIR/sim.log"; exit 1; }
+for ((retry=0; retry<42; retry++)); do
+    pgrep -g "$sim_pid" -x gzserver >/dev/null && break
+    kill -0 "$sim_pid" 2>/dev/null || break
+    sleep 1
+done
+pgrep -g "$sim_pid" -x gzserver >/dev/null || { echo "❌ gzserver failed — see $LOGDIR/sim.log"; exit 1; }
 echo "      ✅ Gazebo up"
 
 # ── 2. ArduPilot SITL ─────────────────────────────────────────────────────
@@ -135,19 +189,21 @@ echo "[2/4] ArduPilot SITL…"
 # in sitl_defaults.parm are shadowed by whatever the first-ever boot wrote,
 # telemetry stays at HEARTBEAT-only, and /mavros/local_position/pose never
 # publishes — which silently starves the odom->base_link TF and the costmap.
-( cd "$RUNDIR" && setsid "$AP/build/sitl/bin/arducopter" \
+( cd "$RUNDIR" && exec setsid "$AP/build/sitl/bin/arducopter" \
     --model gazebo-iris --speedup 1 -I0 --wipe --home "$HOME_LOC" \
     --defaults "$AP/Tools/autotest/default_params/copter.parm,$AP/Tools/autotest/default_params/gazebo-iris.parm,$WS/src/drone_autonomy/config/sitl_defaults.parm" \
-    > "$LOGDIR/sitl.log" 2>&1 < /dev/null & )
+    > "$LOGDIR/sitl.log" 2>&1 < /dev/null 9>&- ) &
+sitl_pid=$!
+groups_started+=("$sitl_pid")
 sleep 12
-pgrep -x arducopter >/dev/null || { echo "❌ SITL failed — see $LOGDIR/sitl.log"; exit 1; }
+kill -0 "$sitl_pid" >/dev/null || { echo "❌ SITL failed — see $LOGDIR/sitl.log"; exit 1; }
 echo "      ✅ SITL up (MAVLink on tcp://127.0.0.1:5760)"
 
 # ── 3. Wait for the FCU link ──────────────────────────────────────────────
 echo "[3/4] Waiting for MAVROS <-> FCU heartbeat…"
 CONNECTED=false
 for i in $(seq 1 40); do
-  if timeout 4 ros2 topic echo /mavros/state --once 2>/dev/null | grep -q "connected: true"; then
+  if timeout 4 ros2 topic echo /mavros/state --once --no-daemon 2>/dev/null | grep -q "connected: true"; then
     CONNECTED=true; break
   fi
   sleep 3
@@ -158,10 +214,14 @@ echo "      ✅ FCU connected"
 # ── 4. Autonomy stack ─────────────────────────────────────────────────────
 echo "[4/4] Costmap + avoidance brain + RViz2…"
 setsid ros2 launch drone_autonomy autonomy_launch.py \
-    rviz:="$RVIZ" > "$LOGDIR/autonomy.log" 2>&1 < /dev/null &
+    rviz:="$RVIZ" > "$LOGDIR/autonomy.log" 2>&1 < /dev/null 9>&- &
+autonomy_pid=$!
+groups_started+=("$autonomy_pid")
 sleep 8
 echo ""
 echo "════════════════════════════════════════════════════════"
 echo "  ✅ Stack running. Mission log follows (Ctrl-C to stop)."
 echo "════════════════════════════════════════════════════════"
-tail -f "$LOGDIR/autonomy.log"
+tail -f "$LOGDIR/autonomy.log" &
+tail_pid=$!
+wait "$tail_pid"

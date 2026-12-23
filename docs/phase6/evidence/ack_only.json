@@ -1,0 +1,18 @@
+{
+  "min_z": 3.773240511766596,
+  "max_z": 3.810728491811664,
+  "response_mps": 0.037649471219483546,
+  "case": "ack_only",
+  "seconds": {
+    "TAKEOVER_REQUESTED": 0.18299467299948446,
+    "ack_sent": 0.7996647550007765,
+    "TAKEOVER_ACKNOWLEDGED": 0.8016297710000799,
+    "FAILSAFE": 5.206702176999897
+  },
+  "remaining_deadline_s": -0.023707504000412882,
+  "zero_delay_s": 0.18308558399985486,
+  "after_transition_xy_m": 0.03870642098921456,
+  "final_speed": 0.02900790190926695,
+  "final_mode": "GUIDED",
+  "late_commands": 108
+}

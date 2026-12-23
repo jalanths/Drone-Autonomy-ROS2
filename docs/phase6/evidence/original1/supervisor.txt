@@ -1,0 +1,3 @@
+[safety_supervisor-5] [INFO] [1797854432.840724234] [safety_supervisor]: Crossing scan=73266000000 pose=73266000000 id=1 xy=[-0.00973622  0.01040575] v=[-1.66875476  0.01091179] r=1.50 residual=0.02 miss=-1.38 eta=3.02 evidence=4 planar=True
+[safety_supervisor-5] [INFO] [1797854432.841480042] [safety_supervisor]: Separation output -0.0005618245738246423 -0.9999998421765617
+[safety_supervisor-5] [INFO] [1797854432.843196337] [safety_supervisor]: 73300000000 VETO separation forwarded=46 blocked=1 state=BRAKING

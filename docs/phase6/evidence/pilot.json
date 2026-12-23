@@ -1,0 +1,20 @@
+{
+  "min_z": 3.7724624324003515,
+  "max_z": 3.792979449383055,
+  "response_mps": 0.3054357055218166,
+  "case": "pilot",
+  "seconds": {
+    "TAKEOVER_REQUESTED": 0.1671828380003717,
+    "ack_sent": 0.7701165409998794,
+    "TAKEOVER_ACKNOWLEDGED": 0.7786915350006893,
+    "mode_sent": 1.2792951340015861,
+    "FCU_LOITER": 1.3122879630009265,
+    "MANUAL": 1.3141262360004475
+  },
+  "remaining_deadline_s": 3.853056601999924,
+  "zero_delay_s": 0.16766092100078822,
+  "after_transition_xy_m": 0.4867640847061182,
+  "final_speed": 0.014119124731620239,
+  "final_mode": "LOITER",
+  "late_commands": 0
+}

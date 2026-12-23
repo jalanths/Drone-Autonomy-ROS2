@@ -29,6 +29,7 @@ setup(
     license='Apache-2.0',
     entry_points={
         'console_scripts': [
+            'safety_supervisor = drone_autonomy.safety_supervisor:main',
             # ── Primary mission stack ──────────────────────────────────────
             'mission_avoidance_node = drone_autonomy.mission_avoidance_node:main',
             'odom_tf_broadcaster = drone_autonomy.odom_tf_broadcaster:main',

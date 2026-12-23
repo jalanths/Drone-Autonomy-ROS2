@@ -1,0 +1,122 @@
+[
+ {
+  "case": "test_cadence[0-half]",
+  "passed": true,
+  "fields": {
+   "frames": "17",
+   "max_interval_ms": "60.343"
+  }
+ },
+ {
+  "case": "test_cadence[0-quarter]",
+  "passed": true,
+  "fields": {
+   "frames": "9",
+   "max_interval_ms": "110.807"
+  }
+ },
+ {
+  "case": "test_cadence[0-burst]",
+  "passed": true,
+  "fields": {
+   "frames": "27",
+   "max_interval_ms": "110.492"
+  }
+ },
+ {
+  "case": "test_cadence[0-jitter]",
+  "passed": true,
+  "fields": {
+   "frames": "36",
+   "max_interval_ms": "33.255"
+  }
+ },
+ {
+  "case": "test_cadence[0-outage]",
+  "passed": true,
+  "fields": {
+   "frames": "5",
+   "max_interval_ms": "30.309"
+  }
+ },
+ {
+  "case": "test_cadence[1-half]",
+  "passed": true,
+  "fields": {
+   "frames": "18",
+   "max_interval_ms": "60.008"
+  }
+ },
+ {
+  "case": "test_cadence[1-quarter]",
+  "passed": true,
+  "fields": {
+   "frames": "8",
+   "max_interval_ms": "115.664"
+  }
+ },
+ {
+  "case": "test_cadence[1-burst]",
+  "passed": true,
+  "fields": {
+   "frames": "27",
+   "max_interval_ms": "109.263"
+  }
+ },
+ {
+  "case": "test_cadence[1-jitter]",
+  "passed": true,
+  "fields": {
+   "frames": "36",
+   "max_interval_ms": "34.921"
+  }
+ },
+ {
+  "case": "test_cadence[1-outage]",
+  "passed": true,
+  "fields": {
+   "frames": "4",
+   "max_interval_ms": "28.236"
+  }
+ },
+ {
+  "case": "test_cadence[2-half]",
+  "passed": true,
+  "fields": {
+   "frames": "18",
+   "max_interval_ms": "59.242"
+  }
+ },
+ {
+  "case": "test_cadence[2-quarter]",
+  "passed": true,
+  "fields": {
+   "frames": "9",
+   "max_interval_ms": "110.294"
+  }
+ },
+ {
+  "case": "test_cadence[2-burst]",
+  "passed": true,
+  "fields": {
+   "frames": "27",
+   "max_interval_ms": "113.996"
+  }
+ },
+ {
+  "case": "test_cadence[2-jitter]",
+  "passed": true,
+  "fields": {
+   "frames": "35",
+   "max_interval_ms": "36.731"
+  }
+ },
+ {
+  "case": "test_cadence[2-outage]",
+  "passed": true,
+  "fields": {
+   "frames": "6",
+   "max_interval_ms": "29.827"
+  }
+ }
+]

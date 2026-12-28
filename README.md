@@ -3,13 +3,15 @@
 **JALANTH S · Individual entry · PES UNIVERSITY College**  
 Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL · Gazebo Classic 11
 
+**100/100 seeded crossings** · **3/3 city missions** · **11/11 manual transfers** · **10/11 complete handover exercises**
+
+A moving obstacle can hit a stationary drone. This ROS 2 supervisor checks proposed velocity before MAVROS receives it. When hover would leave the drone exposed, the supervisor can substitute a checked escape.
+
+[**One-page judge brief**](docs/phase8/Brief.pdf) · [**Watch the 108-second film**](docs/phase8/FlightBrief.mp4) · [**Technical report**](docs/phase8/Report.pdf) · [**Inspect handover records**](docs/phase7/handover/README.md)
+
 **[Download the verified competition ZIP](Drawerrr-2026.zip)** · [SHA-256 checksum](Drawerrr-2026.zip.sha256)
 
-## December 23 simulation results
-
-The current branch includes the tested ROS 2 source. The repaired supervisor passed **100/100 seeded Gazebo crossings** with zero recorded contacts and a minimum origin gap of **1.523 m**. All **three consecutive city flights** completed six waypoints, returned, landed and disarmed. The flight observer recorded no contact frames or scan-age rejections. [Review the results, controls and limitations](docs/phase7/README.md).
-
-Run `./verify.sh` from the project root for offline checks. With NumPy installed, run `python3 benchmarks/replay_crossings.py` to rescore the 100 recorded trajectories. The videos document earlier builds.
+**Explore all 100 crossings offline.** Extract the ZIP and open `docs/index.html` in a browser. Filter by geometry, sort by clearance or scrub a flight. Start with **054** and **097**, then inspect **031**, the closest final pass. [Evidence guide](docs/phase8/README.md) · [Film transcript](docs/phase8/Film.txt)
 
 ## December 28 live handover results
 
@@ -17,7 +19,30 @@ Run `./verify.sh` from the project root for offline checks. With NumPy installed
 
 [Inspect the final handover dashboard](docs/phase7/index.html#handover) · [Read the protocol and exceptions](docs/phase7/handover/README.md) · [Compare all 11 attempts](docs/phase7/handover/trials.csv)
 
-## Why a safety supervisor matters
+Among the ten passing exercises, median request-to-manual time was 0.170 s and the longest was 1.754 s. These are observations of one prepared operator. [Open the interactive timeline](docs/index.html#handover) to see why trial 1.2 failed despite transferring control.
+
+## What changed after two clearance failures?
+
+![Cases 054 and 097 improved from gaps of 0.797 and 1.013 metres to 3.354 and 3.678 metres against a 1.2 metre gate](docs/phase8/clearance.svg)
+
+A pause in the obstacle’s motion interrupted retreat. The final build keeps the planar association for up to 2.8 seconds during straight retreat within 5 m. It still requires fresh returns and a clear escape path. Both cases met the original 1.2 m requirement. An intermediate build held a veto too long in case 003. The final run returned to ACTIVE.
+
+| December 23 simulation evidence | Result |
+|---|---|
+| [Seeded encounters](docs/phase7/validation-crossings.json) | 20 per geometry across five geometries. Minimum origin gap 1.523 m, median 2.669 m. |
+| [City missions](docs/phase7/validation-city.json) | Three consecutive six-waypoint flights returned, landed and disarmed. Zero contact frames and zero logged scan-age rejections. |
+| [Recorded automated checks](docs/phase7/validation-tests.json) | 154 unit, 146 avoidance and 30 transport checks. These are separate from flight counts. |
+
+
+**Tested configuration.** ROS 2 Humble, Nav2, Gazebo Classic 11, MAVROS and ArduCopter SITL operated together through the recorded city series. [Exact environment](docs/phase6/REPRODUCE.md) · [Safety and bypass analysis](docs/phase8/Report.pdf)
+
+**Evidence boundaries.** The seeded inputs were known during tuning. Gap measures vehicle origin to box surface and excludes rotor extent. The case 056 odometry broadcaster crashed during teardown after data capture. The earlier keyboard sessions and the December 28 results are reported separately. The project makes no hardware-readiness claim.
+
+![Command path from mission proposal through the supervisor to MAVROS and SITL, with separate human control and independent scoring](docs/phase8/architecture.svg)
+
+[Extended results and prior failures](docs/phase7/README.md) · [Offline replay source](benchmarks/replay_crossings.py) · [Archived trajectories](docs/phase7/trajectories.zip)
+
+## Earlier flight demonstrations
 
 A drone can hit a moving obstacle even when its planned velocity is zero. On a simulated return flight, the drone reached all six waypoints and then crashed. In two reconstructions of that encounter, the earlier controller made contact both times. A separate ROS 2 supervisor now checks velocity proposals **before MAVROS receives them**. In two later reconstructions it replaced hover with a separation maneuver. Neither run recorded contact.
 

@@ -3,8 +3,8 @@
 set -eo pipefail
 cd "$(dirname "$0")/.."
 case "$(git branch --show-current)" in
-  codex/phase7-evidence|codex/phase7-handover) ;;
-  *) echo "Use a Phase 7 evidence or handover development branch" >&2; exit 1 ;;
+  codex/phase7-evidence|codex/phase7-handover|codex/phase8-integrated) ;;
+  *) echo "Use a Phase 7 or Phase 8 evidence development branch" >&2; exit 1 ;;
 esac
 [[ -z $(git status --porcelain) ]] || { echo 'Commit reviewed changes locally first'; exit 1; }
 mkdir -p .run_logs

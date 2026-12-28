@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When hovering becomes unsafe · JALANTH S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#0b2638;font:17px/1.55 system-ui,sans-serif}main,header,footer{padding:32px max(5vw,(100vw - 1120px)/2)}header,footer,.plot{background:#092235;color:white}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}a{color:#00665e;text-underline-offset:4px}header a,footer a{color:#83e8cc}nav,small,.tag,output{font:600 13px/1.6 monospace;letter-spacing:.055em}h1,h2,h3{letter-spacing:-.045em;line-height:1.07}h1{font-size:clamp(42px,6vw,79px);max-width:810px;margin:65px 0 18px}h2{font-size:clamp(30px,4vw,46px);margin:15px 0 22px}h3{font-size:24px}header p{color:#d1e1eb;max-width:710px;font-size:20px}header strong{color:#82eacb}section{padding:40px 0;border-bottom:1px solid #c8d8dc}.tag{color:#09675e}.grid,.stats,.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.stats{grid-template-columns:repeat(6,1fr);border-top:1px solid #416070;padding:22px 0 8px;margin-top:40px}.stats b{display:block;font-size:clamp(24px,2.5vw,32px);color:#82eacb}.stats span{font-size:14px}article,.paper{background:white;padding:24px;border-radius:12px}button,select,.pill{padding:10px 14px;border:1px solid #b4cacc;border-radius:6px;font:inherit;background:white;color:#09324a;cursor:pointer}.pill,button[aria-pressed=true]{background:#85edd2;color:#062b34;text-decoration:none;border:0}button:hover{border-color:#046c66}#cases{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:16px 0}#cases button{padding:9px 0;font:14px monospace;border-bottom:4px solid var(--shade)}#cases button[aria-pressed=true]{background:#07304a;color:white}p{max-width:82ch}.plot{border-radius:12px;padding:18px}svg{display:block;width:100%}input{width:100%;accent-color:#71e9c7}.plot small{color:#a3e9d9}.hint{font-size:14px;color:#446273}video{width:100%;border-radius:10px;background:#092235}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid #d2e0df;padding:12px 6px;vertical-align:top}b,th{font-weight:680}.links{display:flex;gap:20px;flex-wrap:wrap;align-items:center}.timeline{border-left:3px solid #098a7a;padding-left:20px}.timeline b{display:inline-block;width:106px;font:600 16px monospace;color:#00665e}.timeline p{margin:12px 0}.scroll{overflow:auto}footer{font-size:14px}img{max-width:100%}
+#trial{max-width:100%}.trial-note{background:#fef3de;border-left:4px solid #cc7914;padding:8px 12px}
+#trialTitle{margin:0 0 16px}.metrics td:last-child{white-space:nowrap;text-align:right;font:600 16px monospace}
+#handover article{min-width:0}.timeline p{margin:9px 0}.timeline b{width:95px}
+@media(max-width:1060px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.grid,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#cases{grid-template-columns:repeat(5,1fr)}article,.paper{padding:15px}section{padding:26px 0}#cases button{padding:11px 0}.timeline b{display:inline-block;width:82px}#cases button{min-width:0}.plot,.grid>div{min-width:0}}
+</style>
+<header><nav><span>JALANTH S &nbsp; / &nbsp; PES UNIVERSITY COLLEGE</span><a href="#explore">100 CROSSINGS ↓</a><a href="#handover">HANDOVER</a><a href="#files">EVIDENCE</a></nav>
+<h1>When hovering<br>becomes <strong>unsafe</strong></h1><p>A moving obstacle can hit a stationary drone. A separate ROS 2 supervisor checks each proposed velocity and can replace hover with a checked escape before MAVROS receives the command.</p>
+<div class="links"><a class="pill" href="phase8/Brief.pdf">Read the one-page brief</a><a href="#film">Watch the flight review</a><a href="phase8/Report.pdf">Technical report</a></div>
+<div class="stats"><span><b>100 / 100</b>Seeded crossings passed</span><span><b>1.523 m</b>Smallest origin gap</span><span><b>0</b>Recorded crossing contacts</span><span><b>3 / 3</b>Consecutive city missions</span><span><b>11 / 11</b>Transfers within 5 s</span><span><b>10 / 11</b>Complete exercises</span></div><small>DEC 23 + 28, 2026 &nbsp; / &nbsp; SOFTWARE-IN-THE-LOOP &nbsp; / &nbsp; NO AIRCRAFT TESTS</small></header>
+<main>
+<section id="explore"><span class="tag">01 &nbsp; / &nbsp; RECORDED TRAJECTORIES</span><h2>Where did the drone move?</h2>
+<p>Choose a case and drag the time slider. The drone origin is a mint dot. The amber square is a moving 3 m box. Both paths use recorded Gazebo coordinates.</p>
+<div class="grid"><div><div class="line"><label>Geometry <select id="kind"><option value="">All five</option><option>original</option><option>mirror</option><option>blocked</option><option>opposite</option><option>corridor</option></select></label><label><input type="checkbox" id="rank" style="width:auto"> Smallest gap first</label></div>
+<div id="cases" aria-label="Select a recorded crossing"></div><div class="links"><button data-id="31">031 · closest</button><button data-id="54">054 · corridor</button><button data-id="97">097 · blocked</button></div>
+<p class="hint">Amber marks a previous clearance failure. The two builds used the same inputs. Simulator timing varies across runs.</p></div>
+<div class="plot"><div class="line"><strong id="which"></strong><output id="clock"></output></div>
+<svg id="map" viewBox="0 0 480 320" role="img" aria-label="Top view of recorded vehicle and obstacle movement"></svg>
+<div class="line"><button id="play">Play</button><small id="pos"></small></div><input id="seek" aria-label="Recording time" type="range" min="0" value="0"><div id="gaps"></div><small id="setup"></small></div></div>
+<p class="hint">Plan view with a shared distance scale. The trail shows every fifth recorded sample plus the endpoint, rounded to millimetres. Published minima use the full 3D trace. Origin gap excludes rotor extent. The 1.2 m gate applies to the moving box. The wall gate is 1.0 m.</p>
+<a href="phase7/validation-crossings.json">Full recorded verdicts</a> · <a href="phase7/trajectories.zip">Download source traces</a></section>
+<section><span class="tag">02 &nbsp; / &nbsp; DECISION PATH</span><h2>Who can command the drone?</h2><img src="phase8/architecture.svg" alt="Mission proposals pass through supervisor checks before MAVROS and SITL. Sensor inputs and manual takeover use separate paths. Gazebo records evidence outside the control loop.">
+<div class="two"><article><h3>Why retreat stopped too soon</h3><p>The moving face paused. The supervisor lost its association and interrupted retreat. The final build retains that association for up to 2.8 seconds during straight retreat within 5 m. It still requires fresh sensor support and a clear corridor.</p></article>
+<article><h3>Same clearance gate, new results</h3><table><tr><th>Case</th><th>Earlier</th><th>Final</th></tr><tr><td>054</td><td>0.797 m</td><td>3.354 m</td></tr><tr><td>097</td><td>1.013 m</td><td>3.678 m</td></tr></table><p>An intermediate build held a veto too long in 003. The final run returned to ACTIVE with 3.553 m clearance.</p></article></div></section>
+<section id="film"><span class="tag">03 &nbsp; / &nbsp; CAPTIONED FILM</span><h2>From an unsafe hover to a checked escape</h2>
+<video controls preload="none" poster="phase8/cover.svg" src="phase8/FlightBrief.mp4"></video><p><a href="phase8/FlightBrief.mp4">Download film</a> · <a href="phase8/Film.txt">Text alternative</a> · <a href="phase7/Narrated.mp4">Earlier narrated review</a></p>
+<p>The first two clips use earlier builds. The results cover the December 23 crossings and city missions and the December 28 keyboard trials on the same controller. No new flights were performed for this presentation.</p></section>
+<section><span class="tag">04 &nbsp; / &nbsp; CITY MISSIONS</span><h2>Return, land, confirm disarm</h2><div class="paper scroll"><table><tr><th>Flight</th><th>Duration</th><th>Waypoints</th><th>Peak altitude</th><th>Contact frames</th><th>End state</th></tr>
+<tr><td>01</td><td>19m 42s</td><td>6 / 6</td><td>3.846 m</td><td>0</td><td>Disarmed</td></tr><tr><td>02</td><td>25m 39s</td><td>6 / 6</td><td>3.845 m</td><td>0</td><td>Disarmed</td></tr><tr><td>03</td><td>21m 06s</td><td>6 / 6</td><td>3.865 m</td><td>0</td><td>Disarmed</td></tr></table></div>
+<p>After disarm in LAND mode, the controller waits up to two seconds for a newer, fresh pose within 0.5 m of ground. All three flights recorded zero scan-age rejections. Three flights cannot rule out recurrence.</p><a href="phase7/validation-city.json">City summaries and source hashes</a></section>
+<section id="handover"><span class="tag">05 &nbsp; / &nbsp; DECEMBER 28 · FINAL CONTROLLER</span>
+<h2>Did the operator regain control?</h2>
+<p>Simulated scan loss triggered a takeover request. <b>All 11 transfers met the five-second deadline.</b> Ten exercises passed every check, including nine consecutive passes in the second session. Trial 1.2 fell short on observation time after recovery.</p>
+<div class="two">
+<article>
+<div class="line"><label for="trial"><b>Session and trial</b></label><select id="trial"></select></div>
+<p class="hint">Seconds since scan loss, in observer order</p>
+<div class="timeline" id="events"></div>
+</article>
+<article aria-live="polite">
+<h3 id="trialTitle"></h3>
+<table class="metrics"><tbody id="metrics"></tbody></table>
+<div id="exception"></div>
+<p class="hint">FAILSAFE was recorded after the landing request as the flight controller left LOITER. Recovery on the ground required a restart.</p>
+<div class="links"><button data-trial="1.2">1.2 · Short recording</button><button data-trial="2.4">2.4 · Event order</button><button data-trial="2.9">2.9 · Slowest transfer</button></div>
+</article></div>
+<p>One operator saw a countdown. Among the ten complete passes, the median time from request to MANUAL was 0.170 s and the maximum was 1.754 s. These timings cannot predict responses to unexpected faults.</p>
+<p>No nonzero velocity output followed observed armed LOITER. No outputs arrived more than 100 ms after MANUAL.</p>
+<div class="links"><a href="phase7/handover/README.md">Protocol</a><a href="phase7/handover/trials.csv">Trial summary</a><a href="phase7/handover/results.json">Event records</a><a href="phase7/handover/telemetry.zip">Raw telemetry</a><a href="phase7/index.html#handover">Phase 7 dashboard</a></div>
+<details><summary>Earlier controller · 13 follow-up attempts</summary><p>Eleven transfers succeeded. Ten exercises met the observation requirement. Two acknowledgments were missed. The last six attempts passed consecutively with a median alert-to-key time of 0.315 s. <a href="phase7/followup.json">Inspect the earlier records</a>.</p></details>
+</section>
+<section id="files"><span class="tag">06 &nbsp; / &nbsp; REVIEW FILES</span><h2>What the results establish</h2><p>The five geometries were known during tuning. The 100 passes describe these regression cases. Case 056 had an odometry broadcaster crash after recording, during shutdown. Hardware safety, independent unseen cases and protection against an unauthorized ROS publisher remain open.</p>
+<div class="links"><a href="phase8/Report.pdf">Safety case and fault matrix</a><a href="phase7/candidate.sha256">Controller manifest</a><a href="phase7/validation-tests.json">Automated checks</a><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/tree/drawerrr-2026-entry">Competition source</a></div></section></main>
+<footer>JALANTH S · Individual student entry · Drawerrr AI Mobility Safety Challenge 2026</footer>
+<script src="phase8/records.js"></script><script src="phase8/handovers.js"></script><script src="phase8/review.js"></script></html>

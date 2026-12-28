@@ -1,0 +1,15 @@
+WHEN HOVERING BECOMES UNSAFE   /   108-second silent flight review
+JALANTH S, PES UNIVERSITY College. Simulation only.
+
+00–07   A stationary drone can be hit by a moving obstacle. A separate ROS 2 process checks proposed velocity before MAVROS.
+07–25   Earlier reconstruction. A square represents the approaching box and a point marks the drone origin. The earlier controller makes contact. The revised controller moves aside. Several changes separate the builds.
+25–35   A scripted fixture proposes hover. At 1.20 s in the replay, a separation veto substitutes about 1 m/s of lateral movement.
+35–49   Earlier keyboard trial. A single prepared operator responds, the flight controller enters LOITER, and the operator steers and lands. The operator response is historical.
+49–59   A brief pause can interrupt retreat. Updated straight-retreat association increased recorded clearance from 0.797 to 3.354 m in case 054 and from 1.013 to 3.678 m in 097.
+59–69   The December 23 build passed all 100 seeded crossings. Minimum vehicle-origin gap was 1.523 m. The median was 2.669 m. The gate excludes rotor extent.
+69–79   All three city flights completed six waypoints, retraced and disarmed. The recorded durations were 1,182, 1,539 and 1,266 seconds.
+79–89   December 28. All 11 attempts transferred control within five seconds. Ten full exercises passed, including nine consecutive passes. Trial 1.2 landed and disarmed but recorded 1.270 seconds after recovery. The test requires more than 1.5 seconds. No nonzero velocity output followed observed armed LOITER.
+89–99   Among the ten passing exercises, request-to-manual time had a median of 0.170 seconds and maximum of 1.754 seconds. Alert-to-key time had a median of 0.148 seconds and maximum of 1.715 seconds. One operator saw a countdown. Unexpected events may take longer.
+99–108  Explore the trajectories in docs/index.html. The December 28 tests used the December 23 controller. An odometry broadcaster crashed after capture during teardown of case 056. Hardware safety and unseen hazards remain open.
+
+The two demonstration clips come from docs/phase6/FlightReview.mp4 at 08–36 and 46–60 seconds. The result cards use docs/phase7/validation-crossings.json, validation-city.json, handover/results.json and the earlier campaign records. No new simulations were run for this film.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 392" width="1060" height="392" font-family="sans-serif">
+<title>Recorded minimum origin gap for cases 054 and 097 before and after the corrections</title>
+<rect width="1060" height="392" rx="18" fill="#092235"/>
+<g fill="white" font-size="27" font-weight="bold"><text x="36" y="51">How much space remained?</text></g>
+<g font-size="17" fill="#c9e1ec"><text x="36" y="85">Vehicle origin to moving box surface, metres</text><text x="716" y="48" fill="#ffc175">■ Earlier</text><text x="852" y="48" fill="#83ead0">■ Final build</text></g>
+<g stroke="#325364"><path d="M245 115V337M415 115V337M585 115V337M755 115V337M925 115V337"/></g>
+<g fill="white" font-size="19" font-weight="bold"><text x="36" y="177">054 / Corridor</text><text x="36" y="284">097 / Blocked side</text></g>
+<g fill="#ffc175"><rect x="245" y="143" width="135.49" height="22" rx="3"/><rect x="245" y="250" width="172.21" height="22" rx="3"/></g>
+<g fill="#83ead0"><rect x="245" y="177" width="570.18" height="22" rx="3"/><rect x="245" y="284" width="625.26" height="22" rx="3"/></g>
+<path d="M449 119V337" stroke="white" stroke-dasharray="4 4" stroke-width="2"/>
+<g font-size="17" fill="white"><text x="460" y="127">1.2 m gate</text><text x="389" y="160">0.797</text><text x="825" y="195">3.354</text><text x="459" y="268">1.013</text><text x="880" y="302">3.678</text></g>
+<g fill="#bdd5e3" font-size="16" text-anchor="middle"><text x="245" y="359">0</text><text x="415" y="359">1</text><text x="585" y="359">2</text><text x="755" y="359">3</text><text x="925" y="359">4 m</text></g></svg>

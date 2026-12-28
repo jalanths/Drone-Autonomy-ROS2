@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 410" width="1100" height="410" font-family="sans-serif">
+<title>Command authority and independent scoring in the simulated drone</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="#8ddbcc"/></marker></defs>
+<rect width="1100" height="410" rx="16" fill="#092235"/>
+<g fill="#183b52" stroke="#6891a3"><rect x="30" y="148" width="202" height="100" rx="9"/><rect x="310" y="125" width="318" height="146" rx="9" fill="#0d514d" stroke="#82eacb"/><rect x="720" y="148" width="142" height="100" rx="9"/><rect x="927" y="148" width="145" height="100" rx="9"/></g>
+<g stroke="#8ddbcc" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M232 198H306"/><path d="M628 198H716"/><path d="M862 198H923"/><path d="M470 70V121"/><path d="M791 70V144"/><path d="M999 248V336H806" stroke-dasharray="7 5"/></g>
+<g text-anchor="middle" fill="#f5fafb" font-size="23" font-weight="bold">
+<text x="131" y="188">Mission node</text><text x="469" y="164">Safety supervisor</text><text x="791" y="188">MAVROS</text><text x="999" y="188">SITL</text>
+<text x="470" y="45">Sensor inputs</text><text x="791" y="45">Human operator</text><text x="574" y="342">Gazebo observer</text>
+</g><g text-anchor="middle" font-size="18" fill="#cbdfec">
+<text x="131" y="222">Velocity proposal</text><text x="469" y="196">Authority · age · bounds</text><text x="469" y="222">Collision prediction</text><text x="469" y="248" fill="#92f3d3">Forward · brake · escape · yield</text><text x="791" y="222">Bridge</text><text x="999" y="222">ArduCopter</text><text x="470" y="68">Scan · pose · IMU · odometry</text><text x="791" y="68">Mode request</text><text x="574" y="374">Recorded positions and contact frames score the run outside the decision path.</text></g></svg>

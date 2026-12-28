@@ -7,3 +7,4 @@ python3 docs/phase6/verify.py
 python3 benchmarks/report.py --check
 python3 benchmarks/audit.py
 python3 benchmarks/verify_handover.py
+python3 benchmarks/review_data.py

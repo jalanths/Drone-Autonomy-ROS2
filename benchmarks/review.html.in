@@ -6,6 +6,18 @@ header,section{border-top:1px solid #345269;padding:22px 0}small,a{color:#68e5cf
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
 article{background:#10283d;border-radius:14px;padding:18px}canvas,input{width:100%}button,select{font:inherit;background:#21415b;color:white;padding:8px 15px;border:none;border-radius:6px}input{accent-color:#67e2c8}output{margin:12px;font-variant-numeric:tabular-nums}
 table{width:100%;text-align:left;border-collapse:collapse}td,th{border-bottom:1px solid #345269;padding:8px}section{overflow:auto}
+#handover{margin:28px 0 0;padding:22px 0;overflow:visible}
+#handover h2{margin:6px 0 18px}#handover h3{margin:5px 0}
+#handover .grid{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px}
+#handover article p{margin:3px 0}#handover strong{color:#80f2d7;font-size:1.65rem}
+#handover .flag{color:#ffb48d}
+#handover .scroll{overflow-x:auto}#handover td,#handover th{font-variant-numeric:tabular-nums}
+#handover td:nth-child(n+3){text-align:right}#handover th:nth-child(n+3){text-align:right}
+#handover .controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+#handover .track{background:#25445b;height:8px;border-radius:5px;overflow:hidden;margin:8px 0}
+#handover .bar{height:100%;background:#68e5cf}#handover .short{background:#ffb48d}
+#handover details{margin:18px 0}#handover summary{color:#80f2d7;cursor:pointer}
+#handover .tip{font-size:.94rem;margin:12px 0}
 </style>
 <header><small>ROS 2 HUMBLE　 /　 GAZEBO CLASSIC　 /　 RECORDED SIMULATION</small>
 <h1>When hovering becomes unsafe</h1>
@@ -13,16 +25,41 @@ table{width:100%;text-align:left;border-collapse:collapse}td,th{border-bottom:1p
 <div class="grid"><article><h2>100 / 100 crossings</h2><p>Zero recorded contacts. Minimum origin gap 1.523 m against the 1.2 m criterion.</p><a href="validation-crossings.json">Inspect crossing results</a></article>
 <article><h2>3 / 3 city flights</h2><p>All six waypoints, return, landing and disarm. No contact frames or logged scan-age rejections.</p><a href="validation-city.json">Inspect city results</a></article></div>
 <p><a href="README.md">Protocol and limitations</a> · <a href="trajectories.zip">Download 100 crossing traces</a></p>
+<section id="handover" aria-labelledby="handoverTitle">
+<small>FINAL BUILD　 /　 28 DECEMBER 2026 IST　 /　 ONE OPERATOR IN SITL</small>
+<h2 id="handoverTitle">From a stale scan to manual control</h2>
+<div class="grid">
+<article><strong id="manualCount"></strong><h3>Manual transfers</h3><p>Every transfer met the five-second deadline.</p></article>
+<article><strong id="exerciseCount"></strong><h3>Complete exercises</h3><p>Trial 1.2 ended too soon after recovery. All nine attempts in session 2 passed.</p></article>
+<article><strong id="nonzeroCount"></strong><h3>Nonzero outputs after LOITER</h3><p>Two trials recorded one zero command each after the observer saw LOITER.</p></article>
+</div>
+<p id="transferSummary"></p>
+<div class="controls"><label for="attempt">Inspect a trial</label><select id="attempt"></select>
+<button id="exception">Show failed exercise</button></div>
+<article aria-live="polite">
+<h3 id="attemptTitle"></h3>
+<div class="grid">
+<div><p id="transferValue"></p><div class="track"><div id="transferBar" class="bar"></div></div><small>Deadline · under 5 seconds</small></div>
+<div><p id="recoveryValue"></p><div class="track"><div id="recoveryBar" class="bar"></div></div><small>Required · more than 1.5 seconds</small></div>
+</div>
+<p id="attemptDetails"></p><p id="attemptNote" class="tip"></p>
+</article>
+<details><summary>Compare all 11 attempts in seconds</summary>
+<div class="scroll"><table><thead><tr><th>Trial</th><th>Exercise</th><th>Alert to key</th><th>Request to manual</th><th>Steer to land</th><th>After recovery</th></tr></thead>
+<tbody id="finalRows"></tbody></table></div></details>
+<p class="tip">A countdown made the alert predictable. These times describe one prepared operator. Trial 2.4 recorded MANUAL 0.141 ms before the observer received LOITER. The two callbacks cannot establish publication order.</p>
+<a href="handover/README.md">Read the protocol</a> · <a href="handover/trials.csv">Trial CSV</a> · <a href="handover/results.json">Event times</a> · <a href="handover/telemetry.zip">Telemetry ZIP</a>
+</section>
 <h2>Earlier builds · reconstructed encounters</h2>
 <p>Replay a moving cube crossing a stationary command. The white line traces the drone. The orange square marks the cube. Both views share the same time scale and show the gap from the drone origin to the box, excluding rotor span.</p>
 <button id="play">Play</button> <select id="pair" aria-label="Trial pair"><option value="1">Trial pair 1</option><option value="2">Trial pair 2</option></select><output id="clock"></output>
 <input id="scrub" aria-label="Seconds since crossing began" type="range" min="0" max="16" value="4" step=".02">
 <div class="grid"><article>Earlier build<canvas width="600" height="440"></canvas></article><article>Revised build<canvas width="600" height="440"></canvas></article></div>
 <p id="message"></p><p>The planner was replaced by a scripted proposal. The builds differ in multiple respects. Bumper records independently confirmed contact in both earlier trials and neither revised trial.</p></header>
-<section><h2>Recorded city missions</h2><button id="failures">Show failures only</button>
+<section><h2>Earlier builds · recorded city missions</h2><button id="failures">Show failures only</button>
 <table><thead><tr><th>Series</th><th>Run</th><th>Outcome</th><th>Seconds</th><th>Moving gap (m)</th><th>Contacts</th></tr></thead><tbody id="city"></tbody></table>
 <p>The historical timeout remains visible. The two clean series used the same laptop.</p></section>
-<section class="grid"><article><small>LIVE OPERATOR · ONE RECORDED RUN</small><h2>From alert to control</h2><div id="events"></div></article>
+<section class="grid"><article><small>EARLIER BUILD · ONE RECORDED RUN</small><h2>From alert to control</h2><div id="events"></div></article>
 <article><small>PHASE 7 · SYNTHETIC CALLBACKS</small><h2 id="counts"></h2><p>30 stale inputs, 20 brake decisions, 30 clear paths and 20 automated authority sequences. Clocks and output publishers are mocked. These checks do not measure stopping distance or human response.</p><a href="callbacks.json">Inspect measured cases</a></article></section>
 <section><small>PHASE 7　/　EARLIER SIMULATOR RUNS</small><h2>Operator handovers</h2>
 <p id="operatorSummary"></p><table><thead><tr><th>Run</th><th>Transfer check</th><th>Alert to key</th><th>Fault to manual</th><th>Steer to land</th><th>Late commands</th></tr></thead><tbody id="live"></tbody></table>
@@ -57,6 +94,42 @@ for(const key of ['display','ack_sent','FCU_LOITER','MANUAL','steer','land','dis
 el('counts').textContent=data.passed+' / 100 checks passed';
 
 const campaign=data.campaign,operators=campaign.operator,sec=x=>x==null?'—':x.toFixed(3);
+const attempts=data.handover,passedAttempts=attempts.filter(r=>r.result.passed);
+const transferTimes=passedAttempts.map(r=>r.request_to_manual_s).sort((a,b)=>a-b);
+const transferMedian=(transferTimes[4]+transferTimes[5])/2;
+const trialId=r=>r.session+'.'+r.trial;
+el('manualCount').textContent=attempts.filter(r=>r.request_to_manual_s<5).length+' / '+attempts.length;
+el('exerciseCount').textContent=passedAttempts.length+' / '+attempts.length;
+el('nonzeroCount').textContent=attempts.reduce((n,r)=>n+r.nonzero_after_loiter,0);
+el('transferSummary').textContent='Among the ten passing exercises, the median time from request to manual control was '+sec(transferMedian)+' s. The longest was '+sec(transferTimes.at(-1))+' s. All eleven trials included steering, landing and disarm.';
+const selector=el('attempt');
+attempts.forEach((r,i)=>{
+ const option=document.createElement('option');
+ option.value=String(i);option.textContent='Trial '+trialId(r)+(r.result.passed?' · Pass':' · Fail');
+ selector.append(option);
+ const row=el('finalRows').insertRow();
+ if(!r.result.passed)row.className='flag';
+ for(const value of [trialId(r),r.result.passed?'Pass':'Fail',sec(r.result.reaction_s),sec(r.request_to_manual_s),sec(r.steering_s),sec(r.post_recovery_s)])row.insertCell().textContent=value;
+});
+function inspectAttempt(){
+ const r=attempts[Number(selector.value)],t=r.result.seconds;
+ el('attemptTitle').textContent='Trial '+trialId(r)+(r.result.passed?' · Passed':' · Failed recovery observation');
+ el('transferValue').textContent=sec(r.request_to_manual_s)+' s to manual control';
+ el('transferBar').style='width:'+100*r.request_to_manual_s/5+'%';
+ el('recoveryValue').textContent=sec(r.post_recovery_s)+' s recorded after recovery';
+ el('recoveryBar').style='width:'+Math.min(100,100*r.post_recovery_s/1.5)+'%';
+ el('recoveryBar').className=r.post_recovery_s<=1.5?'bar short':'bar';
+ el('attemptDetails').textContent='Alert to key '+sec(r.result.reaction_s)+' s · Steering observation '+sec(r.steering_s)+' s · Late commands '+r.after_manual_100ms;
+ const notes=[];
+ if(!r.result.passed)notes.push('Recovery was confirmed at '+sec(t.RECOVERY_RESTART_REQUIRED)+' s. The recorder stopped at 100 s, leaving less than the required observation time.');
+ if(r.commands_after_loiter)notes.push('One zero command arrived after LOITER.');
+ if(r.loiter_minus_manual_ms>0)notes.push('The observer recorded MANUAL '+sec(r.loiter_minus_manual_ms)+' ms before LOITER. Both preceded steering.');
+ el('attemptNote').textContent=notes.join(' ')||'Landing, disarm and recovery confirmed.';
+ el('attemptNote').className='tip'+(r.result.passed?'':' flag');
+}
+selector.onchange=inspectAttempt;
+el('exception').onclick=()=>{selector.value=String(attempts.findIndex(r=>!r.result.passed));inspectAttempt()};
+el('exception').onclick();
 el('operatorSummary').textContent=operators.filter(o=>o.passed).length+' of '+operators.length+' recorded checks passed. Median reaction time '+sec(campaign.reaction_median_s)+' s. Longest '+sec(campaign.reaction_max_s)+' s.';
 operators.forEach((r,i)=>{const row=el('live').insertRow();for(const v of [i+1,r.incomplete?'Incomplete':r.passed?'Pass':'Fail',sec(r.reaction_s),sec(r.seconds?.MANUAL),sec(r.steer_to_land_s)+(r.five_second_wait===false?' *':''),r.late_commands??'—'])row.insertCell().textContent=v});
 const faults=new Map();

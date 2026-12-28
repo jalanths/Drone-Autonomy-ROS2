@@ -18,9 +18,15 @@ The earlier supervisor interrupted separation in a corridor. Cases 054 and 097 m
 
 Gazebo requests a 100 Hz clock. The scan-age thresholds remain unchanged. Landing verification requires LAND mode, disarm and a newer fresh pose within 0.5 m of ground. It aborts on invalid altitude, rearming or a two-second verification timeout. The final flights had 10 ms modal timestamp steps. Three flights cannot rule out intermittent recurrence.
 
-The earlier keyboard trials, gust tests and original city series below remain separate. No new live reaction times are claimed for the final controller. The seeded inputs were known during tuning, so these tests measure regression performance rather than independent generalization.
+The earlier keyboard trials, gust tests and original city series below remain separate. The seeded inputs were known during tuning, so these tests measure regression performance rather than independent generalization.
 
-### Reproduce the checks
+## December 28 operator verification on the same build
+
+One operator completed two sessions with a countdown. All **11 manual transfers** met the five-second deadline and **10 full exercises passed**. Trial 1.2 failed the observation requirement after recovery. All nine trials in the second session passed. The median request-to-manual time among passing exercises was 0.170 seconds. No nonzero velocity output arrived after observed armed LOITER.
+
+[Inspect each attempt](index.html#handover) · [Read the protocol and timing exceptions](handover/README.md) · [Download CSV](handover/trials.csv) · [Review event records](handover/results.json) · [Download telemetry](handover/telemetry.zip)
+
+## Reproduce the checks
 
 From the root, run `./verify.sh` with Python 3.10+ and GNU coreutils. Run `python3 benchmarks/replay_crossings.py` with NumPy for the [recorded traces](trajectories.zip). The replay rebuilds the original checker and processes motion, commands, contact summaries and driver logs. Workspace paths in driver logs are redacted. Raw city logs remain local.
 
@@ -81,7 +87,7 @@ For dashboard generation, export a callback run with `python3 benchmarks/report.
 
 An optional CPU contention run uses `bash benchmarks/load.sh loaded7` on Linux. This pins the local DDS fixture and a competing calculation to one allowed logical CPU for at most 180 seconds of competing work. Check the output verdicts against the same transport limits. This exercises scheduling pressure on the test fixture and supervisor, not full vehicle dynamics.
 
-## Ten live operator sessions
+## Earlier build · ten live operator trials
 
 One operator used a countdown and a keyboard across ten new headless SITL trials. All ten met the existing scripted transfer, steering, landing and recovery criteria. The median alert-to-key interval was 0.552 s (range 0.343–1.078 s). The median injection-to-manual interval was 0.771 s (maximum 1.293 s). The smallest remaining margin against the five-second transfer deadline was 3.910 s. The harness counts late outputs starting 100 ms after MANUAL. None were recorded. A separate comparison of the last output timestamp against the first connected and armed LOITER state found the last output arrived 2.47–21.64 ms earlier in these recordings.
 
@@ -137,7 +143,7 @@ In a sourced simulation workspace run `bash benchmarks/followup.sh`. Each trial 
 
 Use an optional trial count from 1 to 10 with the follow-up script. Export session directories in chronological order using `python3 benchmarks/observe_followup.py .run_logs/operator-SESSION`. Review the full record including failed attempts before regenerating the page with `python3 benchmarks/report.py`.
 
-### Completed keyboard follow-up
+### Earlier build · keyboard follow-up results
 
 Across 13 attempts in three sessions, 11 passed the transfer check and 10 also met the five-second observation requirement. Session 1 had one early landing and one missed acknowledgement. The single attempt in session 2 recorded no acknowledgement and reached FAILSAFE after 5.022 s. The raw count of 457 commands has no MANUAL reference in that attempt. Neither missed acknowledgement establishes a successful landing.
 

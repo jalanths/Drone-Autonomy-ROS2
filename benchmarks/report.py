@@ -36,7 +36,8 @@ with (evidence/'cities.csv').open() as f:
     cities=list(csv.DictReader(f))
 with (evidence/'original1/commands.csv').open() as f:
     veto=next(float(r['seconds']) for r in csv.DictReader(f) if 'separation' in r['latest_status'])
-payload=dict(followup=json.loads((target/'followup.json').read_text()),campaign=json.loads((target/'campaign.json').read_text()),
+payload=dict(handover=json.loads((target/'handover/results.json').read_text())['attempts'],
+             followup=json.loads((target/'followup.json').read_text()),campaign=json.loads((target/'campaign.json').read_text()),
              faults=json.loads((target/'transport.json').read_text()),traces=data,cities=cities,veto=veto,passed=sum(e['passed'] is True for e in entries),
              events=json.loads((evidence/'keyboard.json').read_text())['seconds'])
 page=(root/'benchmarks/review.html.in').read_text().replace('__DATA__',json.dumps(payload,separators=(',',':')).replace('<','\\u003c'))

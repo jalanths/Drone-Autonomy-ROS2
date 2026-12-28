@@ -9,7 +9,15 @@ Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL ·
 
 The current branch includes the tested ROS 2 source. The repaired supervisor passed **100/100 seeded Gazebo crossings** with zero recorded contacts and a minimum origin gap of **1.523 m**. All **three consecutive city flights** completed six waypoints, returned, landed and disarmed. The flight observer recorded no contact frames or scan-age rejections. [Review the results, controls and limitations](docs/phase7/README.md).
 
-Run `./verify.sh` from the project root for offline checks. With NumPy installed, run `python3 benchmarks/replay_crossings.py` to rescore the 100 recorded trajectories. The live operator results and historical videos below used earlier builds.
+Run `./verify.sh` from the project root for offline checks. With NumPy installed, run `python3 benchmarks/replay_crossings.py` to rescore the 100 recorded trajectories. The videos document earlier builds.
+
+## December 28 live handover results
+
+**11 of 11 manual transfers met the five-second deadline. 10 of 11 complete exercises passed.** Trial 1.2 recorded only 1.27 seconds after recovery. All nine subsequent trials passed. The operator used a countdown in simulation. No nonzero velocity command arrived after observed armed LOITER.
+
+[Inspect the final handover dashboard](docs/phase7/index.html#handover) · [Read the protocol and exceptions](docs/phase7/handover/README.md) · [Compare all 11 attempts](docs/phase7/handover/trials.csv)
+
+## Why a safety supervisor matters
 
 A drone can hit a moving obstacle even when its planned velocity is zero. On a simulated return flight, the drone reached all six waypoints and then crashed. In two reconstructions of that encounter, the earlier controller made contact both times. A separate ROS 2 supervisor now checks velocity proposals **before MAVROS receives them**. In two later reconstructions it replaced hover with a separation maneuver. Neither run recorded contact.
 
@@ -40,7 +48,7 @@ The [mission node](src/drone_autonomy/drone_autonomy/mission_avoidance_node.py) 
 
 **A stale scan and a moving obstacle need different responses.** In the [scan-loss trial](docs/phase6/evidence/scan.json), the first zero command arrived after 208 ms. Horizontal speed settled below 0.10 m/s in 1.10 simulated seconds. Peak displacement was 0.692 m. The drone still travelled after the stop command.
 
-In a [separate live keyboard trial](docs/phase6/evidence/keyboard.json), the operator reacted in 0.877 s. The flight controller confirmed LOITER 1.085 s after fault injection. The operator steered, landed, waited for disarm and authorized ground recovery. The recorder saw no late autonomous commands. In automated silence and acknowledgment-only trials, transfer timed out and the supervisor kept commanding zero in GUIDED.
+In an [earlier live keyboard trial](docs/phase6/evidence/keyboard.json), the operator reacted in 0.877 s. The flight controller confirmed LOITER 1.085 s after fault injection. The operator steered, landed, waited for disarm and authorized ground recovery. The recorder saw no late autonomous commands. In automated silence and acknowledgment-only trials, transfer timed out and the supervisor kept commanding zero in GUIDED.
 
 ## Historical Phase 6 results
 
@@ -61,8 +69,8 @@ Download this branch, extract it and run from its root with Python 3.10 or later
 ./verify.sh
 ```
 
-The verifier checks the evidence hashes, recomputes four minimum gaps from motion samples and checks recorded outcomes. It does not rerun physics. [Simulation setup and benchmark protocol](docs/phase6/REPRODUCE.md) describe the separate full stack, required external inputs and test commands. [Demo chapters and narration](docs/phase6/DEMO.md) identify every clip and source.
+The verifier checks the evidence hashes, recomputes four minimum gaps from motion samples and verifies the final handover telemetry. It does not rerun physics. [Simulation setup and benchmark protocol](docs/phase6/REPRODUCE.md) describe the separate full stack, required external inputs and test commands. [Demo chapters and narration](docs/phase6/DEMO.md) identify every clip and source.
 
 ## Limits
 
-These results cover a simulated quadrotor and moving boxes. No person detector, aircraft, outdoor test or guaranteed safe distance is claimed. Origin gap excludes the rotor envelope. One operator response does not predict a population. The supervisor shares the host and ROS middleware with the planner. It does not prevent an unrelated publisher from bypassing the intended command path. Physical validation would require independent containment, measured braking envelopes and failure testing under supervision.
+These results cover a simulated quadrotor and moving boxes. No person detector, aircraft, outdoor test or guaranteed safe distance is claimed. Origin gap excludes the rotor envelope. One prepared operator cannot establish population response times. The supervisor shares the host and ROS middleware with the planner. It does not prevent an unrelated publisher from bypassing the intended command path. Physical validation would require independent containment, measured braking envelopes and failure testing under supervision.

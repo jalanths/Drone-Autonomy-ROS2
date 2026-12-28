@@ -1,0 +1,33 @@
+Phase 12 | Offline package verification | Simulation only
+Source revision 854908b0c50945260499107657b73a9b66dae4d2
+Archive SHA-256 6f56f903e253ae63104636e4dec1a51b5803a5ba3d441658f0b4a8acf999af3e
+248 archive files matched after removal of the README self-download line.
+Two fresh extractions on one Ubuntu 22.04 host. The receipt is external to the ZIP.
+
+Public sample rerun from extracted package
+Adapter checks Ran 19 tests in 0.021s
+All first responses and margins match docs/phase12/decisions.csv byte for byte.
+entry hazards 37 of 37 safe 11 of 11 score 1.0
+always_stop hazards 37 of 37 safe 0 of 11 score 0.0
+always_proceed hazards 0 of 37 safe 11 of 11 score 0.0
+rule_guard hazards 37 of 37 safe 11 of 11 score 1.0
+
+ROS 2 Humble repeat on localhost using simulated services
+Summary: 1 package finished [1.39s]
+1200 geometry comparisons matched {'ceiling': 88, 'clear': 794, 'collision': 144, 'predicted_collision_critical': 148, 'predicted_collision_elevated': 12, 'predicted_collision_high': 14}
+146/146 checks passed
+154 passed in 5.13s
+20 passed in 43.58s
+30 passed in 56.21s
+Only build warnings concerned disabled Python byte compilation.
+
+Archive audit, replay and dashboard
+Final build verified: 100 crossings, 3 city flights, 154 unit, 146 avoidance, 30 transport checks
+Final handover verified. 11 transfers, 10 complete passes. Trial 1.2 failed recovery observation. Median 0.170 s, max 1.754 s among passes.
+records.js matches 100 archived records
+handovers.js matches 11 archived records
+Verified 100 recorded crossings including trajectory and contact gates
+Recorded simulator replay: 100/100 passed. No new flights.
+Replay, trial selector, time control and historical failure filter OK
+Final handover trial details, ordering flag and recovery failure OK
+No Docker engine run, private cases, new physics missions or new operator trials.

@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 300" font-family="sans-serif" font-size="18"><rect width="950" height="300" fill="#092637" rx="18"/><rect x="20" y="23" width="172" height="52" rx="8" fill="#22465a"/><text x="202" y="57" fill="#8df4d5">→</text><text x="106" y="56" text-anchor="middle" fill="white">Planner</text><rect x="238" y="23" width="172" height="52" rx="8" fill="#22465a"/><text x="420" y="57" fill="#8df4d5">→</text><text x="324" y="56" text-anchor="middle" fill="white">Velocity</text><rect x="456" y="23" width="172" height="52" rx="8" fill="#22465a"/><text x="542" y="56" text-anchor="middle" fill="white">Vehicle</text><text x="674" y="56" text-anchor="start" fill="white">Concept only</text><rect x="20" y="103" width="172" height="52" rx="8" fill="#22465a"/><text x="202" y="137" fill="#8df4d5">→</text><text x="106" y="136" text-anchor="middle" fill="white">Mission</text><rect x="238" y="103" width="172" height="52" rx="8" fill="#22465a"/><text x="420" y="137" fill="#8df4d5">→</text><text x="324" y="136" text-anchor="middle" fill="white">Avoidance</text><rect x="456" y="103" width="172" height="52" rx="8" fill="#22465a"/><text x="542" y="136" text-anchor="middle" fill="white">Vehicle</text><text x="674" y="136" text-anchor="start" fill="white">Earlier pair • 2 runs hit¹</text><rect x="20" y="183" width="172" height="52" rx="8" fill="#22465a"/><text x="202" y="217" fill="#8df4d5">→</text><text x="106" y="216" text-anchor="middle" fill="white">Mission</text><rect x="238" y="183" width="172" height="52" rx="8" fill="#137465"/><text x="420" y="217" fill="#8df4d5">→</text><text x="324" y="216" text-anchor="middle" fill="white">Safety gate</text><rect x="456" y="183" width="172" height="52" rx="8" fill="#22465a"/><text x="542" y="216" text-anchor="middle" fill="white">MAVROS</text><text x="674" y="216" text-anchor="start" fill="white">Revised pair • 0 runs hit</text><text x="24" y="276" fill="#9feddb" font-size="16">¹ Counts refer to runs with contact. The earlier pair is historical context, not an isolated ablation.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 354" font-family="sans-serif" font-size="18" role="img" aria-labelledby="title desc">
+  <title id="title">Who can change the velocity proposal?</title>
+  <desc id="desc">Only the third path has a separate supervisor before MAVROS. Historical contact counts refer to scripted reconstructions across builds and cannot be assigned to the first two paths.</desc>
+  <rect width="980" height="354" rx="18" fill="#092637"/>
+  <g font-size="15" font-weight="bold" letter-spacing="1" fill="#8df4d5">
+    <text x="28" y="34">CONTROL PATH</text>
+    <text x="643" y="34">EVIDENCE</text>
+  </g>
+  <g fill="#22465a">
+    <rect x="26" y="51" width="160" height="45" rx="8"/>
+    <rect x="225" y="51" width="178" height="45" rx="8"/>
+    <rect x="442" y="51" width="166" height="45" rx="8"/>
+    <rect x="26" y="115" width="160" height="45" rx="8"/>
+    <rect x="225" y="115" width="178" height="45" rx="8"/>
+    <rect x="442" y="115" width="166" height="45" rx="8"/>
+    <rect x="26" y="179" width="160" height="45" rx="8"/>
+    <rect x="225" y="179" width="178" height="45" rx="8" fill="#137465"/>
+    <rect x="442" y="179" width="166" height="45" rx="8"/>
+  </g>
+  <g fill="white" text-anchor="middle">
+    <text x="106" y="80">Planner</text><text x="314" y="80">Velocity</text><text x="525" y="80">Vehicle</text>
+    <text x="106" y="144">Mission</text><text x="314" y="144">Local avoidance</text><text x="525" y="144">Vehicle</text>
+    <text x="106" y="208">Proposal</text><text x="314" y="208">Supervisor</text><text x="525" y="208">MAVROS</text>
+    <g fill="#8df4d5" font-size="23">
+      <text x="205" y="80">→</text><text x="422" y="80">→</text>
+      <text x="205" y="144">→</text><text x="422" y="144">→</text>
+      <text x="205" y="208">→</text><text x="422" y="208">→</text>
+    </g>
+  </g>
+  <g fill="#e7f3f7">
+    <text x="643" y="80">Conceptual baseline</text>
+    <text x="643" y="144">No isolated flight comparison</text>
+    <text x="643" y="208">Recorded supervised path</text>
+  </g>
+  <path d="M26 248 H954" stroke="#527183"/>
+  <text x="28" y="278" font-weight="bold" fill="#8df4d5">Separate historical evidence · Scripted reconstructions</text>
+  <text x="28" y="307" fill="white">Contact occurred in 2 of 2 earlier runs and 0 of 2 revised runs.</text>
+  <text x="28" y="333" fill="#c7dce4" font-size="16">The script replaced the planner. Several changes between builds prevent attribution to one component.</text>
+</svg>

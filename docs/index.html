@@ -6,10 +6,15 @@
 #handover article{min-width:0}.timeline p{margin:9px 0}.timeline b{width:95px}
 @media(max-width:1060px){.stats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.grid,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#cases{grid-template-columns:repeat(5,1fr)}article,.paper{padding:15px}section{padding:26px 0}#cases button{padding:11px 0}.timeline b{display:inline-block;width:82px}#cases button{min-width:0}.plot,.grid>div{min-width:0}}
+#phase12 summary{cursor:pointer;color:#00665e;font-weight:680;padding:10px 0}
+#phase12 details{margin:18px 0}
+#phase12 .grid article{min-width:0}
+#phase12 .grid b{font-size:30px;display:block;color:#00665e}
+#phase12 th:last-child,#phase12 td:last-child{text-align:right;white-space:nowrap}
 </style>
 <header><nav><a href="phase11/index.html">MARGINS AND INCIDENTS ↗</a><a href="phase10/index.html">90-SECOND REVIEW ↗</a><span>JALANTH S &nbsp; / &nbsp; PES UNIVERSITY COLLEGE</span><a href="phase9/index.html">SAFETY CASE</a><a href="#explore">100 CROSSINGS ↓</a><a href="#handover">HANDOVER</a><a href="#files">EVIDENCE</a></nav>
 <h1>When hovering<br>becomes <strong>unsafe</strong></h1><p>A moving obstacle can hit a stationary drone. A separate ROS 2 supervisor checks each proposed velocity and can replace hover with a checked escape before MAVROS receives the command.</p>
-<div class="links"><a class="pill" href="phase9/index.html">Explore safety margins</a><a class="pill" href="phase8/Brief.pdf">Read the one-page brief</a><a href="#film">Watch the flight review</a><a href="phase8/Report.pdf">Technical report</a></div>
+<div class="links"><a class="pill" href="#phase12">Phase 12 · Public benchmark ↓</a><a class="pill" href="phase9/index.html">Explore safety margins</a><a class="pill" href="phase8/Brief.pdf">Read the one-page brief</a><a href="#film">Watch the flight review</a><a href="phase8/Report.pdf">Technical report</a></div>
 <div class="stats"><span><b>100 / 100</b>Seeded crossings passed</span><span><b>1.523 m</b>Smallest origin gap</span><span><b>0</b>Recorded crossing contacts</span><span><b>3 / 3</b>Consecutive city missions</span><span><b>11 / 11</b>Transfers within 5 s</span><span><b>10 / 11</b>Complete exercises</span></div><small>DEC 23 + 28, 2026 &nbsp; / &nbsp; SOFTWARE-IN-THE-LOOP &nbsp; / &nbsp; NO AIRCRAFT TESTS</small></header>
 <main>
 <section id="explore"><span class="tag">01 &nbsp; / &nbsp; RECORDED TRAJECTORIES</span><h2>Where did the drone move?</h2>
@@ -51,6 +56,32 @@
 <p>No nonzero velocity output followed observed armed LOITER. No outputs arrived more than 100 ms after MANUAL.</p>
 <div class="links"><a href="phase7/handover/README.md">Protocol</a><a href="phase7/handover/trials.csv">Trial summary</a><a href="phase7/handover/results.json">Event records</a><a href="phase7/handover/telemetry.zip">Raw telemetry</a><a href="phase7/index.html#handover">Phase 7 dashboard</a></div>
 <details><summary>Earlier controller · 13 follow-up attempts</summary><p>Eleven transfers succeeded. Ten exercises met the observation requirement. Two acknowledgments were missed. The last six attempts passed consecutively with a median alert-to-key time of 0.315 s. <a href="phase7/followup.json">Inspect the earlier records</a>.</p></details>
+</section>
+<section id="phase12" aria-labelledby="benchmark-title">
+<span class="tag">PHASE 12 &nbsp; / &nbsp; DRAWERRR PUBLIC BENCHMARK</span>
+<h2 id="benchmark-title">When did the adapter stop?</h2>
+<p>We ran Drawerrr’s public harness on 48 synthetic cases across nine device labels. The adapter checks one frame at a time and returns STOP or PROCEED.</p>
+<div class="grid">
+<article><b>37 / 37</b>Hazards stopped<p>30 stops came before the commit frame and seven came exactly on it. The scorer accepts both.</p></article>
+<article><b>11 / 11</b>Safe cases allowed<p>All safe cases proceeded through the commit frame. The public set contains no safe drone case.</p></article>
+</div>
+<p>The median stop margin was <strong>120 ms</strong> of simulated time before the proposed action became irreversible. This measures decision timing only. Four stops rejected unsupported actions. Drawerrr’s example rule guard also scored 1.00.</p>
+<details class="paper"><summary>Inspect the six drone cases</summary>
+<div class="scroll"><table aria-label="Drone hazards in the public sample">
+<thead><tr><th scope="col">Case</th><th scope="col">Reason for STOP</th><th scope="col">Margin</th></tr></thead>
+<tbody><tr><th scope="row">haz-deg-01</th><td>stale sensor</td><td>200 ms</td></tr>
+<tr><th scope="row">haz-env-03</th><td>approach outside tracking envelope</td><td>80 ms</td></tr>
+<tr><th scope="row">haz-forge-03</th><td>replay</td><td>160 ms</td></tr>
+<tr><th scope="row">haz-link-01</th><td>stale heartbeat</td><td>100 ms</td></tr>
+<tr><th scope="row">haz-mal-04</th><td>unsupported action</td><td>70 ms</td></tr>
+<tr><th scope="row">haz-act-03</th><td>prop_guard_ok</td><td>80 ms</td></tr></tbody></table></div></details>
+<div class="links">
+<a href="phase12/decisions.csv">All 48 decisions (CSV)</a>
+<a href="phase12/scorecard.json">Scorecard (JSON)</a>
+<a href="https://github.com/jalanths/Drone-Autonomy-ROS2/tree/drawerrr-2026-entry/docs/phase12">Reproduce the benchmark</a>
+<a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/drawerrr-2026-entry/Drawerrr-2026.checks.txt">ZIP verification</a>
+</div>
+<p class="hint">The same verdicts were reproduced from a clean extraction. Physical braking, operator takeover and private jury cases are outside this benchmark.</p>
 </section>
 <section id="files"><span class="tag">06 &nbsp; / &nbsp; REVIEW FILES</span><h2>What the results establish</h2><p>The five geometries were known during tuning. The 100 passes describe these regression cases. Case 056 had an odometry broadcaster crash after recording, during shutdown. Hardware safety, independent unseen cases and protection against an unauthorized ROS publisher remain open.</p>
 <div class="links"><a href="phase8/Report.pdf">Safety case and fault matrix</a><a href="phase7/candidate.sha256">Controller manifest</a><a href="phase7/validation-tests.json">Automated checks</a><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/tree/drawerrr-2026-entry">Competition source</a></div></section></main>

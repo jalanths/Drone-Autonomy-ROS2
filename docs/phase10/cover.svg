@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="sans-serif" fill="white">
+<rect width="800" height="450" fill="#13394a"/>
+<path d="M0 225H800M400 0V450" stroke="#406174" stroke-width="2" stroke-dasharray="6 9"/>
+<g fill="none" stroke="#72eacf" stroke-width="3">
+<circle cx="400" cy="225" r="101"/><circle cx="400" cy="225" r="150" opacity=".32"/>
+<path d="M400 225Q510 225 570 126L619 67M593 72L619 67L618 97" stroke-width="7"/>
+</g>
+<path d="M92 225H286L260 202M286 225L260 248" stroke="#ffba70" stroke-width="6" fill="none"/>
+<rect x="115" y="185" width="80" height="80" rx="8" fill="#ffba70"/>
+<text x="42" y="55" font-size="21" fill="#8bf6d9">FLIGHT REVIEW   /   01:30</text>
+<text x="42" y="396" font-size="31" font-weight="bold">When hovering becomes unsafe</text>
+<text x="657" y="397" font-size="16">SIMULATION</text></svg>

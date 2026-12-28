@@ -1,0 +1,7 @@
+geometry,cases,outputs,veto_labels,separation_labels,sequences,median_adjacent_s,median_gap_m,last_active,gaps_over_100ms
+original,20,6400,1761,1475,80,4.25,2.192,20,0
+mirror,20,6400,1700,1436,57,4.05,2.146,20,0
+blocked,20,6400,4980,4980,21,12.075,3.529,20,0
+opposite,20,6400,4911,4910,20,11.925,2.838,20,0
+corridor,20,6400,5044,5042,20,12.35,3.729,20,0
+all,100,32000,18396,17843,198,11.9,2.669,100,0

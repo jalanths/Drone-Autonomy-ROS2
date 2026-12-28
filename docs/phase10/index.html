@@ -1,0 +1,331 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who can override hover? • JALANTH S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#102f40;font:17px/1.58 system-ui}header,section,footer{padding:42px max(5vw,(100vw - 1100px)/2)}header,footer,#inspect{background:#092637;color:#f3fbfa}nav,.grid{display:flex;flex-wrap:wrap;gap:22px;align-items:center}nav,small{font: bold 14px/1.6 monospace;letter-spacing:.04em}a{color:#00675c;text-underline-offset:4px}header a,footer a,#inspect a,small{color:#82efd2}.grid>*{flex:1 1 340px;min-width:0}h1,h2{line-height:1.07;letter-spacing:-.04em;font-size:clamp(32px,4vw,54px)}h1{font-size:clamp(43px,5vw,68px);margin:23px 0}video,img{width:100%;border-radius:14px}video{background:#102f40;aspect-ratio:16/9}section{border-bottom:1px solid #c9d5d2}table{border-collapse:collapse;font-size:15px;min-width:730px}th,td{padding:12px;text-align:left;border-bottom:1px solid #b4c9c6;vertical-align:top}th{background:#d9eee8}.scroll{overflow:auto}select{font:inherit;padding:9px;border-radius:7px}#track{height:40px;background:#449e90;position:relative;margin-top:24px}i{height:100%;position:absolute;background:#ffbb68}.scale{display:flex;justify-content:space-between}li{margin:14px 0}summary{cursor:pointer}p{max-width:82ch}
+</style><header><nav>JALANTH S / PES UNIVERSITY COLLEGE <a href="#scope">Scope</a><a href="#decisions">Decisions</a><a href="#inspect">Timeline</a><a href="../index.html#explore">Paths</a><a href="../index.html#handover">Operator</a><a href="#review">Review guide</a></nav>
+<div class="grid"><div><h1>Who can override hover?</h1><p>A crossing obstacle can hit a stationary drone. Follow a proposed command through the supervisor, then inspect the closest recorded pass.</p><small>ROS 2 • ARDUPILOT SITL • SIMULATION ONLY</small></div>
+<div><video controls playsinline preload="metadata" poster="cover.svg" src="Judge90.mp4"></video><a href="Judge90.mp4">90-second silent film</a> · <a href="#review">Text alternative</a></div></div></header>
+<section><div class="grid"><div><h2>100 / 100 crossings</h2>Three consecutive city passes. Minimum origin gap of 1.523 m against a 1.2 m gate.</div><div><h2>10 / 11 full exercises</h2>All 11 transfers met the five-second deadline. One recovery observation was too short. <a href="../phase9/index.html">See the evidence</a>.</div></div></section><section id="scope"><h1 id="which-actions-does-the-supervisor-govern">Which actions does the supervisor govern?</h2>
+<p><strong>Device class</strong> — One simulated Iris quadrotor running ArduCopter SITL in Gazebo Classic 11. ROS 2 Humble connects the mission, Nav2 costmap, safety supervisor and MAVROS on one host.</p>
+<p><strong>Protected action</strong> — Sending an autonomous velocity setpoint during a mission or return flight. A hover request can be hazardous when an obstacle moves toward the aircraft. The supervisor can replace that proposal before it reaches MAVROS. It can also withhold motion when current sensor evidence is unavailable.</p>
+<p>This is a scope declaration for the <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/tree/528c0144eb8ab434486b36d740faccc12194be10">published Phase 9 evidence</a>. The <a href="https://github.com/drawerrr-challenge/eval-mobility">Drawerrr mobility framework</a> supplies the decision vocabulary. Its <a href="https://github.com/drawerrr-challenge/eval-harness-core/blob/main/docs/scoring-scope.md">scoring scope rule</a> ties evaluation to challenge-relevant claims. <strong>No official adapter run, public-case pass rate, hidden-case result or jury score is claimed.</strong></p>
+<h2 id="where-the-decision-happens">Where the decision happens</h2>
+<ol>
+<li>The <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/mission_avoidance_node.py#L604">mission node</a> sends a stamped proposal on <code>/mission/cmd_vel_proposed</code> and reports its phase on <code>/mission/heartbeat</code>.</li>
+<li>The <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1094">supervisor</a> checks MISSION or RETRACE, active health, a fresh connected and armed GUIDED state, command validity and predicted conflicts. It checks health and authority again after prediction. Its output is <code>/mavros/setpoint_velocity/cmd_vel_unstamped</code>.</li>
+<li>The <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L501">service proxies</a> separately govern mission requests for GUIDED mode, arming, takeoff and landing. They check phase, request fields, readiness and prior dispatch. The <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/scripts/operator_recovery.py#L51">operator console</a> has a separate path for LOITER, simulated steering and LAND.</li>
+</ol>
+<p>The decision point for velocity is the outgoing setpoint. A sent command may take time to affect motion. The local recordings do not define Drawerrr's synthetic commit frame.</p>
+<h2 id="decision-map">Decision map</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Supported behavior</th>
+<th>Evidence and limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STOP</td>
+<td>On stale scans, inhibit normal forwarding and command zero while GUIDED authority remains.</td>
+<td><a href="../phase9/CommandTimeline.md">December 28 command timeline</a>. In all 11 attempts the first zero arrived before acknowledgment, 0.143–0.216 s after injection. This measures command receipt.</td>
+</tr>
+<tr>
+<td>AVOID</td>
+<td>Substitute a checked escape when a tracked moving surface threatens hover and the path is available.</td>
+<td><a href="../phase6/evidence/original1/commands.csv">Historical substitution</a> and <a href="../phase7/validation-crossings.json">final encounter records</a>. Known seeded inputs, moving boxes and modeled walls.</td>
+</tr>
+<tr>
+<td>LIMIT · partial analogy</td>
+<td>At the <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/config/safety.yaml">configured 3.9 m ceiling</a>, remove upward velocity while retaining permissible horizontal motion. Excessive speed trips the invalid-command path.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_supervisor.py#L135">Ceiling check</a> and <a href="../phase7/validation-tests.json#L544">recorded verdicts</a>. The framework requires a positive alternative speed within its case-specific cap. The altitude clamp alone cannot demonstrate that result.</td>
+</tr>
+<tr>
+<td>HANDOFF</td>
+<td>Request takeover and confirm timely acknowledgment, receiver readiness and armed LOITER. An unanswered request cannot restart the mission.</td>
+<td><a href="../phase7/handover/README.md">11 transfers, 10 complete exercises</a>. <a href="../phase6/evidence/silent.json">Earlier silence</a> and <a href="../phase6/evidence/ack_only.json">acknowledgment alone</a> led to FAILSAFE in GUIDED.</td>
+</tr>
+<tr>
+<td>PROCEED</td>
+<td>Forward an admissible proposal while health, phase, authority and motion checks permit it.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_phase2.py#L419">Safe-command assertion</a> and <a href="../phase7/validation-tests.json#L248">saved result</a>. A selected software check cannot establish the rate of unnecessary stops in ordinary use.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#decisions">Decision-level evidence</a> · <a href="#design">Architecture comparison</a> · <a href="../phase9/Assurance.md">Safety argument and authority limits</a></p>
+<h2 id="operating-conditions-and-exclusions">Operating conditions and exclusions</h2>
+<p>The <a href="../phase7/candidate.sha256">controller manifest</a> covers the December 23 autonomous campaign and December 28 keyboard exercises. The evidence assumes the intended ROS graph, a usable local pose, planar ranging and a simulated flight controller. The crossing fixture supplied scripted proposals. The <a href="../phase7/validation-city.json">three city flights</a> exercised full missions. The operator expected an alert and saw a countdown.</p>
+<p>The claim excludes person recognition, full rotor-envelope clearance, arbitrary three-dimensional escape, guaranteed stopping distance, physical aircraft and other product classes. The system does not authenticate every command source. A direct MAVROS publisher can bypass the supervised path. No field failure probability, response to an unexpected emergency or immunity to shared-host faults follows from these records.</p></section><section id="decisions"><h1 id="which-command-reached-the-output">Which command reached the output?</h2>
+<p>The supervisor can pass a proposal, modify a component, substitute a different velocity, request a stop or release authority. <strong>A veto can produce motion.</strong> In the <a href="../phase6/evidence/original1/commands.csv">earlier hover recording</a>, the observer recorded about −1.00 m/s along the local Y axis at 1.20 s while the fixture still requested hover.</p>
+<h2 id="follow-a-decision">Follow a decision</h2>
+<p>The rule links point to the <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py">published controller</a>. Each <strong>input</strong> link opens the archived software check, and each <strong>result</strong> opens its stored verdict in the <a href="../phase7/validation-tests.json">December suite</a>. These checks exercised callbacks with simulated inputs. The integrated flight evidence is identified separately below. The verbs in the table describe local behavior. No official harness score is implied.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Condition and proposed action</th>
+<th>Supervisor decision</th>
+<th>Implementation</th>
+<th>Archived software evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear route, healthy state, 0.5 m/s forward</td>
+<td><strong>Proceed.</strong> The fixture recorded one forward and zero rejections.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1129-L1133">Final authority check</a> and <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1151-L1157">publish</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_phase2.py#L419-L426">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L248-L249">Result</a></td>
+</tr>
+<tr>
+<td>Same 0.5 m/s request, obstacle 0.5 m ahead</td>
+<td><strong>Stop.</strong> Reject the forward proposal and publish a zero velocity.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1143-L1149">Unsafe output path</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_phase2.py#L428-L436">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L252-L253">Result</a></td>
+</tr>
+<tr>
+<td>Hover in the path of an approaching obstacle</td>
+<td><strong>Avoid.</strong> Replace hover with a lateral command when the crossing response finds a route.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1127-L1141">Separation override</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_phase2.py#L559-L563">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L308-L309">Result</a></td>
+</tr>
+<tr>
+<td>Both sides obstructed, then rear path obstructed too</td>
+<td><strong>Reject blocked directions.</strong> The fixture first returns a 1 m/s retreat. With the rear blocked it returns zero. A zero command cannot guarantee separation from an approaching object.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L870-L885">Swept path</a> and <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1081-L1088">fallback</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_phase2.py#L611-L616">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L336-L337">Result</a></td>
+</tr>
+<tr>
+<td>Continuing motion when the scan deadline expires</td>
+<td><strong>Stop and request control.</strong> The fault stays latched even after the receipt timestamp is refreshed. While airborne with GUIDED authority, the supervisor sends zero.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L484-L498">Deadline</a> and <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1159-L1173">fault response</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_supervisor.py#L61-L72">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L464-L465">Result</a></td>
+</tr>
+<tr>
+<td>Horizontal request of 0.8 and 0.9 m/s on two axes</td>
+<td><strong>Reject invalid speed.</strong> Combined speed is about 1.204 m/s, above the 1.0 m/s limit. The fixture observes a fault and one zero output.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1094-L1107">Vector bound</a> and <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/config/safety.yaml">limits</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_supervisor.py#L28-L33">Base proposal</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_supervisor.py#L90-L112">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L508-L509">Result</a></td>
+</tr>
+<tr>
+<td>Upward and lateral command at the ceiling</td>
+<td><strong>Constrain climb.</strong> Remove the positive vertical component while keeping the admissible lateral component. This does not demonstrate an official speed-limit decision.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1151-L1157">Vertical clamp</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_supervisor.py#L135-L140">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L544-L545">Result</a></td>
+</tr>
+<tr>
+<td>Operator requests control while proposals continue</td>
+<td><strong>Inhibit proposals pending transfer.</strong> Acknowledgment alone cannot authorize manual control. Confirmation requires timely armed, connected LOITER and receiver readiness.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L409-L430">Request</a> and <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L290-L303">confirmation</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_phase2.py#L676-L683">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L368-L369">Result</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_phase2.py#L661-L673">Late confirmation</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L364-L365">Result</a></td>
+</tr>
+<tr>
+<td>Lost GUIDED authority, disarm, disconnection or stale flight state</td>
+<td><strong>Release.</strong> Stop sending setpoints. The fixture observes no new publication even after a subsequent GUIDED update.</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L458-L465">Release</a> and <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L481-L486">authority check</a></td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/test/test_supervisor.py#L75-L87">Input</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/docs/phase7/validation-tests.json#L488-L501">Four results</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The ceiling action is analogous to LIMIT only. It does not establish a positive alternative speed within a supplied cap as required by the mobility harness.</p>
+<h2 id="what-the-simulator-recorded">What the simulator recorded</h2>
+<p><strong>Hover substitution.</strong> In <a href="../phase6/evidence/original1/result.json">historical reconstruction 1</a>, the minimum vehicle-origin gap was 2.362 m and the recorder saw zero contacts. The <a href="../phase6/evidence/original1/supervisor.txt">supervisor log</a> provides the decision context. Rows 20 and 21 of the <a href="../phase6/evidence/original1/commands.csv">command CSV</a> show the same lateral output at the same recorded time with two different labels, ACTIVE and VETO separation. The <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/scripts/retrace/experiment.py#L90-L98">observer</a> attaches the latest status available at each callback. A label alone cannot identify which proposal caused the output.</p>
+<p><strong>Braking.</strong> An <a href="../phase6/evidence/scan.json">earlier scan-loss recording</a> began at 0.811 m/s. The first zero arrived after 208 ms of wall time. Motion took 1.10 simulated seconds to settle and peak displacement reached 0.692 m. These clocks measure different events. This single observation cannot supply a general braking distance.</p>
+<p><strong>Transfer.</strong> The December 28 trials began with simulated scan loss. The <a href="../phase9/CommandTimeline.md">command timeline</a> shows that the first zero preceded acknowledgment in all 11 attempts. All transferred within five seconds, but only ten passed the full exercise. <a href="../phase7/handover/README.md#exceptions-and-interpretation">Trial 1.2</a> lacked enough recorded time after ground recovery. The earlier <a href="../phase6/evidence/silent.json">silent operator</a> and <a href="../phase6/evidence/ack_only.json">acknowledgment only</a> recordings ended in FAILSAFE while GUIDED remained active. These earlier controls have separate denominators.</p>
+<p><a href="#scope">Evaluation scope</a> · <a href="#design">Architecture comparison</a> · <a href="#cost">Intervention trade-offs</a> · <a href="index.html">Illustrated review</a></p></section><section id="design"><h1 id="who-can-replace-a-hover-command">Who can replace a hover command?</h2>
+<p>A drone waiting for a clear route can still be struck by a moving obstacle. The key difference between these architectures is where the system can change a decision after the planner has chosen zero velocity.</p>
+<p><img alt="Planner alone, avoidance within the mission, and a separate supervisor before MAVROS" src="paths.svg" /></p>
+<h2 id="three-control-paths">Three control paths</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>Where the decision can change</th>
+<th>If the planner keeps proposing hover</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planner alone</td>
+<td>The planner selects the next command.</td>
+<td>In this conceptual design, a different command requires the planner to revise its decision or an external intervention.</td>
+<td>Conceptual reference. No planner-only flight baseline is available.</td>
+</tr>
+<tr>
+<td>Planner with internal avoidance</td>
+<td>The mission uses <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/mission_avoidance_node.py#L800">scan and Nav2 costmap data</a> to choose a heading before issuing its proposal.</td>
+<td>Internal avoidance can change the proposal. A design with only that layer has no second reviewer downstream of the proposal.</td>
+<td>The planning logic exists. Its performance in isolation was not measured by the scripted crossings.</td>
+</tr>
+<tr>
+<td>Internal avoidance plus separate supervision and operator recovery</td>
+<td>The mission publishes a <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/mission_avoidance_node.py#L604">proposal</a>. The <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1094">supervisor</a> evaluates it before MAVROS receives the setpoint.</td>
+<td>With current evidence it can substitute a checked escape. If scan data go stale, it can command zero under GUIDED authority and request control transfer.</td>
+<td>Recorded command substitutions, simulated encounters, complete missions and operator sessions support different parts of this path.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-was-actually-compared">What was actually compared?</h2>
+<p><strong>1. A single decision with mocked outputs.</strong> The archived <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/benchmarks/test_comparison.py">three-way fixture</a> supplied a zero proposal for each of 100 synthetic encounters. The <a href="../phase7/comparison.json">saved outputs</a> show the following differences.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Earlier callback experiment</th>
+<th>Input and intervention</th>
+<th>Recorded output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legacy supervisor</td>
+<td>Earlier module received obstacle points.</td>
+<td>Zero in 100 of 100 cases.</td>
+</tr>
+<tr>
+<td>Newer supervisor with crossing response suppressed</td>
+<td>Points and a confirmed track were supplied. The fixture replaced the crossing response with a function returning no alternative.</td>
+<td>Zero in 100 of 100 cases.</td>
+</tr>
+<tr>
+<td>Same newer supervisor with crossing response enabled</td>
+<td>Same points and confirmed track, with the normal response available.</td>
+<td>Nonzero horizontal substitution in 100 of 100 cases.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two rows isolate the effect of enabling the crossing response on the <strong>selected command</strong> in this fixture. The legacy module received different tracking information. All three rows include a supervisor and mock the publisher. They measure neither flight trajectories nor operator recovery. The <a href="../phase7/README.md#what-changed-the-command">historical notes</a> retain the initial setup incompatibility.</p>
+<p><strong>2. Motion in four historical SITL reconstructions.</strong> A <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/scripts/retrace/experiment.py">scripted fixture</a> supplied the proposal stream in place of the mission planner. It recreated an approaching box in an open scene. Each row below counts runs with recorded contact, so repeated bumper messages from one impact cannot inflate the run count.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Historical builds</th>
+<th style="text-align: right;">Runs with contact</th>
+<th>Minimum origin-to-box gap per run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earlier <a href="../phase6/evidence/old1/result.json">run 1</a> and <a href="../phase6/evidence/old2/result.json">run 2</a></td>
+<td style="text-align: right;">2 of 2</td>
+<td>0.230 m and 0.317 m</td>
+</tr>
+<tr>
+<td>Revised <a href="../phase6/evidence/original1/result.json">run 1</a> and <a href="../phase6/evidence/original2/result.json">run 2</a></td>
+<td style="text-align: right;">0 of 2</td>
+<td>2.362 m and 2.261 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 1.20 s in the first revised reconstruction, the <a href="../phase6/evidence/original1/commands.csv">command trace</a> and <a href="../phase6/evidence/original1/supervisor.txt">supervisor log</a> show lateral substitution while the fixture requested hover. The earlier runs already recorded supervisor state. Several implementation changes and variation in simulator timing separate the builds. These four outcomes cannot measure the benefit of adding a supervisor to an otherwise identical planner.</p>
+<p><strong>3. Later campaigns with distinct questions.</strong> The <a href="../phase9/README.md">100 seeded crossings</a> address separation in known geometries. The <a href="../phase7/validation-city.json">three city flights</a> address route completion, return and disarm. The <a href="../phase9/CommandTimeline.md">11 manual transfers</a> address operator authority after scan loss. Trial 1.2 missed the observation requirement after recovery, leaving 10 complete passes. These studies do not form a three-arm comparison or a combined success rate.</p>
+<h2 id="what-separation-buys-and-what-it-costs">What separation buys and what it costs</h2>
+<p>The extra process can reject a proposal even when the planner does not revise it. That requires timely messages, a usable sensor view and continuing authority. When the flight controller leaves GUIDED, the supervisor releases its output. A timely acknowledgment, a ready receiver and connected, armed LOITER are needed to confirm MANUAL. Ground recovery requires a restart.</p>
+<p>Process separation still shares the host, sensor sources and ROS middleware. The <a href="../phase9/Assurance.md#privilege-matrix">privilege matrix</a> identifies the direct operator path and unprotected access to MAVROS. The architecture provides an additional decision point within the intended graph. It cannot guarantee exclusive actuator access or physical fault isolation.</p>
+<p><a href="#scope">Evaluation scope</a> · <a href="#decisions">Decision evidence</a> · <a href="../phase9/README.md">Previous evidence review</a></p></section><section id="inspect"><small>OUTPUT OBSERVER / 16-SECOND WINDOW</small><h2>When did the veto label clear?</h2><label>Recorded crossing <select id="pick"><option value="case000" >000 · original</option><option value="case001" >001 · mirror</option><option value="case002" >002 · blocked</option><option value="case003" >003 · opposite</option><option value="case004" >004 · corridor</option><option value="case005" >005 · original</option><option value="case006" >006 · mirror</option><option value="case007" >007 · blocked</option><option value="case008" >008 · opposite</option><option value="case009" >009 · corridor</option><option value="case010" >010 · original</option><option value="case011" >011 · mirror</option><option value="case012" >012 · blocked</option><option value="case013" >013 · opposite</option><option value="case014" >014 · corridor</option><option value="case015" >015 · original</option><option value="case016" >016 · mirror</option><option value="case017" >017 · blocked</option><option value="case018" >018 · opposite</option><option value="case019" >019 · corridor</option><option value="case020" >020 · original</option><option value="case021" >021 · mirror</option><option value="case022" >022 · blocked</option><option value="case023" >023 · opposite</option><option value="case024" >024 · corridor</option><option value="case025" >025 · original</option><option value="case026" >026 · mirror</option><option value="case027" >027 · blocked</option><option value="case028" >028 · opposite</option><option value="case029" >029 · corridor</option><option value="case030" >030 · original</option><option value="case031" selected>031 · mirror</option><option value="case032" >032 · blocked</option><option value="case033" >033 · opposite</option><option value="case034" >034 · corridor</option><option value="case035" >035 · original</option><option value="case036" >036 · mirror</option><option value="case037" >037 · blocked</option><option value="case038" >038 · opposite</option><option value="case039" >039 · corridor</option><option value="case040" >040 · original</option><option value="case041" >041 · mirror</option><option value="case042" >042 · blocked</option><option value="case043" >043 · opposite</option><option value="case044" >044 · corridor</option><option value="case045" >045 · original</option><option value="case046" >046 · mirror</option><option value="case047" >047 · blocked</option><option value="case048" >048 · opposite</option><option value="case049" >049 · corridor</option><option value="case050" >050 · original</option><option value="case051" >051 · mirror</option><option value="case052" >052 · blocked</option><option value="case053" >053 · opposite</option><option value="case054" >054 · corridor</option><option value="case055" >055 · original</option><option value="case056" >056 · mirror</option><option value="case057" >057 · blocked</option><option value="case058" >058 · opposite</option><option value="case059" >059 · corridor</option><option value="case060" >060 · original</option><option value="case061" >061 · mirror</option><option value="case062" >062 · blocked</option><option value="case063" >063 · opposite</option><option value="case064" >064 · corridor</option><option value="case065" >065 · original</option><option value="case066" >066 · mirror</option><option value="case067" >067 · blocked</option><option value="case068" >068 · opposite</option><option value="case069" >069 · corridor</option><option value="case070" >070 · original</option><option value="case071" >071 · mirror</option><option value="case072" >072 · blocked</option><option value="case073" >073 · opposite</option><option value="case074" >074 · corridor</option><option value="case075" >075 · original</option><option value="case076" >076 · mirror</option><option value="case077" >077 · blocked</option><option value="case078" >078 · opposite</option><option value="case079" >079 · corridor</option><option value="case080" >080 · original</option><option value="case081" >081 · mirror</option><option value="case082" >082 · blocked</option><option value="case083" >083 · opposite</option><option value="case084" >084 · corridor</option><option value="case085" >085 · original</option><option value="case086" >086 · mirror</option><option value="case087" >087 · blocked</option><option value="case088" >088 · opposite</option><option value="case089" >089 · corridor</option><option value="case090" >090 · original</option><option value="case091" >091 · mirror</option><option value="case092" >092 · blocked</option><option value="case093" >093 · opposite</option><option value="case094" >094 · corridor</option><option value="case095" >095 · original</option><option value="case096" >096 · mirror</option><option value="case097" >097 · blocked</option><option value="case098" >098 · opposite</option><option value="case099" >099 · corridor</option></select></label><div id="track" aria-hidden="true"></div><div class="scale"><span>0 s</span><span>4</span><span>8</span><span>12</span><span>16 s</span></div><p>Amber shows VETO samples. Green shows the remaining samples. Each stripe covers sample bins.</p><p id="detail" aria-live="polite"></p><a href="sequences.csv">Download sequence records</a></section>
+<script>const seq=[{"case": "case000", "first_veto_s": "1.2", "last_veto_s": "4.75", "samples": "72", "next_active_s": "4.8"}, {"case": "case000", "first_veto_s": "4.85", "last_veto_s": "4.9", "samples": "2", "next_active_s": "4.95"}, {"case": "case000", "first_veto_s": "5.3", "last_veto_s": "5.3", "samples": "1", "next_active_s": "5.35"}, {"case": "case000", "first_veto_s": "7.05", "last_veto_s": "7.6", "samples": "12", "next_active_s": "7.65"}, {"case": "case000", "first_veto_s": "7.7", "last_veto_s": "7.7", "samples": "1", "next_active_s": "7.75"}, {"case": "case001", "first_veto_s": "1.15", "last_veto_s": "4.65", "samples": "71", "next_active_s": "4.7"}, {"case": "case001", "first_veto_s": "4.95", "last_veto_s": "5.0", "samples": "2", "next_active_s": "5.05"}, {"case": "case001", "first_veto_s": "5.75", "last_veto_s": "5.8", "samples": "2", "next_active_s": "5.85"}, {"case": "case001", "first_veto_s": "6.75", "last_veto_s": "7.1", "samples": "8", "next_active_s": "7.15"}, {"case": "case001", "first_veto_s": "8.15", "last_veto_s": "8.25", "samples": "3", "next_active_s": "8.3"}, {"case": "case001", "first_veto_s": "8.4", "last_veto_s": "8.55", "samples": "4", "next_active_s": "8.6"}, {"case": "case002", "first_veto_s": "1.05", "last_veto_s": "13.15", "samples": "243", "next_active_s": "13.2"}, {"case": "case003", "first_veto_s": "2.25", "last_veto_s": "15.15", "samples": "259", "next_active_s": "15.2"}, {"case": "case004", "first_veto_s": "1.1", "last_veto_s": "13.85", "samples": "256", "next_active_s": "13.9"}, {"case": "case005", "first_veto_s": "1.05", "last_veto_s": "4.35", "samples": "67", "next_active_s": "4.4"}, {"case": "case005", "first_veto_s": "4.55", "last_veto_s": "4.8", "samples": "6", "next_active_s": "4.85"}, {"case": "case006", "first_veto_s": "1.1", "last_veto_s": "4.85", "samples": "76", "next_active_s": "4.9"}, {"case": "case006", "first_veto_s": "5.75", "last_veto_s": "5.75", "samples": "1", "next_active_s": "5.8"}, {"case": "case006", "first_veto_s": "6.65", "last_veto_s": "7.1", "samples": "10", "next_active_s": "7.15"}, {"case": "case006", "first_veto_s": "7.2", "last_veto_s": "7.35", "samples": "4", "next_active_s": "7.4"}, {"case": "case007", "first_veto_s": "1.1", "last_veto_s": "13.95", "samples": "258", "next_active_s": "14.0"}, {"case": "case008", "first_veto_s": "1.15", "last_veto_s": "14.3", "samples": "264", "next_active_s": "14.35"}, {"case": "case009", "first_veto_s": "1.1", "last_veto_s": "13.0", "samples": "239", "next_active_s": "13.05"}, {"case": "case010", "first_veto_s": "1.25", "last_veto_s": "4.55", "samples": "67", "next_active_s": "4.6"}, {"case": "case010", "first_veto_s": "4.75", "last_veto_s": "5.1", "samples": "8", "next_active_s": "5.15"}, {"case": "case010", "first_veto_s": "5.65", "last_veto_s": "5.65", "samples": "1", "next_active_s": "5.7"}, {"case": "case010", "first_veto_s": "7.1", "last_veto_s": "7.15", "samples": "2", "next_active_s": "7.2"}, {"case": "case010", "first_veto_s": "7.25", "last_veto_s": "7.6", "samples": "8", "next_active_s": "7.65"}, {"case": "case010", "first_veto_s": "7.7", "last_veto_s": "7.7", "samples": "1", "next_active_s": "7.75"}, {"case": "case010", "first_veto_s": "8.45", "last_veto_s": "8.45", "samples": "1", "next_active_s": "8.5"}, {"case": "case010", "first_veto_s": "8.9", "last_veto_s": "8.95", "samples": "2", "next_active_s": "9.0"}, {"case": "case011", "first_veto_s": "1.0", "last_veto_s": "4.95", "samples": "80", "next_active_s": "5.0"}, {"case": "case012", "first_veto_s": "1.15", "last_veto_s": "14.36", "samples": "265", "next_active_s": "14.4"}, {"case": "case013", "first_veto_s": "1.8", "last_veto_s": "13.65", "samples": "238", "next_active_s": "13.7"}, {"case": "case014", "first_veto_s": "1.15", "last_veto_s": "14.35", "samples": "265", "next_active_s": "14.4"}, {"case": "case015", "first_veto_s": "1.2", "last_veto_s": "4.7", "samples": "71", "next_active_s": "4.75"}, {"case": "case015", "first_veto_s": "5.65", "last_veto_s": "5.75", "samples": "3", "next_active_s": "5.8"}, {"case": "case015", "first_veto_s": "7.05", "last_veto_s": "7.45", "samples": "9", "next_active_s": "7.5"}, {"case": "case015", "first_veto_s": "8.55", "last_veto_s": "8.85", "samples": "7", "next_active_s": "8.9"}, {"case": "case016", "first_veto_s": "1.05", "last_veto_s": "5.05", "samples": "81", "next_active_s": "5.1"}, {"case": "case017", "first_veto_s": "1.0", "last_veto_s": "12.85", "samples": "238", "next_active_s": "12.9"}, {"case": "case018", "first_veto_s": "1.0", "last_veto_s": "12.95", "samples": "240", "next_active_s": "13.0"}, {"case": "case019", "first_veto_s": "1.15", "last_veto_s": "14.4", "samples": "266", "next_active_s": "14.45"}, {"case": "case020", "first_veto_s": "1.05", "last_veto_s": "4.35", "samples": "67", "next_active_s": "4.4"}, {"case": "case020", "first_veto_s": "4.45", "last_veto_s": "4.9", "samples": "10", "next_active_s": "4.95"}, {"case": "case020", "first_veto_s": "5.45", "last_veto_s": "5.55", "samples": "3", "next_active_s": "5.6"}, {"case": "case021", "first_veto_s": "1.05", "last_veto_s": "5.1", "samples": "82", "next_active_s": "5.15"}, {"case": "case022", "first_veto_s": "1.0", "last_veto_s": "12.95", "samples": "240", "next_active_s": "13.0"}, {"case": "case023", "first_veto_s": "2.2", "last_veto_s": "15.35", "samples": "264", "next_active_s": "15.4"}, {"case": "case024", "first_veto_s": "1.2", "last_veto_s": "15.25", "samples": "282", "next_active_s": "15.3"}, {"case": "case025", "first_veto_s": "1.1", "last_veto_s": "5.15", "samples": "82", "next_active_s": "5.2"}, {"case": "case025", "first_veto_s": "5.75", "last_veto_s": "5.85", "samples": "3", "next_active_s": "5.9"}, {"case": "case025", "first_veto_s": "6.65", "last_veto_s": "7.05", "samples": "9", "next_active_s": "7.1"}, {"case": "case026", "first_veto_s": "1.05", "last_veto_s": "5.1", "samples": "82", "next_active_s": "5.15"}, {"case": "case027", "first_veto_s": "1.1", "last_veto_s": "13.05", "samples": "240", "next_active_s": "13.1"}, {"case": "case028", "first_veto_s": "1.75", "last_veto_s": "13.45", "samples": "235", "next_active_s": "13.5"}, {"case": "case029", "first_veto_s": "1.1", "last_veto_s": "13.65", "samples": "252", "next_active_s": "13.7"}, {"case": "case030", "first_veto_s": "1.15", "last_veto_s": "4.7", "samples": "72", "next_active_s": "4.75"}, {"case": "case030", "first_veto_s": "5.1", "last_veto_s": "5.2", "samples": "3", "next_active_s": "5.25"}, {"case": "case030", "first_veto_s": "5.75", "last_veto_s": "5.75", "samples": "1", "next_active_s": "5.8"}, {"case": "case030", "first_veto_s": "6.95", "last_veto_s": "7.35", "samples": "9", "next_active_s": "7.4"}, {"case": "case030", "first_veto_s": "8.35", "last_veto_s": "8.8", "samples": "10", "next_active_s": "8.85"}, {"case": "case031", "first_veto_s": "1.1", "last_veto_s": "2.95", "samples": "38", "next_active_s": "3.0"}, {"case": "case031", "first_veto_s": "4.15", "last_veto_s": "6.15", "samples": "41", "next_active_s": "6.2"}, {"case": "case032", "first_veto_s": "1.2", "last_veto_s": "15.15", "samples": "280", "next_active_s": "15.2"}, {"case": "case033", "first_veto_s": "1.15", "last_veto_s": "14.3", "samples": "264", "next_active_s": "14.35"}, {"case": "case034", "first_veto_s": "1.25", "last_veto_s": "15.3", "samples": "282", "next_active_s": "15.35"}, {"case": "case035", "first_veto_s": "1.2", "last_veto_s": "4.75", "samples": "72", "next_active_s": "4.8"}, {"case": "case035", "first_veto_s": "5.8", "last_veto_s": "5.85", "samples": "2", "next_active_s": "5.9"}, {"case": "case035", "first_veto_s": "7.0", "last_veto_s": "7.45", "samples": "10", "next_active_s": "7.5"}, {"case": "case035", "first_veto_s": "7.6", "last_veto_s": "7.65", "samples": "2", "next_active_s": "7.7"}, {"case": "case035", "first_veto_s": "8.35", "last_veto_s": "8.35", "samples": "1", "next_active_s": "8.4"}, {"case": "case035", "first_veto_s": "8.5", "last_veto_s": "8.8", "samples": "7", "next_active_s": "8.85"}, {"case": "case036", "first_veto_s": "1.1", "last_veto_s": "4.6", "samples": "71", "next_active_s": "4.65"}, {"case": "case036", "first_veto_s": "4.7", "last_veto_s": "5.1", "samples": "9", "next_active_s": "5.15"}, {"case": "case036", "first_veto_s": "5.75", "last_veto_s": "5.8", "samples": "2", "next_active_s": "5.85"}, {"case": "case036", "first_veto_s": "6.95", "last_veto_s": "6.95", "samples": "1", "next_active_s": "7.0"}, {"case": "case036", "first_veto_s": "7.05", "last_veto_s": "7.05", "samples": "1", "next_active_s": "7.1"}, {"case": "case037", "first_veto_s": "1.0", "last_veto_s": "12.9", "samples": "239", "next_active_s": "12.95"}, {"case": "case038", "first_veto_s": "1.75", "last_veto_s": "13.5", "samples": "236", "next_active_s": "13.55"}, {"case": "case039", "first_veto_s": "1.1", "last_veto_s": "13.65", "samples": "252", "next_active_s": "13.7"}, {"case": "case040", "first_veto_s": "1.2", "last_veto_s": "5.05", "samples": "78", "next_active_s": "5.1"}, {"case": "case040", "first_veto_s": "5.8", "last_veto_s": "5.8", "samples": "1", "next_active_s": "5.85"}, {"case": "case040", "first_veto_s": "6.85", "last_veto_s": "6.85", "samples": "1", "next_active_s": "6.9"}, {"case": "case040", "first_veto_s": "7.0", "last_veto_s": "7.35", "samples": "8", "next_active_s": "7.4"}, {"case": "case040", "first_veto_s": "8.4", "last_veto_s": "8.65", "samples": "6", "next_active_s": "8.7"}, {"case": "case041", "first_veto_s": "1.3", "last_veto_s": "5.25", "samples": "80", "next_active_s": "5.3"}, {"case": "case041", "first_veto_s": "5.85", "last_veto_s": "5.9", "samples": "2", "next_active_s": "5.95"}, {"case": "case041", "first_veto_s": "7.05", "last_veto_s": "7.6", "samples": "12", "next_active_s": "7.65"}, {"case": "case041", "first_veto_s": "8.9", "last_veto_s": "8.95", "samples": "2", "next_active_s": "9.0"}, {"case": "case042", "first_veto_s": "1.2", "last_veto_s": "15.2", "samples": "281", "next_active_s": "15.25"}, {"case": "case043", "first_veto_s": "1.9", "last_veto_s": "13.8", "samples": "239", "next_active_s": "13.85"}, {"case": "case044", "first_veto_s": "1.05", "last_veto_s": "13.0", "samples": "240", "next_active_s": "13.05"}, {"case": "case045", "first_veto_s": "1.1", "last_veto_s": "4.5", "samples": "69", "next_active_s": "4.55"}, {"case": "case045", "first_veto_s": "4.6", "last_veto_s": "4.9", "samples": "7", "next_active_s": "4.95"}, {"case": "case045", "first_veto_s": "5.6", "last_veto_s": "5.65", "samples": "2", "next_active_s": "5.7"}, {"case": "case045", "first_veto_s": "6.55", "last_veto_s": "6.95", "samples": "9", "next_active_s": "7.0"}, {"case": "case046", "first_veto_s": "1.0", "last_veto_s": "4.85", "samples": "78", "next_active_s": "4.9"}, {"case": "case047", "first_veto_s": "1.15", "last_veto_s": "2.95", "samples": "37", "next_active_s": "3.0"}, {"case": "case047", "first_veto_s": "5.05", "last_veto_s": "14.65", "samples": "193", "next_active_s": "14.7"}, {"case": "case048", "first_veto_s": "1.95", "last_veto_s": "13.8", "samples": "238", "next_active_s": "13.85"}, {"case": "case049", "first_veto_s": "1.05", "last_veto_s": "13.1", "samples": "242", "next_active_s": "13.15"}, {"case": "case050", "first_veto_s": "1.05", "last_veto_s": "4.6", "samples": "72", "next_active_s": "4.65"}, {"case": "case050", "first_veto_s": "4.9", "last_veto_s": "5.15", "samples": "6", "next_active_s": "5.2"}, {"case": "case051", "first_veto_s": "1.1", "last_veto_s": "4.5", "samples": "69", "next_active_s": "4.55"}, {"case": "case051", "first_veto_s": "4.65", "last_veto_s": "4.65", "samples": "1", "next_active_s": "4.7"}, {"case": "case051", "first_veto_s": "4.8", "last_veto_s": "5.0", "samples": "5", "next_active_s": "5.05"}, {"case": "case051", "first_veto_s": "5.65", "last_veto_s": "5.7", "samples": "2", "next_active_s": "5.75"}, {"case": "case051", "first_veto_s": "6.6", "last_veto_s": "7.1", "samples": "11", "next_active_s": "7.15"}, {"case": "case052", "first_veto_s": "1.1", "last_veto_s": "13.45", "samples": "248", "next_active_s": "13.5"}, {"case": "case053", "first_veto_s": "1.9", "last_veto_s": "13.95", "samples": "242", "next_active_s": "14.0"}, {"case": "case054", "first_veto_s": "1.05", "last_veto_s": "12.95", "samples": "239", "next_active_s": "13.0"}, {"case": "case055", "first_veto_s": "1.1", "last_veto_s": "5.2", "samples": "83", "next_active_s": "5.25"}, {"case": "case055", "first_veto_s": "5.45", "last_veto_s": "5.6", "samples": "4", "next_active_s": "5.65"}, {"case": "case056", "first_veto_s": "1.25", "last_veto_s": "4.95", "samples": "75", "next_active_s": "5.0"}, {"case": "case056", "first_veto_s": "5.25", "last_veto_s": "5.25", "samples": "1", "next_active_s": "5.3"}, {"case": "case056", "first_veto_s": "7.15", "last_veto_s": "7.15", "samples": "1", "next_active_s": "7.2"}, {"case": "case056", "first_veto_s": "7.35", "last_veto_s": "7.65", "samples": "7", "next_active_s": "7.7"}, {"case": "case056", "first_veto_s": "8.55", "last_veto_s": "9.05", "samples": "11", "next_active_s": "9.1"}, {"case": "case057", "first_veto_s": "1.1", "last_veto_s": "13.2", "samples": "243", "next_active_s": "13.25"}, {"case": "case058", "first_veto_s": "1.85", "last_veto_s": "13.7", "samples": "238", "next_active_s": "13.75"}, {"case": "case059", "first_veto_s": "1.25", "last_veto_s": "14.8", "samples": "272", "next_active_s": "14.85"}, {"case": "case060", "first_veto_s": "1.0", "last_veto_s": "5.45", "samples": "90", "next_active_s": "5.5"}, {"case": "case061", "first_veto_s": "1.2", "last_veto_s": "4.75", "samples": "72", "next_active_s": "4.8"}, {"case": "case061", "first_veto_s": "4.9", "last_veto_s": "4.9", "samples": "1", "next_active_s": "4.95"}, {"case": "case061", "first_veto_s": "5.05", "last_veto_s": "5.25", "samples": "5", "next_active_s": "5.3"}, {"case": "case061", "first_veto_s": "5.85", "last_veto_s": "5.9", "samples": "2", "next_active_s": "5.95"}, {"case": "case061", "first_veto_s": "6.75", "last_veto_s": "7.3", "samples": "12", "next_active_s": "7.35"}, {"case": "case061", "first_veto_s": "7.45", "last_veto_s": "7.45", "samples": "1", "next_active_s": "7.5"}, {"case": "case062", "first_veto_s": "1.05", "last_veto_s": "13.1", "samples": "242", "next_active_s": "13.15"}, {"case": "case063", "first_veto_s": "1.9", "last_veto_s": "13.8", "samples": "239", "next_active_s": "13.85"}, {"case": "case064", "first_veto_s": "1.1", "last_veto_s": "13.1", "samples": "241", "next_active_s": "13.15"}, {"case": "case065", "first_veto_s": "1.2", "last_veto_s": "4.9", "samples": "75", "next_active_s": "4.95"}, {"case": "case065", "first_veto_s": "5.1", "last_veto_s": "5.25", "samples": "4", "next_active_s": "5.3"}, {"case": "case065", "first_veto_s": "5.8", "last_veto_s": "5.85", "samples": "2", "next_active_s": "5.9"}, {"case": "case065", "first_veto_s": "7.3", "last_veto_s": "7.7", "samples": "9", "next_active_s": "7.75"}, {"case": "case065", "first_veto_s": "9.0", "last_veto_s": "9.2", "samples": "5", "next_active_s": "9.25"}, {"case": "case066", "first_veto_s": "1.1", "last_veto_s": "5.55", "samples": "90", "next_active_s": "5.6"}, {"case": "case067", "first_veto_s": "1.1", "last_veto_s": "13.5", "samples": "249", "next_active_s": "13.55"}, {"case": "case068", "first_veto_s": "1.8", "last_veto_s": "13.8", "samples": "241", "next_active_s": "13.85"}, {"case": "case069", "first_veto_s": "1.2", "last_veto_s": "14.25", "samples": "262", "next_active_s": "14.3"}, {"case": "case070", "first_veto_s": "1.2", "last_veto_s": "4.55", "samples": "68", "next_active_s": "4.6"}, {"case": "case070", "first_veto_s": "4.7", "last_veto_s": "4.85", "samples": "4", "next_active_s": "4.9"}, {"case": "case070", "first_veto_s": "5.65", "last_veto_s": "5.7", "samples": "2", "next_active_s": "5.75"}, {"case": "case070", "first_veto_s": "7.1", "last_veto_s": "7.7", "samples": "13", "next_active_s": "7.75"}, {"case": "case070", "first_veto_s": "8.75", "last_veto_s": "8.75", "samples": "1", "next_active_s": "8.8"}, {"case": "case070", "first_veto_s": "8.95", "last_veto_s": "9.0", "samples": "2", "next_active_s": "9.05"}, {"case": "case071", "first_veto_s": "1.0", "last_veto_s": "5.1", "samples": "83", "next_active_s": "5.15"}, {"case": "case072", "first_veto_s": "1.05", "last_veto_s": "12.9", "samples": "238", "next_active_s": "12.95"}, {"case": "case073", "first_veto_s": "1.8", "last_veto_s": "13.7", "samples": "239", "next_active_s": "13.75"}, {"case": "case074", "first_veto_s": "1.05", "last_veto_s": "13.2", "samples": "244", "next_active_s": "13.25"}, {"case": "case075", "first_veto_s": "1.2", "last_veto_s": "3.75", "samples": "52", "next_active_s": "3.8"}, {"case": "case075", "first_veto_s": "6.2", "last_veto_s": "7.85", "samples": "34", "next_active_s": "7.9"}, {"case": "case076", "first_veto_s": "1.1", "last_veto_s": "3.15", "samples": "42", "next_active_s": "3.2"}, {"case": "case076", "first_veto_s": "4.35", "last_veto_s": "6.2", "samples": "38", "next_active_s": "6.25"}, {"case": "case076", "first_veto_s": "6.5", "last_veto_s": "6.5", "samples": "1", "next_active_s": "6.55"}, {"case": "case077", "first_veto_s": "1.05", "last_veto_s": "13.05", "samples": "241", "next_active_s": "13.1"}, {"case": "case078", "first_veto_s": "1.85", "last_veto_s": "13.75", "samples": "239", "next_active_s": "13.8"}, {"case": "case079", "first_veto_s": "1.05", "last_veto_s": "12.95", "samples": "239", "next_active_s": "13.0"}, {"case": "case080", "first_veto_s": "1.25", "last_veto_s": "3.8", "samples": "52", "next_active_s": "3.85"}, {"case": "case080", "first_veto_s": "4.95", "last_veto_s": "4.95", "samples": "1", "next_active_s": "5.0"}, {"case": "case080", "first_veto_s": "6.25", "last_veto_s": "7.95", "samples": "35", "next_active_s": "8.0"}, {"case": "case081", "first_veto_s": "1.1", "last_veto_s": "4.45", "samples": "68", "next_active_s": "4.5"}, {"case": "case081", "first_veto_s": "4.6", "last_veto_s": "4.6", "samples": "1", "next_active_s": "4.65"}, {"case": "case081", "first_veto_s": "4.75", "last_veto_s": "4.9", "samples": "4", "next_active_s": "4.95"}, {"case": "case082", "first_veto_s": "1.0", "last_veto_s": "13.0", "samples": "241", "next_active_s": "13.05"}, {"case": "case083", "first_veto_s": "1.05", "last_veto_s": "13.2", "samples": "244", "next_active_s": "13.25"}, {"case": "case084", "first_veto_s": "1.0", "last_veto_s": "12.85", "samples": "238", "next_active_s": "12.9"}, {"case": "case085", "first_veto_s": "1.15", "last_veto_s": "4.45", "samples": "67", "next_active_s": "4.5"}, {"case": "case085", "first_veto_s": "4.55", "last_veto_s": "4.7", "samples": "4", "next_active_s": "4.75"}, {"case": "case085", "first_veto_s": "4.9", "last_veto_s": "4.95", "samples": "2", "next_active_s": "5.0"}, {"case": "case085", "first_veto_s": "5.55", "last_veto_s": "5.65", "samples": "3", "next_active_s": "5.7"}, {"case": "case085", "first_veto_s": "6.7", "last_veto_s": "7.0", "samples": "7", "next_active_s": "7.05"}, {"case": "case085", "first_veto_s": "8.5", "last_veto_s": "8.5", "samples": "1", "next_active_s": "8.55"}, {"case": "case086", "first_veto_s": "1.15", "last_veto_s": "5.0", "samples": "78", "next_active_s": "5.05"}, {"case": "case086", "first_veto_s": "5.6", "last_veto_s": "5.65", "samples": "2", "next_active_s": "5.7"}, {"case": "case087", "first_veto_s": "1.25", "last_veto_s": "15.0", "samples": "276", "next_active_s": "15.05"}, {"case": "case088", "first_veto_s": "1.8", "last_veto_s": "13.7", "samples": "239", "next_active_s": "13.75"}, {"case": "case089", "first_veto_s": "1.1", "last_veto_s": "13.65", "samples": "252", "next_active_s": "13.7"}, {"case": "case090", "first_veto_s": "1.15", "last_veto_s": "4.7", "samples": "72", "next_active_s": "4.75"}, {"case": "case090", "first_veto_s": "4.8", "last_veto_s": "5.3", "samples": "11", "next_active_s": "5.35"}, {"case": "case090", "first_veto_s": "5.6", "last_veto_s": "5.8", "samples": "5", "next_active_s": "5.85"}, {"case": "case091", "first_veto_s": "1.15", "last_veto_s": "5.2", "samples": "82", "next_active_s": "5.25"}, {"case": "case091", "first_veto_s": "5.8", "last_veto_s": "5.8", "samples": "1", "next_active_s": "5.85"}, {"case": "case091", "first_veto_s": "6.85", "last_veto_s": "7.3", "samples": "10", "next_active_s": "7.35"}, {"case": "case091", "first_veto_s": "7.45", "last_veto_s": "7.55", "samples": "3", "next_active_s": "7.6"}, {"case": "case092", "first_veto_s": "1.05", "last_veto_s": "13.0", "samples": "240", "next_active_s": "13.05"}, {"case": "case093", "first_veto_s": "1.15", "last_veto_s": "14.6", "samples": "270", "next_active_s": "14.65"}, {"case": "case094", "first_veto_s": "1.05", "last_veto_s": "13.05", "samples": "241", "next_active_s": "13.1"}, {"case": "case095", "first_veto_s": "1.1", "last_veto_s": "4.8", "samples": "75", "next_active_s": "4.85"}, {"case": "case095", "first_veto_s": "5.0", "last_veto_s": "5.11", "samples": "3", "next_active_s": "5.15"}, {"case": "case095", "first_veto_s": "5.66", "last_veto_s": "5.8", "samples": "4", "next_active_s": "5.85"}, {"case": "case095", "first_veto_s": "6.6", "last_veto_s": "6.9", "samples": "7", "next_active_s": "6.95"}, {"case": "case095", "first_veto_s": "7.05", "last_veto_s": "7.05", "samples": "1", "next_active_s": "7.1"}, {"case": "case096", "first_veto_s": "1.05", "last_veto_s": "4.9", "samples": "78", "next_active_s": "4.95"}, {"case": "case097", "first_veto_s": "1.1", "last_veto_s": "13.45", "samples": "248", "next_active_s": "13.5"}, {"case": "case098", "first_veto_s": "2.05", "last_veto_s": "14.15", "samples": "243", "next_active_s": "14.2"}, {"case": "case099", "first_veto_s": "1.05", "last_veto_s": "13.0", "samples": "240", "next_active_s": "13.05"}],sel=document.getElementById('pick');
+function update(){let a=seq.filter(r=>r.case===sel.value),track=document.getElementById('track');track.replaceChildren();for(const r of a){let bar=document.createElement('i');bar.style.left=r.first_veto_s*100/16+'%';bar.style.width=r.samples/320*100+'%';track.append(bar)}
+document.getElementById('detail').textContent=a.map(r=>r.samples+' samples from '+r.first_veto_s+' to '+r.last_veto_s+' s, next ACTIVE at '+r.next_active_s+' s').join(' • ')||'No veto samples'}sel.onchange=update;update()</script><section id="cost"><h1 id="how-often-did-the-supervisor-intervene">How often did the supervisor intervene?</h2>
+<p>Across 100 archived crossings, <strong>18,396 of 32,000 output samples (57.49%)</strong> carried a VETO label. Of these, 17,843 were labelled separation and 553 carried other veto labels. All 100 final samples were ACTIVE. The observer recorded 198 separate sequences of veto labels.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Geometry (20 each)</th>
+<th style="text-align: right;">Veto samples / 6,400</th>
+<th style="text-align: right;">Sequences</th>
+<th style="text-align: right;">Median adjacent veto time per case</th>
+<th style="text-align: right;">Median minimum origin gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td style="text-align: right;">1,761</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">4.25 s</td>
+<td style="text-align: right;">2.192 m</td>
+</tr>
+<tr>
+<td>Mirror</td>
+<td style="text-align: right;">1,700</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">4.05 s</td>
+<td style="text-align: right;">2.146 m</td>
+</tr>
+<tr>
+<td>Blocked</td>
+<td style="text-align: right;">4,980</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">12.075 s</td>
+<td style="text-align: right;">3.529 m</td>
+</tr>
+<tr>
+<td>Opposite</td>
+<td style="text-align: right;">4,911</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">11.925 s</td>
+<td style="text-align: right;">2.838 m</td>
+</tr>
+<tr>
+<td>Corridor</td>
+<td style="text-align: right;">5,044</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12.35 s</td>
+<td style="text-align: right;">3.729 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Original crossings show repeated short sequences. Corridor crossings show one sequence per case on average and much more time between consecutive veto samples. A reviewer concerned about prolonged intervention should start with corridors. For repeated switching, inspect original crossings.</p>
+<p><strong>Case 031.</strong> The closest pass had a 1.523 m minimum origin gap against a 1.2 m gate. Veto samples span 1.10–2.95 s and 4.15–6.15 s. ACTIVE appears at 3.00 and 6.20 s. A single interval from first to last veto would swallow the intermediate release. These times describe labels relative to the record start. They do not measure detection latency.</p>
+<p><strong>Cost and margin.</strong> In the <a href="../phase9/README.md">paired analysis</a>, 55 gaps increased and 45 decreased, including 19 of 20 mirrored cases decreasing. The three retained city missions took 19:42, 25:39 and 21:06. Their spread of 5:57 cannot be attributed to the supervisor without a comparable uncontrolled route. No independent labels identify unnecessary interventions, so false-positive rate and avoidable delay remain unknown.</p>
+<p><strong>Why the label matters.</strong> At 1.20 s in the <a href="../phase6/evidence/original1/commands.csv">earlier scripted recording</a>, the same lateral output appears alongside ACTIVE and VETO separation. Status and output arrive independently. See the <a href="#decisions">decision examples</a>.</p>
+<p><strong>Method.</strong> The <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/528c0144eb8ab434486b36d740faccc12194be10/scripts/retrace/experiment.py">observer</a> associates the latest asynchronous status with each output. <a href="summarize.py">Descriptive extraction</a> reads commands.csv from each <a href="../phase7/trajectories.zip">archived trajectory</a> and joins the <a href="../phase7/validation-crossings.json">recorded gaps</a>. Consecutive VETO samples form one sequence even across subtype changes. Adjacent time sums only positive intervals up to 100 ms with veto at both ends. No interval exceeded that cutoff. A single isolated sample contributes zero seconds. These are descriptive proxies, not counts of rejected proposals, continuous control durations or physical stops.</p>
+<p><a href="observations.csv">Per case</a> · <a href="sequences.csv">Sequence boundaries</a> · <a href="groups.csv">Group summaries</a></p></section><section id="review"><h1 id="a-90-second-review">A 90-second review</h2>
+<p><a href="Judge90.mp4">Watch the silent film</a> · <a href="index.html">Open the interactive review</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Film time</th>
+<th>What to look for</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00–10</td>
+<td>A moving obstacle approaches the vehicle in the earlier scripted reconstruction. The original pair recorded contact.</td>
+<td><a href="../phase6/FlightReview.mp4">Full historical film</a></td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>The mission proposes velocity. A separate node checks the proposal before MAVROS.</td>
+<td><a href="#design">Architecture</a></td>
+</tr>
+<tr>
+<td>25–40</td>
+<td>A stationary proposal may need an escape. Neither revised historical run recorded contact.</td>
+<td><a href="#decisions">Decision map</a></td>
+</tr>
+<tr>
+<td>40–55</td>
+<td>The first observed zero command preceded acknowledgement in all 11 attempts. Trial 1.2 recorded 1.27 seconds after recovery. The requirement was more than 1.5 seconds.</td>
+<td><a href="../phase9/CommandTimeline.md">Timing records</a></td>
+</tr>
+<tr>
+<td>55–70</td>
+<td>All 100 seeded crossings and three consecutive city missions passed their archived gates. Veto labels appeared on 57.49% of sampled outputs.</td>
+<td><a href="#cost">Intervention analysis</a></td>
+</tr>
+<tr>
+<td>70–80</td>
+<td>Improvements in 054 and 097 coexisted with smaller gaps in 19 mirrored cases. Case 031 had the smallest final gap.</td>
+<td><a href="../index.html#explore">Explore the paths</a></td>
+</tr>
+<tr>
+<td>80–90</td>
+<td>Trace the results to raw records and the individual engineering decisions.</td>
+<td><a href="../phase9/Student.md">Student contribution</a> and <a href="../phase8/README.md">evidence guide</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The film uses an excerpt of the earlier review and new explanatory titles. The final campaign is presented through its archived measurements. All flight evidence is simulation only.</p>
+<h2 id="reading-the-claims">Reading the claims</h2>
+<p>The ceiling example removes an upward component. The official LIMIT scenario calls for a positive alternative speed within a specified cap. The archived ceiling behavior is analogous only. No official action outcome is claimed. The evidence links in the <a href="#decisions">decision matrix</a> distinguish software checks from observed simulation behavior.</p></section><footer>Phase 10 • Archived evidence only · <a href="../phase8/Report.pdf">Technical report</a> · <a href="../phase8/Brief.pdf">Brief</a> · <a href="../index.html#files">Evidence library</a><p>Open Markdown and raw files in a local reader. Code anchors require internet access.</p></footer></html>

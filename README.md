@@ -3,6 +3,10 @@
 **JALANTH S · Individual entry · PES UNIVERSITY College**  
 Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL · Gazebo Classic 11
 
+**Phase 10 · [90-second film](docs/phase10/Judge90.mp4) · [Judge guide](docs/phase10/Guide.md) · [Evaluation scope](docs/phase10/EvaluationScope.md) · [Decision map](docs/phase10/Decisions.md) · [Architecture](docs/phase10/Architecture.md) · [Intervention analysis](docs/phase10/Tradeoffs.md)**
+
+Open `docs/phase10/index.html` in the extracted ZIP to explore all 100 intervention timelines. The review compares Stop, Avoid, Limit, Handoff and Proceed with archived behavior. Removing upward velocity is only an analogy to LIMIT. It does not demonstrate the harness requirement for a positive alternative speed within a supplied cap. No official harness run or new validation is claimed.
+
 **100/100 seeded crossings** · **3/3 city missions** · **11/11 manual transfers** · **10/11 complete handover exercises**
 
 A moving obstacle can hit a stationary drone. This ROS 2 supervisor checks proposed velocity before MAVROS receives it. When hover would leave the drone exposed, the supervisor can substitute a checked escape.

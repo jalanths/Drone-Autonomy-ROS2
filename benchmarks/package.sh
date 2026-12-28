@@ -3,15 +3,15 @@
 set -eo pipefail
 cd "$(dirname "$0")/.."
 case "$(git branch --show-current)" in
-  codex/phase7-evidence|codex/phase7-handover|codex/phase8-integrated) ;;
-  *) echo "Use a Phase 7 or Phase 8 evidence development branch" >&2; exit 1 ;;
+  codex/phase7-evidence|codex/phase7-handover|codex/phase8-integrated|codex/phase12-benchmark) ;;
+  *) echo "Use an approved evidence development branch" >&2; exit 1 ;;
 esac
 [[ -z $(git status --porcelain) ]] || { echo 'Commit reviewed changes locally first'; exit 1; }
 mkdir -p .run_logs
 out=$(mktemp -d "$PWD/.run_logs/release-XXXXXX")
 name=Drawerrr-2026
 git archive --format=zip --prefix="$name/" -o "$out/source.zip" HEAD -- \
-  .gitignore README.md benchmarks docs scripts src verify.sh
+  .dockerignore .gitignore Dockerfile README.md benchmarks docs scripts src verify.sh
 cd "$out"
 # The repository download link has no target inside the extracted package.
 python3 - <<'PY'

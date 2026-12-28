@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!benchmarks/crossings.py
+!benchmarks/replay_crossings.py
+!docs/phase7/trajectories.zip
+!docs/phase7/validation-crossings.json
+!docs/phase12/replay.py
+!docs/phase12/replay-requirements.txt
+!scripts/retrace/check.py
+!scripts/retrace/experiment.py
+!scripts/retrace/crossing.csv
+!scripts/run_mission.sh
+!src/drone_autonomy/package.xml

@@ -1,0 +1,1 @@
+1200 geometry comparisons matched {'ceiling': 88, 'clear': 794, 'collision': 144, 'predicted_collision_critical': 148, 'predicted_collision_elevated': 12, 'predicted_collision_high': 14}

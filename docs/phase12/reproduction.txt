@@ -1,0 +1,75 @@
+Ubuntu 22.04, CPython 3.10.12, Humble, rmw_fastrtps_cpp, NumPy 1.21.5, pytest 6.2.5
+Clean 4bf3de84a1446bf26923a55f0ae671546d1ae69d source archive, same simulation host
+Selected terminal lines. Tests are separate from the historical data audit.
+
+build.log
+Starting >>> drone_autonomy
+--- stderr: drone_autonomy
+warning: build_py: byte-compiling is disabled, skipping.
+
+warning: install_lib: byte-compiling is disabled, skipping.
+
+---
+Finished <<< drone_autonomy [1.84s]
+
+Summary: 1 package finished [3.72s]
+  1 package had stderr output: drone_autonomy
+
+replay.log
+Verified 100 recorded crossings including trajectory and contact gates
+
+legacy.log
+══════════════════════════════════════════════════════════════
+  146/146 checks passed
+══════════════════════════════════════════════════════════════
+
+unit.log
+........................................................................ [ 46%]
+........................................................................ [ 93%]
+..........                                                               [100%]
+154 passed in 5.75s
+
+faults.log
+20 passed in 46.67s
+
+transport.log
+30 passed in 62.85s (0:01:02)
+
+audit.log
+old1       minimum origin gap 0.230 m, contact records 3252
+old2       minimum origin gap 0.317 m, contact records 365
+original1  minimum origin gap 2.362 m, contact records 0
+original2  minimum origin gap 2.261 m, contact records 0
+At 1.20 s the scripted hover became a sidestep of -1.000 m/s on ENU Y.
+Clean A 3/3 city missions. Median duration 1065 s
+Clean B 3/3 city missions. Median duration 1067 s
+11 crossings. Smallest gap 1.384 m
+Scan loss: 208.0 ms to zero command, 0.692 m peak displacement
+One live operator trial: 0.877 s reaction, 1.086 s to MANUAL from injection
+PASS: recorded evidence checks only. No simulation launched.
+Callback records 100/100 passed. See physics.json for scored seeded runs.
+100 paired decisions and 20 reversal/competing mover cases checked
+30 local transport verdicts and status timings checked
+FLAG: steering observation shorter than five seconds
+FLAG: steering observation shorter than five seconds
+FLAG: steering observation shorter than five seconds
+FLAG: steering observation shorter than five seconds
+FLAG: steering observation shorter than five seconds
+FLAG: steering observation shorter than five seconds
+FLAG: steering observation shorter than five seconds
+FLAG: LOITER observed after MANUAL by 0.2491 ms
+FLAG: steering observation shorter than five seconds
+FLAG: steering observation shorter than five seconds
+FLAG: steering observation shorter than five seconds
+operator 10 passes in 10 exported records
+city 14 passes in 15 exported records
+Seeded crossings 98 passes in 100 exported records
+gust7 5 passes in 5 exported records
+Interrupted city attempts 2
+100 matched triplets checked at the command boundary
+15 simulated cadence tests verified
+Follow-up: 13 attempts, 10 full windows
+Final build verified: 100 crossings, 3 city flights, 154 unit, 146 avoidance, 30 transport checks
+Final handover verified. 11 transfers, 10 complete passes. Trial 1.2 failed recovery observation. Median 0.170 s, max 1.754 s among passes.
+records.js matches 100 archived records
+handovers.js matches 11 archived records

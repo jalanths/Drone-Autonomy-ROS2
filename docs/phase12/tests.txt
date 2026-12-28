@@ -1,0 +1,24 @@
+test_approval (__main__.Contract) ... ok
+test_clear_hover (__main__.Contract) ... ok
+test_clock_reversal (__main__.Contract) ... ok
+test_dropouts_and_trust (__main__.Contract) ... ok
+test_freshness_boundaries (__main__.Contract) ... ok
+test_hover_approach (__main__.Contract) ... ok
+test_latch_reset_and_prefix (__main__.Contract) ... ok
+test_missing_altitude (__main__.Contract) ... ok
+test_missing_sensor_age (__main__.Contract) ... ok
+test_numeric_fields (__main__.Contract) ... ok
+test_positive_and_negative_motion (__main__.Contract) ... ok
+test_projected_path_and_retreat (__main__.Contract) ... ok
+test_receding (__main__.Contract) ... ok
+test_source_match (__main__.Contract) ... ok
+test_speed_policy (__main__.Contract) ... ok
+test_speed_rejected (__main__.Contract) ... ok
+test_unknown_benign_action_also_stops (__main__.Contract) ... ok
+test_velocity_at_bounds (__main__.Contract) ... ok
+test_vertical_bounds (__main__.Contract) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.022s
+
+OK

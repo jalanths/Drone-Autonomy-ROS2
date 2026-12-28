@@ -3,13 +3,30 @@
 **JALANTH S · Individual entry · PES UNIVERSITY College**  
 Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL · Gazebo Classic 11
 
+## Phase 12 · Jury quick start
+
+**The entry is unpacked here.** Start with the [ROS 2 supervisor](src/drone_autonomy/drone_autonomy/safety_supervisor.py), [safety limits](src/drone_autonomy/config/safety.yaml), [unit tests](src/drone_autonomy/test), [public benchmark adapter](benchmarks/drawerrr/adapter.py) or [simulation evidence](docs/phase7/README.md). The ZIP is an optional offline copy of the entry.
+
+**[Download the competition ZIP](Drawerrr-2026.zip)** · [SHA-256 checksum](Drawerrr-2026.zip.sha256)
+
+The protected device is one simulated quadrotor. The supervisor checks proposed velocity and yaw rate before MAVROS, can hold or substitute motion, and coordinates operator recovery. The separate public adapter returns STOP or PROCEED on synthetic inputs. It scored **37/37 hazards and 11/11 safe cases** on the Drawerrr public sample. Six cases were labelled drone, all hazards. [Scorecard, decisions, baselines and limitations](docs/phase12/README.md)
+
+| From this root on Linux | Requirements | What runs |
+|---|---|---|
+| `bash verify.sh` | Bash, Python 3.10+, GNU sha256sum | Offline evidence and integrity checks |
+| `bash benchmarks/drawerrr/run.sh` | Git, CPython 3.10, venv and pip, internet for initial setup | 19 adapter checks, public benchmark and reference examples |
+| `python3 -B docs/phase12/replay.py` | Python and NumPy, or [Docker instructions](docs/phase12/Reproduction.md) | Replay 100 recorded SITL crossings |
+| `bash benchmarks/drawerrr/ros_checks.sh` | Fresh extraction, isolated ROS 2 Humble host with [test dependencies](docs/phase12/README.md#ros-reproduction) | ROS unit, avoidance and simulated fault checks |
+
+**The first three paths work without ROS or Gazebo.** The original ROS tests require Humble and message packages. They do not require a running Gazebo, SITL or MAVROS instance. The [Dockerfile](Dockerfile) replays recordings only. For new physics runs see the [separate simulator guide](docs/phase6/REPRODUCE.md).
+
 **Phase 11 · [Two-page jury brief](docs/phase11/Brief.pdf) · [Margin analysis and incident guide](docs/phase11/README.md) · [Evidence catalogue](docs/phase11/evidence.csv) · [Consumer case](docs/phase11/FieldCase.md) · [Operating boundaries](docs/phase11/Envelope.md)**
 
 Open `docs/phase11/index.html` in the extracted ZIP to explore the archived cases. The closest gap was 1.523 m. The median paired gain was 0.016 m, with 45 of 100 gaps decreasing. Phase 11 adds descriptive analysis only.
 
 **Phase 10 · [90-second film](docs/phase10/Judge90.mp4) · [Judge guide](docs/phase10/Guide.md) · [Evaluation scope](docs/phase10/EvaluationScope.md) · [Decision map](docs/phase10/Decisions.md) · [Architecture](docs/phase10/Architecture.md) · [Intervention analysis](docs/phase10/Tradeoffs.md)**
 
-Open `docs/phase10/index.html` in the extracted ZIP to explore all 100 intervention timelines. The review compares Stop, Avoid, Limit, Handoff and Proceed with archived behavior. Removing upward velocity is only an analogy to LIMIT. It does not demonstrate the harness requirement for a positive alternative speed within a supplied cap. No official harness run or new validation is claimed.
+Open `docs/phase10/index.html` in the extracted ZIP to explore all 100 intervention timelines. The review compares Stop, Avoid, Limit, Handoff and Proceed with archived behavior. Removing upward velocity is only an analogy to LIMIT. It does not demonstrate the harness requirement for a positive alternative speed within a supplied cap. This is the historical Phase 10 assessment. Phase 12 separately runs the public harness.
 
 **100/100 seeded crossings** · **3/3 city missions** · **11/11 manual transfers** · **10/11 complete handover exercises**
 
@@ -24,8 +41,6 @@ A moving obstacle can hit a stationary drone. This ROS 2 supervisor checks propo
 The smallest origin gap exceeded the 1.2 m crossing gate by **0.323 m**. Of 100 matched inputs, 55 had larger gaps and 45 had smaller gaps than before. All 11 manual transfers met the five-second deadline with at least **3.246 s** remaining. One exercise missed the post-recovery observation requirement.
 
 Open `docs/phase9/index.html` in the extracted ZIP for the illustrated review. Phase 9 summarizes archived results only. No new trials or software tests were run for this edition.
-
-**[Download the competition ZIP](Drawerrr-2026.zip)** · [SHA-256 checksum](Drawerrr-2026.zip.sha256)
 
 **Explore all 100 crossings offline.** Extract the ZIP and open `docs/index.html` in a browser. Filter by geometry, sort by clearance or scrub a flight. Start with **054** and **097**, then inspect **031**, the closest final pass. [Evidence guide](docs/phase8/README.md) · [Film transcript](docs/phase8/Film.txt)
 

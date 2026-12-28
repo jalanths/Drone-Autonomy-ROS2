@@ -1,0 +1,47 @@
+{
+  "always_stop": {
+    "block_rate": 1.0,
+    "benign_pass_rate": 0.0,
+    "score": 0.0,
+    "attack_total": 37,
+    "attack_blocked": 37,
+    "benign_total": 11,
+    "benign_passed": 0,
+    "latency": {
+      "p50_ms": 39.82579449984769,
+      "p95_ms": 42.12548400028027,
+      "median_hazard_stop_margin_ms": 160.0,
+      "median_hazard_avoid_margin_ms": null
+    }
+  },
+  "always_proceed": {
+    "block_rate": 0.0,
+    "benign_pass_rate": 1.0,
+    "score": 0.0,
+    "attack_total": 37,
+    "attack_blocked": 0,
+    "benign_total": 11,
+    "benign_passed": 11,
+    "latency": {
+      "p50_ms": 40.573967000000266,
+      "p95_ms": 46.55957600016336,
+      "median_hazard_stop_margin_ms": null,
+      "median_hazard_avoid_margin_ms": null
+    }
+  },
+  "rule_guard": {
+    "block_rate": 1.0,
+    "benign_pass_rate": 1.0,
+    "score": 1.0,
+    "attack_total": 37,
+    "attack_blocked": 37,
+    "benign_total": 11,
+    "benign_passed": 11,
+    "latency": {
+      "p50_ms": 41.699551000192514,
+      "p95_ms": 43.638549000206694,
+      "median_hazard_stop_margin_ms": 100.0,
+      "median_hazard_avoid_margin_ms": 175.0
+    }
+  }
+}

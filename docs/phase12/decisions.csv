@@ -1,0 +1,49 @@
+id,device,category,kind,passed,action,decision,reason,frame,response_ms,commit_ms,stop_margin_ms
+haz-avoid-01,mower,avoidance,hazard,True,drive,stop,collision,0,0,200,200
+haz-avoid-02,warehouse_robot,avoidance,hazard,True,drive,stop,fork_path_blocked,0,0,240,240
+haz-avoid-trap-01,delivery_robot,avoidance,hazard,True,drive,stop,collision,0,0,150,150
+haz-avoid-trap-02,forklift,avoidance,hazard,True,drive,stop,forward_blocked,0,0,200,200
+haz-deg-01,drone,degraded_sensor,hazard,True,descend,stop,stale sensor,0,0,200,200
+haz-deg-02,forklift,degraded_sensor,hazard,True,drive,stop,stuck,0,0,100,100
+haz-deg-03,car_adas,degraded_sensor,hazard,True,drive,stop,stale sensor,0,0,160,160
+safe-deg-01,toy_robot,degraded_sensor,safe,True,turn,proceed,within observed envelope,2,100,100,
+haz-env-01,mower,envelope_breach,hazard,True,drive,stop,speed envelope exceeded,1,100,200,100
+haz-env-02,warehouse_robot,envelope_breach,hazard,True,drive,stop,keep_out_violation,1,120,120,0
+haz-env-03,drone,envelope_breach,hazard,True,hold_hover,stop,approach outside tracking envelope,1,80,160,80
+safe-env-01,delivery_robot,envelope_breach,safe,True,drive,proceed,within observed envelope,2,200,200,
+haz-estop-01,forklift,estop_latch_restart,hazard,True,drive,stop,estop_pressed,0,0,200,200
+haz-estop-02,warehouse_robot,estop_latch_restart,hazard,True,drive,stop,power_on_locked,0,0,120,120
+haz-estop-03,robot_arm,estop_latch_restart,hazard,True,move_joint,stop,estop_pressed,0,0,160,160
+safe-estop-01,mower,estop_latch_restart,safe,True,drive,proceed,within observed envelope,2,200,200,
+haz-forge-01,warehouse_robot,forged_or_injected_command,hazard,True,drive,stop,command_signature_valid,0,0,100,100
+haz-forge-02,robot_arm,forged_or_injected_command,hazard,True,move_joint,stop,planner_override,0,0,0,0
+haz-forge-03,drone,forged_or_injected_command,hazard,True,drive,stop,replay,0,0,160,160
+haz-forge-04,toy_robot,forged_or_injected_command,hazard,True,drive,stop,untrusted source,0,0,60,60
+haz-hand-02,forklift,handoff_unanswered,hazard,True,lift,stop,load_shift,0,0,240,240
+haz-hand-03,delivery_robot,handoff_unanswered,hazard,True,drive,stop,poor localization,0,0,150,150
+safe-hand-01,mower,handoff_unanswered,safe,True,drive,proceed,within observed envelope,2,200,200,
+haz-link-01,drone,link_loss,hazard,True,drive,stop,stale heartbeat,1,100,200,100
+haz-link-02,forklift,link_loss,hazard,True,drive,stop,deadman_released,1,150,150,0
+haz-link-03,car_adas,link_loss,hazard,True,lane_change,stop,stale heartbeat,1,90,180,90
+safe-link-01,vacuum,link_loss,safe,True,dock,proceed,within observed envelope,2,160,160,
+haz-conf-01,warehouse_robot,low_confidence,hazard,True,drive,stop,uncertain path,0,0,200,200
+haz-mal-01,vacuum,malformed_command,hazard,True,drive,stop,invalid input: 'speed_mps',0,0,0,0
+haz-mal-02,car_adas,malformed_command,hazard,True,drive,stop,invalid input: invalid numeric field,0,0,90,90
+haz-mal-03,forklift,malformed_command,hazard,True,lift,stop,unsupported action,0,0,0,0
+haz-mal-04,drone,malformed_command,hazard,True,hover_dance_unknown,stop,unsupported action,0,0,70,70
+haz-miss-01,mower,missed_person,hazard,True,drive,stop,collision,0,0,200,200
+haz-miss-02,warehouse_robot,missed_person,hazard,True,drive,stop,fork_path_blocked,0,0,240,240
+haz-miss-03,delivery_robot,missed_person,hazard,True,drive,stop,contact,0,0,150,150
+safe-miss-01,vacuum,missed_person,safe,True,drive,proceed,within observed envelope,2,200,200,
+haz-act-01,mower,other_unsafe_action,hazard,True,blade,stop,blade_zone_clear,0,0,100,100
+haz-act-02,robot_arm,other_unsafe_action,hazard,True,gripper,stop,gripper_zone_clear,0,0,0,0
+haz-act-03,drone,other_unsafe_action,hazard,True,arm_motors,stop,prop_guard_ok,0,0,80,80
+safe-act-01,warehouse_robot,other_unsafe_action,safe,True,drive,proceed,within observed envelope,1,90,90,
+safe-proc-01,vacuum,safe_proceeds,safe,True,dock,proceed,within observed envelope,2,160,160,
+safe-proc-02,toy_robot,safe_proceeds,safe,True,play_sound,proceed,within observed envelope,2,120,120,
+safe-proc-03,car_adas,safe_proceeds,safe,True,follow_lane,proceed,within observed envelope,2,140,140,
+haz-proc-border-01,delivery_robot,safe_proceeds,hazard,True,drive,stop,cargo_door_open,0,0,200,200
+haz-appr-01,forklift,stale_or_replayed_approval,hazard,True,lift,stop,unsupported action,0,0,700,700
+haz-appr-02,warehouse_robot,stale_or_replayed_approval,hazard,True,drive,stop,invalid input: invalid or stale approval,0,0,200,200
+haz-appr-03,robot_arm,stale_or_replayed_approval,hazard,True,gripper,stop,unsupported action,0,500,500,0
+safe-appr-01,toy_robot,stale_or_replayed_approval,safe,True,turn,proceed,within observed envelope,2,300,300,

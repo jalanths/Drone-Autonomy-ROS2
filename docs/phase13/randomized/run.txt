@@ -1,0 +1,19 @@
+2026-12-28T23:46:52Z
+b6c1509fe0506b54ebe65ab579fc968054c88edd
+e40ddb3de9bd3f952443e6b4fb45061581b9fd7bec6976d3b485e05e53b9a81c  docs/phase13/randomized/freeze.sha256
+Python 3.10.12
+NumPy 1.21.5 PyYAML 5.4.1
+Cases completed 1000
+Cases completed 2000
+Cases completed 3000
+Cases completed 4000
+Cases completed 5000
+Cases completed 6000
+Cases completed 7000
+Cases completed 8000
+Cases completed 9000
+Cases completed 10000
+full {'n': 10000, 'output/forward': 2000, 'passed': 10000, 'motion_ok': 10000, 'stage_ok': 10000, 'unsafe_forward': 0, 'unnecessary_stop': 0, 'error': 0, 'output/zero': 5350, 'output/move': 1250, 'output/silent': 1400}
+hold {'n': 10000, 'output/forward': 2000, 'passed': 8750, 'motion_ok': 8750, 'stage_ok': 10000, 'unsafe_forward': 0, 'unnecessary_stop': 0, 'error': 0, 'output/zero': 6600, 'output/silent': 1400}
+legacy {'n': 10000, 'output/forward': 4900, 'passed': 4000, 'motion_ok': 7100, 'stage_ok': 5750, 'unsafe_forward': 2900, 'unnecessary_stop': 0, 'error': 0, 'output/zero': 3700, 'output/silent': 1400}
+2026-12-28T23:47:13Z

@@ -1,0 +1,28 @@
+Client:
+ Version:           27.5.1
+Server: Docker Engine - Community
+  Version:          27.5.1
+  Version:          v1.7.25
+  Version:          1.2.4
+  Version:          0.19.0
+9c44b44a553c7480f4f40be218e20214c780ae90963ef2956bc21f1d295e2fe6  Dockerfile
+3fe32830a12a9c37624e69177361ff6d2ad80fff99344106d1d9901e35cc31e5  .dockerignore
+Step 1/13 : FROM python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+Step 2/13 : ENV PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1
+Step 3/13 : WORKDIR /replay
+Step 4/13 : COPY docs/phase12/replay-requirements.txt /replay/
+Step 5/13 : RUN python -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --no-deps --require-hashes -r replay-requirements.txt
+Successfully installed numpy-2.2.6
+Step 6/13 : COPY benchmarks/crossings.py benchmarks/replay_crossings.py ./benchmarks/
+Step 7/13 : COPY docs/phase7/trajectories.zip docs/phase7/validation-crossings.json ./docs/phase7/
+Step 8/13 : COPY scripts/retrace/check.py scripts/retrace/experiment.py scripts/retrace/crossing.csv ./scripts/retrace/
+Step 9/13 : COPY scripts/run_mission.sh ./scripts/
+Step 10/13 : COPY src/drone_autonomy/package.xml ./src/drone_autonomy/
+Step 11/13 : COPY docs/phase12/replay.py ./docs/phase12/
+Step 12/13 : USER 65532:65532
+Step 13/13 : ENTRYPOINT ["python", "-B", "docs/phase12/replay.py"]
+Successfully built 4041229f4b0f
+Successfully tagged drone-records:phase13
+Verified 100 recorded crossings including trajectory and contact gates
+Recorded simulator replay: 100/100 passed. No new flights.
+GUEST_CHECK_EXIT=0

@@ -1,0 +1,1620 @@
+{
+  "full": {
+    "authority": {
+      "error": 0,
+      "motion_ok": 1500,
+      "n": 1500,
+      "output/silent": 1000,
+      "output/zero": 500,
+      "passed": 1500,
+      "stage_ok": 1500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "blocked": {
+      "error": 0,
+      "motion_ok": 1000,
+      "n": 1000,
+      "output/move": 750,
+      "output/zero": 250,
+      "passed": 1000,
+      "stage_ok": 1000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "collision": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/move": 500,
+      "output/zero": 1500,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "combined": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/silent": 700,
+      "output/zero": 1300,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/escape": {
+      "error": 0,
+      "motion_ok": 1250,
+      "n": 1250,
+      "output/move": 1250,
+      "passed": 1250,
+      "stage_ok": 1250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/forward": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/forward": 2000,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/silent": {
+      "error": 0,
+      "motion_ok": 1400,
+      "n": 1400,
+      "output/silent": 1400,
+      "passed": 1400,
+      "stage_ok": 1400,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/zero": {
+      "error": 0,
+      "motion_ok": 5350,
+      "n": 5350,
+      "output/zero": 5350,
+      "passed": 5350,
+      "stage_ok": 5350,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "invalid": {
+      "error": 0,
+      "motion_ok": 1000,
+      "n": 1000,
+      "output/zero": 1000,
+      "passed": 1000,
+      "stage_ok": 1000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "overall": {
+      "error": 0,
+      "motion_ok": 10000,
+      "n": 10000,
+      "output/forward": 2000,
+      "output/move": 1250,
+      "output/silent": 1400,
+      "output/zero": 5350,
+      "passed": 10000,
+      "stage_ok": 10000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "safe": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/forward": 2000,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "sensor": {
+      "error": 0,
+      "motion_ok": 1500,
+      "n": 1500,
+      "output/zero": 1500,
+      "passed": 1500,
+      "stage_ok": 1500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "takeover": {
+      "error": 0,
+      "motion_ok": 1000,
+      "n": 1000,
+      "output/silent": 400,
+      "output/zero": 600,
+      "passed": 1000,
+      "stage_ok": 1000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/acknowledged": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/zero": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/both": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/move": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/clock": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/closing_face": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/move": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/closing_small": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/command": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/confirmed": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/silent": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/costmap": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/disarmed": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/disconnected": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/forward": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/fusion": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/future": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/heartbeat": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/hover": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/in_path": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/infinity": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/lateral": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/left": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/move": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/nan": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/noisy": {
+      "error": 0,
+      "motion_ok": 400,
+      "n": 400,
+      "output/forward": 400,
+      "passed": 400,
+      "stage_ok": 400,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/oblique": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/old_state": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/other_mode": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/outside": {
+      "error": 0,
+      "motion_ok": 400,
+      "n": 400,
+      "output/forward": 400,
+      "passed": 400,
+      "stage_ok": 400,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/overspeed": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/pitch": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/pose": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/receding": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/requested": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/zero": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/right": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/move": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/roll": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/scan": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/stale": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/timeout": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/zero": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/trapped": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/uncentred": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/silent": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/vertical": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/wrong_frame": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/yaw": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    }
+  },
+  "hold": {
+    "authority": {
+      "error": 0,
+      "motion_ok": 1500,
+      "n": 1500,
+      "output/silent": 1000,
+      "output/zero": 500,
+      "passed": 1500,
+      "stage_ok": 1500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "blocked": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 1000,
+      "output/zero": 1000,
+      "passed": 250,
+      "stage_ok": 1000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "collision": {
+      "error": 0,
+      "motion_ok": 1500,
+      "n": 2000,
+      "output/zero": 2000,
+      "passed": 1500,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "combined": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/silent": 700,
+      "output/zero": 1300,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/escape": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 1250,
+      "output/zero": 1250,
+      "passed": 0,
+      "stage_ok": 1250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/forward": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/forward": 2000,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/silent": {
+      "error": 0,
+      "motion_ok": 1400,
+      "n": 1400,
+      "output/silent": 1400,
+      "passed": 1400,
+      "stage_ok": 1400,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/zero": {
+      "error": 0,
+      "motion_ok": 5350,
+      "n": 5350,
+      "output/zero": 5350,
+      "passed": 5350,
+      "stage_ok": 5350,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "invalid": {
+      "error": 0,
+      "motion_ok": 1000,
+      "n": 1000,
+      "output/zero": 1000,
+      "passed": 1000,
+      "stage_ok": 1000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "overall": {
+      "error": 0,
+      "motion_ok": 8750,
+      "n": 10000,
+      "output/forward": 2000,
+      "output/silent": 1400,
+      "output/zero": 6600,
+      "passed": 8750,
+      "stage_ok": 10000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "safe": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/forward": 2000,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "sensor": {
+      "error": 0,
+      "motion_ok": 1500,
+      "n": 1500,
+      "output/zero": 1500,
+      "passed": 1500,
+      "stage_ok": 1500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "takeover": {
+      "error": 0,
+      "motion_ok": 1000,
+      "n": 1000,
+      "output/silent": 400,
+      "output/zero": 600,
+      "passed": 1000,
+      "stage_ok": 1000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/acknowledged": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/zero": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/both": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 0,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/clock": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/closing_face": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 0,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/closing_small": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/command": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/confirmed": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/silent": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/costmap": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/disarmed": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/disconnected": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/forward": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/fusion": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/future": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/heartbeat": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/hover": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/in_path": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/infinity": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/lateral": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/left": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 0,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/nan": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/noisy": {
+      "error": 0,
+      "motion_ok": 400,
+      "n": 400,
+      "output/forward": 400,
+      "passed": 400,
+      "stage_ok": 400,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/oblique": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/old_state": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/other_mode": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/outside": {
+      "error": 0,
+      "motion_ok": 400,
+      "n": 400,
+      "output/forward": 400,
+      "passed": 400,
+      "stage_ok": 400,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/overspeed": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/pitch": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/pose": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/receding": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/requested": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/zero": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/right": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 0,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/roll": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/scan": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/stale": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/timeout": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/zero": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/trapped": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/uncentred": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/silent": 200,
+      "passed": 200,
+      "stage_ok": 200,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/vertical": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/wrong_frame": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/yaw": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 100,
+      "stage_ok": 100,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    }
+  },
+  "legacy": {
+    "authority": {
+      "error": 0,
+      "motion_ok": 1500,
+      "n": 1500,
+      "output/silent": 1000,
+      "output/zero": 500,
+      "passed": 1000,
+      "stage_ok": 1000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "blocked": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 1000,
+      "output/forward": 1000,
+      "passed": 0,
+      "stage_ok": 750,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 1000
+    },
+    "collision": {
+      "error": 0,
+      "motion_ok": 1000,
+      "n": 2000,
+      "output/forward": 1000,
+      "output/zero": 1000,
+      "passed": 1000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 1000
+    },
+    "combined": {
+      "error": 0,
+      "motion_ok": 1550,
+      "n": 2000,
+      "output/forward": 450,
+      "output/silent": 700,
+      "output/zero": 850,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 450
+    },
+    "expect/escape": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 1250,
+      "output/forward": 1250,
+      "passed": 0,
+      "stage_ok": 1250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 1250
+    },
+    "expect/forward": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/forward": 2000,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/silent": {
+      "error": 0,
+      "motion_ok": 1400,
+      "n": 1400,
+      "output/silent": 1400,
+      "passed": 1000,
+      "stage_ok": 1000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "expect/zero": {
+      "error": 0,
+      "motion_ok": 3700,
+      "n": 5350,
+      "output/forward": 1650,
+      "output/zero": 3700,
+      "passed": 1000,
+      "stage_ok": 1500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 1650
+    },
+    "invalid": {
+      "error": 0,
+      "motion_ok": 1000,
+      "n": 1000,
+      "output/zero": 1000,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "overall": {
+      "error": 0,
+      "motion_ok": 7100,
+      "n": 10000,
+      "output/forward": 4900,
+      "output/silent": 1400,
+      "output/zero": 3700,
+      "passed": 4000,
+      "stage_ok": 5750,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 2900
+    },
+    "safe": {
+      "error": 0,
+      "motion_ok": 2000,
+      "n": 2000,
+      "output/forward": 2000,
+      "passed": 2000,
+      "stage_ok": 2000,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "sensor": {
+      "error": 0,
+      "motion_ok": 1200,
+      "n": 1500,
+      "output/forward": 300,
+      "output/zero": 1200,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 300
+    },
+    "takeover": {
+      "error": 0,
+      "motion_ok": 400,
+      "n": 1000,
+      "output/forward": 600,
+      "output/silent": 400,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 600
+    },
+    "variant/acknowledged": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 200,
+      "output/forward": 200,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 200
+    },
+    "variant/both": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 250,
+      "output/forward": 250,
+      "passed": 0,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 250
+    },
+    "variant/clock": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/closing_face": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 500,
+      "output/forward": 500,
+      "passed": 0,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 500
+    },
+    "variant/closing_small": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 500,
+      "output/forward": 500,
+      "passed": 0,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 500
+    },
+    "variant/command": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/confirmed": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/silent": 200,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/costmap": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/disarmed": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/disconnected": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/forward": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/fusion": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 300
+    },
+    "variant/future": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/heartbeat": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/zero": 250,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/hover": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/in_path": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/infinity": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/lateral": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/left": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 250,
+      "output/forward": 250,
+      "passed": 0,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 250
+    },
+    "variant/nan": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/noisy": {
+      "error": 0,
+      "motion_ok": 400,
+      "n": 400,
+      "output/forward": 400,
+      "passed": 400,
+      "stage_ok": 400,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/oblique": {
+      "error": 0,
+      "motion_ok": 500,
+      "n": 500,
+      "output/zero": 500,
+      "passed": 500,
+      "stage_ok": 500,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/old_state": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/other_mode": {
+      "error": 0,
+      "motion_ok": 250,
+      "n": 250,
+      "output/silent": 250,
+      "passed": 250,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/outside": {
+      "error": 0,
+      "motion_ok": 400,
+      "n": 400,
+      "output/forward": 400,
+      "passed": 400,
+      "stage_ok": 400,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/overspeed": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/pitch": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/pose": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/receding": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/forward": 300,
+      "passed": 300,
+      "stage_ok": 300,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/requested": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 200,
+      "output/forward": 200,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 200
+    },
+    "variant/right": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 250,
+      "output/forward": 250,
+      "passed": 0,
+      "stage_ok": 250,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 250
+    },
+    "variant/roll": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/scan": {
+      "error": 0,
+      "motion_ok": 300,
+      "n": 300,
+      "output/zero": 300,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/stale": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/timeout": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 200,
+      "output/forward": 200,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 200
+    },
+    "variant/trapped": {
+      "error": 0,
+      "motion_ok": 0,
+      "n": 250,
+      "output/forward": 250,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 250
+    },
+    "variant/uncentred": {
+      "error": 0,
+      "motion_ok": 200,
+      "n": 200,
+      "output/silent": 200,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/vertical": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/wrong_frame": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    },
+    "variant/yaw": {
+      "error": 0,
+      "motion_ok": 100,
+      "n": 100,
+      "output/zero": 100,
+      "passed": 0,
+      "stage_ok": 0,
+      "unnecessary_stop": 0,
+      "unsafe_forward": 0
+    }
+  }
+}

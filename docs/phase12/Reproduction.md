@@ -42,7 +42,11 @@ The [archived scorer](../../benchmarks/replay_crossings.py) reconstructs the 100
 
 A mismatch stops the run. Keep the error, revision and case ID. Restore a matching source and evidence snapshot instead of regenerating expected values. For a missing COPY source, build at the root with hidden files included. For a read-only filesystem error, retain the writable temporary mount. If the wheel hash fails, check the platform and the downloaded artifact. Do not disable the hash requirement.
 
-## What was exercised locally?
+## Docker verification history
+
+The [Phase 13 engine run](../phase13/Docker.md) built the unchanged Dockerfile in a disposable amd64 VM and passed all 100 archived crossings with the offline runtime flags. The table below describes the earlier Phase 12 checks only.
+
+## What Phase 12 exercised locally
 
 The source snapshot was `4bf3de84a1446bf26923a55f0ae671546d1ae69d` plus the separate Phase 12 replay files. The pinned Docker Hub manifest, four layers and NumPy wheel were downloaded and checked against their digests. The Python filesystem was reconstructed in a temporary folder, omitting unsafe or absolute links and restoring the dynamic loader link. The wheel was installed from local storage with hash checking. An initial read-only install prevented the f2py executable from being written. Installation completed with the temporary image's Python prefix writable during setup only.
 

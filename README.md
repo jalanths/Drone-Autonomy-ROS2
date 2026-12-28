@@ -3,7 +3,17 @@
 **JALANTH S · Individual entry · PES UNIVERSITY College**  
 Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL · Gazebo Classic 11
 
-## Phase 12 · Jury quick start
+[**▶ Open the live flight replay**](https://jalanths.github.io/Drone-Autonomy-ROS2/#explore) · [Human handover](https://jalanths.github.io/Drone-Autonomy-ROS2/#handover) · [Public benchmark](https://jalanths.github.io/Drone-Autonomy-ROS2/#phase12)
+
+## Phase 13 · Jury quick start
+
+A moving obstacle can strike a hovering quadrotor. Before a proposed command reaches MAVROS, a separate ROS 2 supervisor can substitute a checked escape. When scan data goes stale, it requests a hold and calls the operator. All flight evidence comes from simulation.
+
+**One-minute review.** In the live replay select crossing **031** and drag the time control through the closest approach. In the handover panel select **1.2** to see a timely transfer that failed the recovery observation. For an offline review, extract the ZIP first and open [docs/index.html](docs/index.html) in a browser.
+
+[Phase 13 review](docs/phase13/README.md) · [Intervention costs and authority limits](docs/phase13/Interventions.md) · [Public benchmark protocol](docs/phase12/README.md)
+
+## Phase 12 · Benchmark and reproduction
 
 **The entry is unpacked here.** Start with the [ROS 2 supervisor](src/drone_autonomy/drone_autonomy/safety_supervisor.py), [safety limits](src/drone_autonomy/config/safety.yaml), [unit tests](src/drone_autonomy/test), [public benchmark adapter](benchmarks/drawerrr/adapter.py) or [simulation evidence](docs/phase7/README.md). The ZIP is an optional offline copy of the entry.
 

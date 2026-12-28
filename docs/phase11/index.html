@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room to maneuver · JALANTH S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#102e3b;font:17px/1.55 system-ui}header,section,footer{padding:44px max(5vw,(100vw - 1140px)/2);border-bottom:1px solid #ced9d4}header,footer,#trace{background:#092837;color:#f6f5ee}h1,h2,h3{line-height:1.04;letter-spacing:-.045em}h1{font-size:clamp(46px,6vw,86px);max-width:800px;margin:52px 0 22px}h2{font-size:clamp(33px,4vw,52px)}h3{font-size:24px}p{max-width:78ch}a{color:#086960;text-underline-offset:4px}header a,footer a,#trace a,small{color:#8fe8ce}nav,.row{display:flex;gap:17px;align-items:center;flex-wrap:wrap}nav,small,.tag,output{font:600 14px/1.6 monospace}.row>*{flex:1 1 320px;min-width:0}nav{justify-content:space-between}input{width:100%;accent-color:#db783c}select,button{font:inherit;padding:8px;border:1px solid #728c86;background:white;border-radius:6px;color:#143c48}svg{width:100%;display:block}strong{font-weight:750}.panel{background:white;color:#112e39;border-radius:14px;padding:22px}.big{font-size:46px;letter-spacing:-.05em;font-weight:bold}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px;text-align:left;font-size:15px}th,td{padding:12px;border-bottom:1px solid #bdd0ca;vertical-align:top}th{background:#daeae2}td:first-child{font-weight:bold}details{padding:15px 0;border-bottom:1px solid #c6cfca}summary{cursor:pointer;font-weight:bold}#trace output{display:block;color:#90eed5}button{cursor:pointer}article{padding-block:16px}
+</style>
+<header><nav>JALANTH S / PES UNIVERSITY COLLEGE <a href="Brief.pdf">Jury brief ↓</a><a href="#trace">Incidents</a><a href="#faults">Faults</a><a href="#scope">Deployment</a><a href="../phase10/index.html">90-second film</a></nav>
+<h1>How much room was left?</h1><p>All 100 simulated crossings cleared the 1.2 m moving-box gate. The closest came within 32.3 cm of that threshold. Explore where the margin grew and where it shrank.</p><small>PHASE 11 &nbsp; / &nbsp; ARCHIVED SIMULATION EVIDENCE ONLY</small></header>
+<section id="margin"><span class="tag">01 / MARGIN SENSITIVITY</span><h2>Change the question, keep the flights.</h2>
+<div class="row"><div class="panel"><label>Geometry <select id="group"><option value="">All geometries</option><option>original</option><option>mirror</option><option>blocked</option><option>opposite</option><option>corridor</option></select></label>
+<p><label for="gate">Minimum gap to count</label> <output id="metres"></output></p><input id="gate" type="range" min="120" max="450" value="120"><div id="count" class="big" aria-live="polite"></div>
+<p id="low"></p><button id="reset">Restore 1.20 m</button></div>
+<div><h3>Share at or below each gap</h3><svg id="curve" viewBox="0 0 510 260" role="img" aria-label="Cumulative distribution of observed minimum gaps"></svg>Teal steps show final gaps. Amber marks the selected threshold.</div></div>
+<p>Only 1.20 m was the recorded moving-box criterion. Moving this slider recounts the same observations. It cannot predict a changed controller. The gap runs from the aircraft model origin to the obstacle box, excluding rotor dimensions.</p>
+<div class="scroll"><table><thead><tr><th>Selected cases</th><th>Minimum</th><th>5th percentile</th><th>Median</th><th>95th percentile</th><th>Maximum</th></tr></thead><tbody id="stats"></tbody></table></div>
+<h3>What changed in the matched cases?</h3><p id="change"></p><p>Across all cases, the largest reduction occurred in 047. In the mirror group 19 of 20 gaps shrank. Veto percentages describe status labels paired with outputs. They do not measure false alarms or rejected proposals.</p>
+<a href="distribution.csv">All distributions</a> · <a href="cases.csv">Paired records</a> · <a href="README.md">Methods and uncertainty</a></section>
+<section id="trace"><small>02 / INCIDENT RECONSTRUCTION</small><h2>When hover was unsafe</h2>
+<label>Incident <select id="incident"><option value="031">031 · Closest final pass</option><option value="054">054 · Corridor</option><option value="097">097 · Blocked side</option><option value="human">1.2 · Incomplete recovery</option></select></label>
+<div id="flight"><div class="row"><div><h3 id="pair"></h3><svg viewBox="0 0 510 260" id="path" role="img" aria-label="Recorded gap over time, with selected command time"></svg>
+<label for="time">Fixture time · scrub through recorded outputs</label><input type="range" min="0" max="319" value="22" id="time"><output id="stamp"></output></div>
+<div><output id="numbers"></output><p id="moment"></p><a id="file">Download this trace</a></div></div>
+<p>Teal shows gap sampled at the nearest pose. Amber marks the selected time. The grey line is 1.2 m. Script values follow nominal time. Status and velocity arrived separately. The viewer cannot establish exact proposal matching or detection latency.</p></div>
+<div id="human" hidden><h3>Manual authority arrived. Observation ended early.</h3>
+<p>Seconds after simulated scan loss, from the operator recorder.</p>
+<ol><li>0.1527 · Last nonzero output</li><li>0.2050 · Transfer requested</li><li>0.2059 · First zero setpoint</li><li>0.2587 · Operator key sent</li><li>0.2794 · Armed LOITER observed</li><li>0.2796 · Final zero output</li><li>0.2820 · MANUAL recorded</li></ol>
+<p>Transfer took 0.077 s from request. The post-recovery window was 1.270 s against a requirement above 1.5 s. This exercise remains a failure. The zero command does not timestamp physical stopping.</p><a href="../phase9/CommandTimeline.md">All 11 timelines</a></div>
+<p><a href="../index.html#explore">Spatial replay</a> · <a href="../index.html#handover">Operator records</a></p></section>
+<section id="faults"><span class="tag">03 / EVIDENCE CATALOGUE</span><h2>What was actually exercised?</h2>
+<p>Eight failure topics appear first. Each row identifies its evidence level. Select all records for the wider campaign. No combined pass percentage mixes these methods.</p>
+<label>Show <select id="filter"><option value="faults">Eight fault topics</option><option value="">All evidence</option></select></label> <output id="total"></output>
+<div class="scroll"><table><thead><tr><th>Topic</th><th>Method</th><th>Observation</th><th>Limit</th><th>Source</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p><a href="evidence.json">JSON</a> · <a href="evidence.csv">CSV</a> · <a href="../phase7/candidate.sha256">Campaign manifest</a> · <a href="../phase9/Assurance.md">Assurance argument</a></p></section>
+<section id="scope"><span class="tag">04 / FROM SIMULATION TO A PRODUCT</span>
+<article><h2>A camera drone pauses at a footpath</h2>
+<p><strong>Design study only.</strong> A consumer quadrotor films a cyclist from a stationary position beside a path. A pedestrian steps into its projected space. The pilot is looking at the camera feed. The question is whether the last autonomous setpoint should be sent while the pedestrian approaches. The moving box used in simulation represents an intersecting path. It does not model human anatomy, intent or perception.</p>
+<h2>What the operator would experience</h2>
+<ol>
+<li>The mission requests hover. A healthy supervisor checks relative motion and possible escape routes before sending the next velocity. The nearest recorded example is <a href="trace031.csv">031</a>. A sideways command can introduce a second hazard, so the available side and rear space matter.</li>
+<li>A fence obstructs a route. The supervisor must reject a blocked direction. <a href="trace097.csv">097</a> illustrates a constrained crossing. Neither the fixed barrier nor the tracked object represents real foliage or crowds.</li>
+<li>If the scan stops arriving, predicted clearance loses its basis. While authority remains valid, normal proposals are inhibited and the supervisor can request zero velocity and alert the operator. A zero request leaves a hovering vehicle exposed to a moving person. The <a href="../phase9/CommandTimeline.md">scan outage trials</a> were separate from the crossings. No joint pedestrian-plus-outage trial is claimed.</li>
+<li>The operator acknowledges. An acknowledgment alone does not transfer authority. The tested path also requires receiver readiness and confirmed armed LOITER. Without confirmation the timeout path must remain in control of recovery. The recorded keyboard trial cannot establish radio reliability or operator awareness.</li>
+</ol>
+<h2>Product integration decisions</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Simulation interface</th>
+<th>Product requirement</th>
+<th>Evidence still missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gazebo scan and pose</td>
+<td>Calibrated range and vehicle state with synchronized timestamps</td>
+<td>Blind zones, reflections, weather and moving-person sensing</td>
+</tr>
+<tr>
+<td>ROS supervisor before MAVROS</td>
+<td>A flight interface that can actually intercept autonomous setpoints</td>
+<td>Independent enforcement, authenticated publishers and bypass resistance</td>
+</tr>
+<tr>
+<td>Model origin to obstacle box</td>
+<td>Body and propeller clearance plus position uncertainty</td>
+<td>Measured vehicle envelope, braking response and disturbance effects</td>
+</tr>
+<tr>
+<td>Keyboard and simulated receiver</td>
+<td>Accessible pilot alert and independent takeover channel</td>
+<td>Radio loss, workload, accessibility and response without countdown</td>
+</tr>
+<tr>
+<td>Simulator ground pose</td>
+<td>Independent landing and disarm evidence</td>
+<td>Uneven surfaces, loss of altitude reference and ground contact</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decision for a product team.</strong> The evidence supports studying command arbitration on a controlled simulator. It cannot justify enabling automatic sidesteps around people or treating the simulator threshold as a safe pedestrian distance. No commercial model has been integrated.</p></article><article><h2>Scope of the recorded operation</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Recorded or configured value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vehicle</td>
+<td>ROS 2 Humble, MAVROS, ArduCopter SITL, Gazebo Classic 11</td>
+<td>One simulated multirotor environment</td>
+</tr>
+<tr>
+<td>Crossing inputs</td>
+<td>Original, mirror, blocked, opposite and corridor, 20 each</td>
+<td>Deliberately balanced groups, not field frequencies</td>
+</tr>
+<tr>
+<td>Reference time scale</td>
+<td>0.90119–1.17312 times the reference trace</td>
+<td>Dimensionless time multiplier. Instantaneous velocity varies along the path.</td>
+</tr>
+<tr>
+<td>Lateral offset</td>
+<td>−0.78917 to +0.78924 m</td>
+<td>Planned Gazebo X position. Block centre Z was commanded at 4 m.</td>
+</tr>
+<tr>
+<td>Recorded crossing rules</td>
+<td>Moving box gap ≥1.2 m, barrier gap ≥1 m, altitude 3.5–4 m, no contact</td>
+<td>Selected criteria only. See the full <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/be29b3c61517438188f51841e941ca7c05705e45/scripts/retrace/check.py">checker</a>.</td>
+</tr>
+<tr>
+<td>Proposal limits</td>
+<td>Horizontal 1.0 m/s, vertical 1.5 m/s, yaw 0.4 rad/s, local climb guard 3.9 m</td>
+<td>Configured bounds, distinct from achieved motion</td>
+</tr>
+<tr>
+<td>Receipt deadlines</td>
+<td>Scan 190 ms, heartbeat and command 350 ms, pose and clock 500 ms, costmap 2 s, state 3 s</td>
+<td>Wall-clock configuration. These are not measured stopping times.</td>
+</tr>
+<tr>
+<td>Authority</td>
+<td>Fresh state, connected and armed GUIDED for mission control</td>
+<td>Assumes the supervisor owns the outgoing interface</td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>Five seconds from request, one prepared operator</td>
+<td>One incomplete recovery observation in 11 attempts</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/be29b3c61517438188f51841e941ca7c05705e45/src/drone_autonomy/config/safety.yaml">Configuration</a> · <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/blob/be29b3c61517438188f51841e941ca7c05705e45/scripts/retrace/experiment.py">Fixture</a> · <a href="../phase7/plan.json">Plan</a> · <a href="../phase9/Assurance.md">Authority limits</a></p>
+<p>The gap is the shortest 3D distance from the vehicle model origin to the axis-aligned obstacle box with 1.5 m half-extents. A surface or rotor margin would require vehicle dimensions and orientation. No flight-hour reliability, sensor-fault prevalence, outdoor envelope, independent bypass resistance or physical product performance follows from these records.</p></article></section><footer><nav><a href="Brief.pdf">Executive summary</a><a href="../phase9/index.html">Paired analysis</a><a href="../phase10/index.html">Decision evidence</a><a href="../index.html">Flight explorer</a></nav></footer>
+<script src="records.js"></script><script src="evidence.js"></script><script src="review.js"></script></html>

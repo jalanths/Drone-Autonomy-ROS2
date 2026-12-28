@@ -9,7 +9,15 @@ A moving obstacle can hit a stationary drone. This ROS 2 supervisor checks propo
 
 [**One-page judge brief**](docs/phase8/Brief.pdf) · [**Watch the 108-second film**](docs/phase8/FlightBrief.mp4) · [**Technical report**](docs/phase8/Report.pdf) · [**Inspect handover records**](docs/phase7/handover/README.md)
 
-**[Download the verified competition ZIP](Drawerrr-2026.zip)** · [SHA-256 checksum](Drawerrr-2026.zip.sha256)
+## Phase 9 · How much margin remained?
+
+**[Read the evidence analysis](docs/phase9/README.md)** · [Safety argument and eight failure modes](docs/phase9/Assurance.md) · [Command cessation](docs/phase9/CommandTimeline.md) · [Student engineering and consumer applications](docs/phase9/Student.md)
+
+The smallest origin gap exceeded the 1.2 m crossing gate by **0.323 m**. Of 100 matched inputs, 55 had larger gaps and 45 had smaller gaps than before. All 11 manual transfers met the five-second deadline with at least **3.246 s** remaining. One exercise missed the post-recovery observation requirement.
+
+Open `docs/phase9/index.html` in the extracted ZIP for the illustrated review. Phase 9 summarizes archived results only. No new trials or software tests were run for this edition.
+
+**[Download the competition ZIP](Drawerrr-2026.zip)** · [SHA-256 checksum](Drawerrr-2026.zip.sha256)
 
 **Explore all 100 crossings offline.** Extract the ZIP and open `docs/index.html` in a browser. Filter by geometry, sort by clearance or scrub a flight. Start with **054** and **097**, then inspect **031**, the closest final pass. [Evidence guide](docs/phase8/README.md) · [Film transcript](docs/phase8/Film.txt)
 

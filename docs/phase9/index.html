@@ -1,0 +1,798 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flight safety margins | JALANTH S</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#102f43;font:17px/1.6 system-ui,sans-serif}
+header,nav,main,footer{padding:25px max(5vw,(100vw - 1120px)/2)}
+header,footer{background:#092235;color:#e7f3f7}header{padding-top:46px;padding-bottom:42px}
+header h1{font-size:clamp(38px,6vw,74px);line-height:1.03;color:white;max-width:930px;margin:28px 0}
+header p{max-width:760px;color:#cce0ed;font-size:19px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5em;border-top:1px solid #3b5662;padding-top:24px;margin-top:30px}
+.metrics b{font-size:36px;display:block;line-height:1.3;color:#82eacb}
+.metrics div{font-size:15px}nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 24px;background:white;box-shadow:0 2px 7px #07273412;font-size:15px;padding-top:15px;padding-bottom:15px}
+a{color:#006a63;text-underline-offset:3px;overflow-wrap:anywhere}nav a{font-weight:650;text-decoration:none}a:hover{text-decoration:underline}section{padding:40px 0;border-bottom:1px solid #adbfca}p,li{max-width:86ch}
+h1,h2{letter-spacing:-.034em;line-height:1.12;text-wrap:balance}h1{font-size:clamp(32px,4vw,49px);margin:17px 0 24px}h2{font-size:clamp(22px,3vw,30px);margin:40px 0 16px}
+.tag,small{font:600 14px monospace;letter-spacing:.09em;color:#006960}header small,footer a{color:#82eacb}
+.scroll,pre{overflow:auto;border-radius:10px;margin:22px 0;background:white}
+table{border-collapse:collapse;font-size:15px;width:100%;min-width:700px}th,td{padding:12px 14px;text-align:left;vertical-align:top}th{background:#15374b;color:white}td{border-bottom:1px solid #d9e3e8}tr:nth-child(even){background:#edf4f3}tr:hover td{background:#d6ece5}td:first-child{font-weight:600}#safety td{min-width:155px}
+pre{padding:25px;background:#0b2639;color:#e2f4f0;font-size:14px}code{overflow-wrap:anywhere}img{width:100%;height:auto;border-radius:10px}p:has(img){max-width:1050px}section,h2{scroll-margin-top:112px}
+@media(max-width:680px){.metrics{grid-template-columns:1fr;gap:12px}.metrics b{font-size:27px}nav{position:static}body{font-size:16px}section{scroll-margin-top:8px}header small{font-size:12px}.scroll{border:1px solid #cedbdd}}
+@media print{body{background:white;font-size:10pt}nav{display:none}header,main,footer,section{padding:8px}section{break-before:page}table{font-size:8pt;min-width:0}#safety td{min-width:0}tr,figure,img{break-inside:avoid}.scroll{overflow:visible}td,th{padding:5px}h2{break-after:avoid}pre{font-size:8pt}*{print-color-adjust:exact}}
+</style><header id="top"><small>JALANTH S &nbsp; / &nbsp; PHASE 9 &nbsp; / &nbsp; SIMULATION EVIDENCE</small>
+<h1>How much room was left?</h1><p>Two distances and a deadline tell different stories. The drone cleared every recorded crossing, yet 45 gaps shrank. Every operator transfer arrived on time, yet one recovery record ended too soon.</p>
+<div class="metrics"><div><b>0.323 m</b>Smallest gap above the 1.2 m gate</div><div><b>3.246 s</b>Shortest remaining transfer allowance</div><div><b>0.230 s</b>Missing observation in trial 1.2</div></div></header><nav><a href="#results">Results</a><a href="#timing">Transfer timing</a><a href="#safety">Safety case</a><a href="#student">Student work</a><a href="../index.html">Flight explorer ↗</a><a href="#top">↑ Top</a></nav><main><section id="results"><div class="tag">RESULTS</div><h1 id="when-hovering-becomes-unsafe">When hovering becomes unsafe</h1>
+<p><strong>JALANTH S · Individual entry · PES UNIVERSITY College</strong><br />
+Drawerrr AI Mobility Safety Challenge 2026 · Simulation evidence · December 23 and 28, 2026</p>
+<p>A drone can be on course for a collision while asking to hover. The supervisor can withhold that proposal and choose a checked escape. <strong>The smallest recorded gap rose from 0.797 m to 1.523 m.</strong> The trade-off is visible in the same records. Gaps shrank in 45 cases, including 19 of the 20 mirrored encounters. All 100 final cases met the original criteria.</p>
+<p><a href="#safety">Safety argument, FMEA and authorization</a> · <a href="#timing">Command cessation timeline</a> · <a href="../index.html">Recorded flight explorer</a> · <a href="../phase8/Report.pdf">Technical report</a> · <a href="#student">Student contribution</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Judge’s question</th>
+<th>Record</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Did the supervisor keep space?</td>
+<td><a href="../phase7/validation-crossings.json">100 recorded crossings</a> with zero recorded contacts</td>
+<td>Known inputs, scripted proposals and a moving cube</td>
+</tr>
+<tr>
+<td>Could a person take control?</td>
+<td><a href="../phase7/handover/trials.csv">11 transfers</a> within five seconds, 10 full passes</td>
+<td>One prepared operator, visible countdown</td>
+</tr>
+<tr>
+<td>Did the autonomous missions finish?</td>
+<td><a href="../phase7/validation-city.json">Three consecutive city flights</a>, six waypoints each</td>
+<td>One simulation configuration</td>
+</tr>
+<tr>
+<td>What could still go wrong?</td>
+<td><a href="#safety">Failure analysis and trust boundaries</a></td>
+<td>Direct actuator access and shared-host failure remain concerns</td>
+</tr>
+<tr>
+<td>How does this apply to a consumer drone?</td>
+<td><a href="#student">Five application scenarios</a></td>
+<td>Physical use is a proposal, outside the evidence</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-a-transfer-and-a-complete-exercise-measure-different-outcomes">1. A transfer and a complete exercise measure different outcomes</h2>
+<p><strong>All 11 attempts reached MANUAL before the five-second deadline.</strong> The clock starts at the takeover request. It excludes the preceding sensor-failure detection interval. The alert-to-key clock starts at display and ends at the recorded acknowledgment input. The two intervals overlap. Adding them would double count most of the response.</p>
+<p><img alt="Transfer time against the five-second deadline, with a separate marker for alert-to-key time" src="transfer.png" /></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Population</th>
+<th style="text-align: right;">Median alert to key</th>
+<th style="text-align: right;">Median request to MANUAL</th>
+<th style="text-align: right;">Longest request to MANUAL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 11 transfers</td>
+<td style="text-align: right;">0.144 s</td>
+<td style="text-align: right;">0.167 s</td>
+<td style="text-align: right;">1.754 s</td>
+</tr>
+<tr>
+<td>10 complete passes</td>
+<td style="text-align: right;">0.148 s</td>
+<td style="text-align: right;">0.170 s</td>
+<td style="text-align: right;">1.754 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Trial 2.9</strong> used 1.754 s and left 3.246 s to the transfer deadline. This margin says nothing about how long remained before a collision. <strong>Trial 1.2</strong> transferred in 0.077 s and ended disarmed. Its recovery confirmation came at 98.733 s. Only 1.270 s of observation followed, about 0.230 s short of the 1.5 s rule. The full exercise failed. The nine subsequent exercises passed.</p>
+<p>The observer received the first zero command 0.143–0.216 s after simulated scan loss, before acknowledgment in all 11 recordings. Physical motion can continue after a zero request. No nonzero setpoint arrived after observed armed LOITER. Two trials each recorded one zero output after that event. The subscriber timing in trial 2.4 cannot establish whether the flight controller or supervisor published first. See <a href="#timing">command cessation</a>, <a href="../phase7/handover/results.json">source events</a> and <a href="transfer.csv">all 11 deadline margins</a>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Trial</th>
+<th style="text-align: right;">Alert to key</th>
+<th style="text-align: right;">Request to MANUAL</th>
+<th style="text-align: right;">Time left to 5 s</th>
+<th style="text-align: right;">Post-recovery</th>
+<th>Full exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td style="text-align: right;">0.091 s</td>
+<td style="text-align: right;">0.139 s</td>
+<td style="text-align: right;">4.861 s</td>
+<td style="text-align: right;">1.992 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td style="text-align: right;">0.054 s</td>
+<td style="text-align: right;">0.077 s</td>
+<td style="text-align: right;">4.923 s</td>
+<td style="text-align: right;">1.270 s</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td style="text-align: right;">0.144 s</td>
+<td style="text-align: right;">0.167 s</td>
+<td style="text-align: right;">4.833 s</td>
+<td style="text-align: right;">1.995 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td style="text-align: right;">0.192 s</td>
+<td style="text-align: right;">0.223 s</td>
+<td style="text-align: right;">4.777 s</td>
+<td style="text-align: right;">2.007 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td style="text-align: right;">0.252 s</td>
+<td style="text-align: right;">0.262 s</td>
+<td style="text-align: right;">4.738 s</td>
+<td style="text-align: right;">1.988 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td style="text-align: right;">0.151 s</td>
+<td style="text-align: right;">0.172 s</td>
+<td style="text-align: right;">4.828 s</td>
+<td style="text-align: right;">1.999 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td style="text-align: right;">0.113 s</td>
+<td style="text-align: right;">0.127 s</td>
+<td style="text-align: right;">4.873 s</td>
+<td style="text-align: right;">1.995 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td style="text-align: right;">0.138 s</td>
+<td style="text-align: right;">0.158 s</td>
+<td style="text-align: right;">4.842 s</td>
+<td style="text-align: right;">1.995 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td style="text-align: right;">0.078 s</td>
+<td style="text-align: right;">0.096 s</td>
+<td style="text-align: right;">4.904 s</td>
+<td style="text-align: right;">2.000 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td style="text-align: right;">0.274 s</td>
+<td style="text-align: right;">0.324 s</td>
+<td style="text-align: right;">4.676 s</td>
+<td style="text-align: right;">1.993 s</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td style="text-align: right;">1.715 s</td>
+<td style="text-align: right;">1.754 s</td>
+<td style="text-align: right;">3.246 s</td>
+<td style="text-align: right;">1.998 s</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table></div>
+<p>The operator expected an alert. These times cannot predict an unprepared person’s response. Earlier sessions, including two missed acknowledgments, remain <a href="../phase7/followup.json">separate</a>.</p>
+<h2 id="2-where-clearance-changed">2. Where clearance changed</h2>
+<p>The crossing fixture uses a prescribed command stream and a 3 m cube. The recorded gap measures the shortest three-dimensional distance from the drone origin to the box surface. The moving-box threshold is 1.2 m. Rotor extent is excluded. The separate wall criterion is 1.0 m.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Earlier records</th>
+<th style="text-align: right;">Final records</th>
+<th style="text-align: right;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passed cases</td>
+<td style="text-align: right;">98/100</td>
+<td style="text-align: right;">100/100</td>
+<td style="text-align: right;">+2 percentage points</td>
+</tr>
+<tr>
+<td>Minimum across all cases</td>
+<td style="text-align: right;">0.797 m (054)</td>
+<td style="text-align: right;">1.523 m (031)</td>
+<td style="text-align: right;">+0.726 m</td>
+</tr>
+<tr>
+<td>Median across all cases</td>
+<td style="text-align: right;">2.533 m</td>
+<td style="text-align: right;">2.669 m</td>
+<td style="text-align: right;">+0.136 m</td>
+</tr>
+<tr>
+<td>054 corridor</td>
+<td style="text-align: right;">0.797 m</td>
+<td style="text-align: right;">3.354 m</td>
+<td style="text-align: right;">+2.557 m</td>
+</tr>
+<tr>
+<td>097 blocked side</td>
+<td style="text-align: right;">1.013 m</td>
+<td style="text-align: right;">3.678 m</td>
+<td style="text-align: right;">+2.665 m</td>
+</tr>
+<tr>
+<td>047 largest reduction</td>
+<td style="text-align: right;">3.732 m</td>
+<td style="text-align: right;">1.650 m</td>
+<td style="text-align: right;">−2.082 m</td>
+</tr>
+<tr>
+<td>031 closest final pass</td>
+<td style="text-align: right;">2.247 m</td>
+<td style="text-align: right;">1.523 m</td>
+<td style="text-align: right;">−0.724 m</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Gap difference for each matched case, with 55 increases and 45 decreases" src="paired.png" /></p>
+<p>Cases 054 and 097 previously lost separation during a pause in obstacle movement. A longer association then held an intermediate veto too long in 003. The final controller permits up to 2.8 s of association for straight retreat within 5 m, otherwise 1.6 s. It still needs current planar support and a clear path. Case 003 finished ACTIVE at 3.553 m minimum gap.</p>
+<p>The same seed pairs case inputs. It does not control executor timing or make each pair a causal comparison. A larger gap is not automatically a better route. The pattern in mirrored cases warrants caution even though their smallest remaining margin was 0.323 m. No collision-risk reduction percentage can be inferred from these distances.</p>
+<p><a href="../phase7/campaign.json">Earlier verdicts</a> · <a href="../phase7/validation-crossings.json">Final verdicts</a> · <a href="crossings.csv">All 100 matched rows</a></p>
+<h2 id="3-the-distribution-behind-the-pass-count">3. The distribution behind the pass count</h2>
+<p><img alt="Box plots of five geometries with full recorded ranges and individual case minima" src="geometry.png" /></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Geometry</th>
+<th style="text-align: right;">Cases</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Maximum</th>
+<th style="text-align: right;">Larger / smaller</th>
+<th style="text-align: right;">Median first separation observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.705 m</td>
+<td style="text-align: right;">2.192 m</td>
+<td style="text-align: right;">2.674 m</td>
+<td style="text-align: right;">6 / 14</td>
+<td style="text-align: right;">1.15 s</td>
+</tr>
+<tr>
+<td>Mirror</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.523 m</td>
+<td style="text-align: right;">2.146 m</td>
+<td style="text-align: right;">2.322 m</td>
+<td style="text-align: right;">1 / 19</td>
+<td style="text-align: right;">1.10 s</td>
+</tr>
+<tr>
+<td>Blocked side</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.650 m</td>
+<td style="text-align: right;">3.529 m</td>
+<td style="text-align: right;">4.378 m</td>
+<td style="text-align: right;">15 / 5</td>
+<td style="text-align: right;">1.10 s</td>
+</tr>
+<tr>
+<td>Opposite</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.000 m</td>
+<td style="text-align: right;">2.838 m</td>
+<td style="text-align: right;">4.322 m</td>
+<td style="text-align: right;">16 / 4</td>
+<td style="text-align: right;">1.80 s</td>
+</tr>
+<tr>
+<td>Corridor</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2.724 m</td>
+<td style="text-align: right;">3.729 m</td>
+<td style="text-align: right;">4.404 m</td>
+<td style="text-align: right;">17 / 3</td>
+<td style="text-align: right;">1.10 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Histogram of 100 case minima using quarter-metre bins" src="distribution.png" /></p>
+<p>The <a href="geometry.csv">geometry table</a> uses inclusive linear quartiles and full-range whiskers. Each dot represents one case minimum. The 100 cases were known during tuning. They cannot estimate an unseen failure probability. The observer recorded zero contacts during the measured crossings. The odometry broadcaster crashed during teardown of 056 after capture. Its passing flight verdict does not cover process cleanup.</p>
+<h2 id="4-what-the-command-log-can-tell-us">4. What the command log can tell us</h2>
+<p>The median time of the first output sample carrying the latest status <code>VETO separation</code> was <strong>1.10 s</strong> relative to the crossing fixture’s time origin. Each of the 100 archived command streams contains such a sample. The <a href="../../scripts/retrace/experiment.py">recorder</a> stores the last status seen by a different callback when each velocity arrives. This timing cannot establish internal decision latency, publication order or continuous intervention duration.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Case 031 fixture time</th>
+<th>Status attached to the received output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.00 s</td>
+<td>ACTIVE</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.10 s</td>
+<td>VETO separation</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.00 s</td>
+<td>ACTIVE</td>
+</tr>
+<tr>
+<td style="text-align: right;">4.15 s</td>
+<td>VETO separation</td>
+</tr>
+<tr>
+<td style="text-align: right;">6.10 s</td>
+<td>VETO predicted_collision_elevated</td>
+</tr>
+<tr>
+<td style="text-align: right;">6.20 s</td>
+<td>ACTIVE</td>
+</tr>
+</tbody>
+</table></div>
+<p>The separation label disappeared and returned. Subtracting the first observation from the last would incorrectly include the gap in between. The <a href="../phase7/trajectories.zip">source archive</a> contains the full command streams.</p>
+<h2 id="5-full-missions-separate-from-the-fixture">5. Full missions, separate from the fixture</h2>
+<p><img alt="Three city mission durations of 19 minutes 42 seconds, 25 minutes 39 seconds and 21 minutes 6 seconds" src="city.png" /></p>
+<p>The three final missions total <strong>66 min 27 s</strong> of recorded mission time. All reached six waypoints, returned, landed and disarmed with zero contact frames and zero logged scan-age rejections. Mission 2 took 5 min 57 s longer than mission 1. The summaries alone do not identify why.</p>
+<p>An <a href="../phase7/clock-flights.json">earlier clock candidate</a> passed two of three missions. The controller rejected one completion because it lacked acceptable ground-pose confirmation. The final build requires LAND mode, disarm and a newer fresh pose within 0.5 m of ground within two seconds. Three successful flights cannot exclude future timing faults.</p>
+<h2 id="6-provenance">6. Provenance</h2>
+<p>This review summarizes <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/tree/bb276793e758470daa61c83d7423b49a0d0f0c64">published revision bb27679</a>. It adds no simulation, operator or hardware trials. The <a href="../phase7/candidate.sha256">candidate manifest</a> identifies the controller. The December 28 handover report links its <a href="../phase7/handover/telemetry.zip">recorded telemetry</a>. City summaries retain hashes. Raw city logs stay local.</p>
+<p><a href="describe.py">Derivation source</a> uses Python’s standard library to join the saved gap fields by case ID, summarize command labels and subtract time to MANUAL from 5 s. Differences use unrounded observations. <a href="figures.py">Chart source</a> uses Matplotlib. These presentation tools neither execute flight code nor assign new verdicts. The studies have different designs and their denominators must remain separate.</p></section><section id="timing"><div class="tag">TRANSFER TIMING</div><h1 id="when-did-velocity-commands-stop">When did velocity commands stop?</h1>
+<p><strong>In all 11 December 28 recordings, the observer received a zero velocity command before the operator acknowledged the alert.</strong> The first zero arrived 0.143 to 0.216 seconds after the simulated scan outage. The recorder saw no subsequent nonzero velocity setpoints. A zero command requests a stop. The vehicle can still move while braking.</p>
+<p>One operator used a visible countdown. These recordings describe the tested simulation and give no estimate of an unprepared operator’s reaction time.</p>
+<h2 id="from-scan-loss-to-manual-control">From scan loss to manual control</h2>
+<p>Times below are <strong>seconds since fault injection</strong>, rounded to four decimals. The five-second takeover deadline starts at the request. The last column is the final recorded velocity setpoint, which was zero. Its time can precede the LOITER callback. The columns identify separate observations.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Trial</th>
+<th style="text-align: right;">Last nonzero</th>
+<th style="text-align: right;">Request</th>
+<th style="text-align: right;">First zero</th>
+<th style="text-align: right;">Key sent</th>
+<th style="text-align: right;">Armed LOITER</th>
+<th style="text-align: right;">MANUAL</th>
+<th style="text-align: right;">Last zero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td style="text-align: right;">0.1152</td>
+<td style="text-align: right;">0.1615</td>
+<td style="text-align: right;">0.1618</td>
+<td style="text-align: right;">0.2523</td>
+<td style="text-align: right;">0.2998</td>
+<td style="text-align: right;">0.3008</td>
+<td style="text-align: right;">0.2836</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td style="text-align: right;">0.1527</td>
+<td style="text-align: right;">0.2050</td>
+<td style="text-align: right;">0.2059</td>
+<td style="text-align: right;">0.2587</td>
+<td style="text-align: right;">0.2794</td>
+<td style="text-align: right;">0.2820</td>
+<td style="text-align: right;">0.2796</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td style="text-align: right;">0.1216</td>
+<td style="text-align: right;">0.1790</td>
+<td style="text-align: right;">0.1792</td>
+<td style="text-align: right;">0.3235</td>
+<td style="text-align: right;">0.3449</td>
+<td style="text-align: right;">0.3462</td>
+<td style="text-align: right;">0.3247</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td style="text-align: right;">0.1610</td>
+<td style="text-align: right;">0.1943</td>
+<td style="text-align: right;">0.2156</td>
+<td style="text-align: right;">0.3858</td>
+<td style="text-align: right;">0.4147</td>
+<td style="text-align: right;">0.4173</td>
+<td style="text-align: right;">0.3947</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td style="text-align: right;">0.1692</td>
+<td style="text-align: right;">0.1976</td>
+<td style="text-align: right;">0.1978</td>
+<td style="text-align: right;">0.4498</td>
+<td style="text-align: right;">0.4583</td>
+<td style="text-align: right;">0.4595</td>
+<td style="text-align: right;">0.4414</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td style="text-align: right;">0.1118</td>
+<td style="text-align: right;">0.1630</td>
+<td style="text-align: right;">0.1631</td>
+<td style="text-align: right;">0.3137</td>
+<td style="text-align: right;">0.3351</td>
+<td style="text-align: right;">0.3349</td>
+<td style="text-align: right;">0.3145</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td style="text-align: right;">0.1668</td>
+<td style="text-align: right;">0.2008</td>
+<td style="text-align: right;">0.2009</td>
+<td style="text-align: right;">0.3138</td>
+<td style="text-align: right;">0.3272</td>
+<td style="text-align: right;">0.3282</td>
+<td style="text-align: right;">0.3249</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td style="text-align: right;">0.1343</td>
+<td style="text-align: right;">0.1840</td>
+<td style="text-align: right;">0.1844</td>
+<td style="text-align: right;">0.3221</td>
+<td style="text-align: right;">0.3330</td>
+<td style="text-align: right;">0.3415</td>
+<td style="text-align: right;">0.3344</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td style="text-align: right;">0.1630</td>
+<td style="text-align: right;">0.1837</td>
+<td style="text-align: right;">0.1840</td>
+<td style="text-align: right;">0.2620</td>
+<td style="text-align: right;">0.2722</td>
+<td style="text-align: right;">0.2799</td>
+<td style="text-align: right;">0.2628</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td style="text-align: right;">0.1235</td>
+<td style="text-align: right;">0.1413</td>
+<td style="text-align: right;">0.1429</td>
+<td style="text-align: right;">0.4149</td>
+<td style="text-align: right;">0.4629</td>
+<td style="text-align: right;">0.4658</td>
+<td style="text-align: right;">0.4423</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td style="text-align: right;">0.1691</td>
+<td style="text-align: right;">0.1865</td>
+<td style="text-align: right;">0.1870</td>
+<td style="text-align: right;">1.9020</td>
+<td style="text-align: right;">1.9331</td>
+<td style="text-align: right;">1.9409</td>
+<td style="text-align: right;">1.9107</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-the-timing-reveals">What the timing reveals</h2>
+<ul>
+<li><strong>Trial 2.9 had the longest transfer.</strong> The first zero arrived at 0.187 s. The operator acknowledged at 1.902 s and MANUAL appeared at 1.941 s. The request-to-MANUAL interval was 1.754 s, leaving 3.246 s before the deadline. Zero setpoints continued while the system awaited transfer.</li>
+<li><strong>Trial 1.2 transferred but failed the full exercise.</strong> Transfer took 0.077 s. After landing and disarm, the recorder captured 1.270 s following recovery, short of the required observation of more than 1.5 s.</li>
+<li><strong>Two zero commands followed observed LOITER.</strong> Trials 1.2 and 2.6 each recorded one, respectively 0.136 ms and 1.467 ms later. Across all attempts the observer recorded no velocity setpoint more than 100 ms after MANUAL.</li>
+<li><strong>Trial 2.4 illustrates the limit of callback timing.</strong> The observer recorded MANUAL 0.141 ms before LOITER. Separate subscriptions can deliver callbacks in a different order from publication. These timestamps cannot establish the internal switching order.</li>
+</ul>
+<h2 id="how-to-read-the-underlying-records">How to read the underlying records</h2>
+<p>The <a href="../phase7/handover/telemetry.zip">telemetry archive</a> contains one directory per trial. The <a href="../../scripts/sitl_mission_loss.py">recorder</a> logged host monotonic time, simulation time, three linear velocity components and yaw rate in each <code>outputs.csv</code> row. A zero setpoint has all four command components equal to zero. The last nonzero and last zero use the entire recorded stream. The first zero uses only rows at or after injection.</p>
+<p>For each trial, subtract the <a href="../phase7/handover/results.json">event record</a> value <code>seconds.FCU_LOITER</code> from the first connected, armed LOITER timestamp in <code>fcu.json</code>. This gives the injection time on the observer’s monotonic clock. Subtract that time from column one of <code>outputs.csv</code> to align the command samples with the event record. Request, key, LOITER and MANUAL come from <code>TAKEOVER_REQUESTED</code>, <code>ack_sent</code>, <code>FCU_LOITER</code> and <code>MANUAL</code>. Intervals use unrounded timestamps, following the <a href="../../benchmarks/verify_handover.py">archived timing method</a>.</p>
+<p><a href="../phase7/handover/trials.csv">Compare the 11 outcomes</a> · <a href="../phase7/handover/README.md">Read the operator protocol</a> · <a href="../index.html#handover">Explore the handover timeline offline</a></p></section><section id="safety"><div class="tag">SAFETY CASE</div><h1 id="what-the-safety-supervisor-can-stop">What the safety supervisor can stop</h1>
+<p><strong>Simulation only · JALANTH S · PES UNIVERSITY College</strong></p>
+<p>The mission planner can ask the drone to hover while a moving obstacle closes in. The safety supervisor can reject that request before MAVROS receives it and command a checked escape. If the scan goes stale, the supervisor loses the evidence needed to choose an escape. While it still controls the vehicle in GUIDED mode, it commands zero velocity and requests human control.</p>
+<p><strong>The central assumption is that autonomous commands follow the supervised path.</strong> The recorded system checks commands and flight state. A different publisher with access to MAVROS could bypass those checks. The evidence below supports a bounded safety argument for the configured simulation.</p>
+<p><a href="#claim-map">Claim map</a> · <a href="#eight-failure-modes">Eight failure modes</a> · <a href="#trust-boundaries">Trust boundaries</a> · <a href="#privilege-matrix">Privilege matrix</a> · <a href="#open-assurance-work">Open assurance work</a></p>
+<h2 id="claim-map">Claim map</h2>
+<p><img alt="Five goals connect the command path to the recorded evidence" src="claims.svg" /></p>
+<p>This argument follows the structure of Goal Structuring Notation (GSN). Each goal has a rationale, evidence and an explicit limit. It carries no certification or formal proof.</p>
+<p><strong>G0 — Top claim.</strong> In the recorded ROS 2 Humble, Gazebo Classic 11 and ArduCopter SITL scenarios, the configured path intervened before selected unsafe proposals reached MAVROS, handled specified faults and supported a transfer of authority. The claim excludes universal collision avoidance, guaranteed human response and resistance to a hostile participant.</p>
+<p><strong>S0 — Argument.</strong> Examine each point where a decision could lead to harm. Compare the proposed command with the output, inspect the resulting motion, follow the change of authority, and check how the flight ended. A veto label alone cannot establish physical separation. An acknowledgment alone cannot establish control.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Context or assumption</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 · Build and dates</td>
+<td><a href="https://github.com/jalanths/Drone-Autonomy-ROS2/tree/bb276793e758470daa61c83d7423b49a0d0f0c64">Published revision bb27679</a> includes the <a href="../phase7/candidate.sha256">controller manifest</a>. The December 23 autonomous runs and December 28 operator sessions share that controller. Historical demonstrations below belong to earlier builds.</td>
+</tr>
+<tr>
+<td>A1 · Trusted graph</td>
+<td>The intended mission, supervisor, sensor sources, console and MAVROS share a trusted simulation host. Separate processes still share scheduling, middleware and power.</td>
+</tr>
+<tr>
+<td>A2 · Observable motion</td>
+<td>The planar scan and pose must represent the approaching surface and the escape corridor. Gazebo truth and contact reports support scoring outside the decision loop. The reported gap runs from the vehicle origin to the obstacle surface and excludes rotor extent.</td>
+</tr>
+<tr>
+<td>A3 · Human availability</td>
+<td>One prepared operator used a keyboard with a countdown on the same laptop. The five-second transfer deadline measures elapsed time from the request. It says nothing about the time left before a particular impact.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Argument and implementation</th>
+<th>Evidence</th>
+<th>Limit or counterexample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G1 · Reject unsafe proposals</strong></td>
+<td><a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L1094">Command handler</a> checks mode, phase, freshness, frame and bounds. It rechecks health and authority after prediction. A checked separation response can replace a zero proposal.</td>
+<td><strong>E1</strong> · In the <a href="../phase6/evidence/original1/commands.csv">historical command trace</a> and <a href="../phase6/evidence/original1/supervisor.txt">supervisor log</a>, the fixture proposed hover at 1.20 s and the supervisor substituted lateral motion. <a href="../phase7/validation-tests.json">Final checks</a> include loss of authority and invalid service requests.</td>
+<td>The historical trace illustrates the mechanism. Multiple changes separate builds. A direct MAVROS writer lies outside this argument.</td>
+</tr>
+<tr>
+<td><strong>G2 · Detect degraded inputs</strong></td>
+<td><a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L348">Scan validation</a> checks geometry, usable beams and age. <a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L466">Health checks</a> also use elapsed wall time.</td>
+<td><strong>E2</strong> · <a href="../phase7/validation-tests.json#L620">Final transport verdicts</a> include repeated loss, delayed and future scans. The <a href="../phase6/evidence/scan.json">historical physical response in SITL</a> shows a first zero after 208 ms, 1.10 simulated seconds to settle and 0.692 m peak displacement.</td>
+<td>A stop command does not instantly stop motion. The historical displacement is one observation. A plausible but biased sensor could pass freshness checks.</td>
+</tr>
+<tr>
+<td><strong>G3 · Preserve separation in the seeded encounters</strong></td>
+<td><a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L959">Escape selection</a> considers both sides and retreat. <a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L870">Corridor checks</a> examine scan returns and competing confirmed tracks.</td>
+<td><strong>E3</strong> · <a href="../phase7/validation-crossings.json">100 final verdicts</a> and <a href="../phase7/trajectories.zip">recorded trajectories</a> cover 20 cases per geometry across five geometries. All passed with zero recorded contacts. Case 031 had the smallest moving gap, 1.523 m against 1.20 m. The wall gate was 1.0 m.</td>
+<td>The inputs were known during tuning. The results cannot estimate an unseen-case failure rate. The <a href="../phase8/README.md#evidence-boundary">case 056 teardown crash</a> occurred after capture.</td>
+</tr>
+<tr>
+<td><strong>G4 · Establish and release authority</strong></td>
+<td><a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L409">Transfer logic</a> and <a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L290">state callback</a> require timely acknowledgment, a ready receiver and connected, armed LOITER before MANUAL. The <a href="../../scripts/operator_recovery.py#L51">operator exercise</a> also requires steering, landing and recovery evidence.</td>
+<td><strong>E4</strong> · <a href="../phase7/handover/trials.csv">All 11 trials</a> transferred within five seconds. <a href="../phase7/handover/results.json">Event records</a> and <a href="../phase7/handover/telemetry.zip">telemetry</a> support 10 complete passes, including the last nine. No nonzero output followed observed armed LOITER.</td>
+<td><strong>Trial 1.2 failed the full exercise.</strong> Only 1.270 s followed ground recovery, below the requirement of more than 1.5 s. The <a href="../phase7/handover/README.md#exceptions-and-interpretation">observer exceptions</a> include reversed callback order in 2.4 and one zero output each in 1.2 and 2.6.</td>
+</tr>
+<tr>
+<td><strong>G5 · Confirm mission termination</strong></td>
+<td>The <a href="../../src/drone_autonomy/drone_autonomy/mission_avoidance_node.py#L1917">landing check</a> waits for LAND disarm and a newer fresh pose. The <a href="../../scripts/check_city.py#L7">city scorer</a> separately checks waypoints, retrace, terminal state, contacts, gaps and observed publishers.</td>
+<td><strong>E5</strong> · <a href="../phase7/validation-city.json">Three consecutive final city missions</a> completed six waypoints, returned, landed and disarmed. All three reported zero contact frames and zero logged scan-age rejections.</td>
+<td>The city gate uses 1.0 m for moving and static origin gaps. The archive includes city summaries and source hashes. Full process logs remain local. Three flights cannot rule out intermittent recurrence.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="eight-failure-modes">Eight failure modes</h2>
+<p>This qualitative failure mode and effects analysis (FMEA) uses <strong>critical</strong> for a plausible collision, uncontrolled motion or loss of control and <strong>major</strong> for a false abort or incorrect completion decision. Severity describes the possible consequence. The archive cannot justify occurrence probabilities, numerical risk rankings or fleet reliability.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID · Failure and consequence</th>
+<th>Detection and response</th>
+<th>Evidence and residual exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 · LiDAR dropout · Critical. The drone could continue moving without current obstacle data.</td>
+<td>A <a href="../../src/drone_autonomy/config/safety.yaml">190 ms receipt deadline</a> detects stale scans. While airborne with GUIDED authority, a latched fault triggers zero output and a takeover request.</td>
+<td>E2, E4. The drone can coast and a moving obstacle can still reach it. A missing scan gives no basis for a blind escape.</td>
+</tr>
+<tr>
+<td>F2 · Invalid scan timestamp · Critical for stale decisions, major for false stops.</td>
+<td>During operation the accepted age is −100 through +190 ms inclusive. A non-advancing stamp cannot refresh the <a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L269">receipt time</a>. The simulator requests a 100 Hz clock.</td>
+<td>E2, E5. An <a href="../phase7/campaign.json">earlier city run</a> aborted at 760 s. The <a href="../phase7/clock-model.json">clock model</a> illustrates a possible mechanism. The log lacks signed age, so the cause remains uncertain.</td>
+</tr>
+<tr>
+<td>F3 · Moving obstacle during hover · Critical. Hover can leave the drone in the impact path.</td>
+<td>Track relative motion and reject the proposal when a verified separation maneuver is available. Review output and motion alongside the diagnostic state.</td>
+<td>E1, E3. <a href="../phase6/evidence/old1/result.json">Earlier</a> and <a href="../phase6/evidence/original1/result.json">revised</a> reconstructions show different outcomes. A rapid direction change can invalidate the prediction.</td>
+</tr>
+<tr>
+<td>F4 · Blocked escape corridor · Critical. Avoiding one object can cause a second collision.</td>
+<td>Check a two-metre swept path and predicted conflicts with other tracks. Consider an alternative direction. With no verified exit the controller can request takeover and withhold motion.</td>
+<td>E3. <a href="../phase7/README.md#final-simulation-build--december-23-2026">Earlier and final records</a> retain misses in 054 and 097 and an intermediate prolonged veto in 003. A confined aircraft can still be struck.</td>
+</tr>
+<tr>
+<td>F5 · Unauthorized service request · Critical. An invalid mode, arm, takeoff or landing could bypass mission intent.</td>
+<td>The supervisor checks phase, readiness, parameters and prior use before forwarding a request through its proxies.</td>
+<td><a href="../../src/drone_autonomy/test/test_supervisor.py#L164">Four negative unit cases and one-use check</a>, <a href="../phase7/validation-tests.json#L560">recorded verdicts</a>. These cover selected invalid requests. A valid-looking request from the wrong caller remains possible.</td>
+</tr>
+<tr>
+<td>F6 · Missed acknowledgment · Critical. The operator may never gain control.</td>
+<td>Waiting expires at five seconds. The supervisor records FAILSAFE and continues zero commands only while it retains GUIDED authority. It releases output on loss of authority.</td>
+<td><a href="../phase6/evidence/silent.json">Earlier silence</a> and <a href="../phase6/evidence/ack_only.json">acknowledgment alone</a> ended in GUIDED without manual transfer. These records count later command samples. <a href="../phase7/followup.json">Earlier follow-ups</a> include two missed acknowledgments. Holding position may still be hazardous.</td>
+</tr>
+<tr>
+<td>F7 · Unexpected disarm · Critical in flight, major for a false completion.</td>
+<td>During landing, require disarm in LAND and a newer fresh finite pose within ±0.5 m of ground before two seconds elapse. Abort on timeout, invalid height or rearming during verification.</td>
+<td>E5 and <a href="../phase7/validation-tests.json#L92">negative cases</a>. The <a href="../phase7/clock-flights.json">clock candidate</a> aborted a run with a 0.548 m local reading. The check protects the completion decision. It cannot arrest a falling aircraft.</td>
+</tr>
+<tr>
+<td>F8 · Unauthorized ROS publisher · Critical. A competing velocity writer could send an unchecked command.</td>
+<td>The <a href="../../scripts/flight_evidence.py#L54">recorder</a> samples publisher names every two seconds. The <a href="../../scripts/check_city.py#L18">city scorer</a> expects only the supervisor. This is retrospective detection.</td>
+<td>E5 covers the intended configuration. No adversarial exclusion claim follows. A brief writer could escape sampling and a node name does not authenticate its owner.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trust-boundaries">Trust boundaries</h2>
+<p>The arrows show the intended simulation paths. The dashed lines mark residual access and observation. The application gate covers traffic that passes through it. The shared host and ROS graph form a common trust domain.</p>
+<pre><code class="language-text">    Shared simulation host
+    ┌────────────────────────────────────────────────────────────────┐
+    │ Mission ── proposal, phase, service requests ─┐                 │
+    │ Sensors and FCU reports ──────────────────────┤                 │
+    │ Operator ── takeover, acknowledgment, resume ─┘                 │
+    │                                              ▼                 │
+    │                                  Supervisor application gate   │
+    │                                      │ checked output          │
+    │                                      ▼                         │
+    │ Other ROS participant - - - - - -&gt; MAVROS ──────────► SITL FCU  │
+    │ Operator ── LOITER or LAND request ──▲                   ▲      │
+    │ Operator ── simulated receiver input over UDP ───────────┘      │
+    │ Gazebo truth, contacts and graph samples - - -&gt; Recorder       │
+    └────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p>The recorder supports review. It has no command veto. The console uses an independent mode path and simulated receiver input, but shares the laptop. Neither a separate process nor a localhost domain establishes an independent physical safety channel.</p>
+<h2 id="privilege-matrix">Privilege matrix</h2>
+<p><strong>Read each row as intended use.</strong> The flight records provide no evidence of identity-based middleware enforcement. The proposed restrictions in the last column describe future work. Rows cover safety-relevant interfaces in this exercise.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Actor and interface</th>
+<th>Current application boundary</th>
+<th>Future restriction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../src/drone_autonomy/drone_autonomy/mission_avoidance_node.py#L604">Mission</a> publishes <code>/mission/cmd_vel_proposed</code> and <code>/mission/heartbeat</code>.</td>
+<td>The supervisor accepts velocity proposals only in MISSION or RETRACE with active health and fresh, connected, armed GUIDED state. It consumes the reported phase.</td>
+<td>Permit the mission identity to write these inputs and request the four safety services. Deny it direct MAVROS command access.</td>
+</tr>
+<tr>
+<td><a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L221">Supervisor</a> writes <code>/mavros/setpoint_velocity/cmd_vel_unstamped</code>.</td>
+<td>It can forward, limit ascent, substitute separation, command zero or cease output. <a href="../../src/drone_autonomy/test/test_supervisor.py#L76">Authority loss cases</a> cover mode, disarm, disconnect and stale state.</td>
+<td>Reserve velocity publication for the supervisor. Limit consumption to the bridge and authorized observers. Account for alternate setpoint interfaces.</td>
+</tr>
+<tr>
+<td>Mission calls <code>/safety/set_mode</code> or <code>/safety/cmd/arming</code>.</td>
+<td>In SET_GUIDED, require disarmed state and custom mode GUIDED. In ARM, require disarmed GUIDED state and an arm request.</td>
+<td>Only the mission requests these proxies. Only the supervisor serves them and requests autonomous mode changes or arming downstream.</td>
+</tr>
+<tr>
+<td>Mission calls <code>/safety/cmd/takeoff</code> or <code>/safety/cmd/land</code>.</td>
+<td>Both require GUIDED authority, finite fields and zero latitude and longitude. TAKEOFF requires a prior arm dispatch and a positive altitude up to the <a href="../../src/drone_autonomy/config/safety.yaml">configured 3.9 m ceiling</a>. LAND requires airborne state and zero requested altitude.</td>
+<td>Reserve the corresponding downstream MAVROS takeoff and land clients for the supervisor. Keep payload validation in the application.</td>
+</tr>
+<tr>
+<td><a href="../../scripts/handover_trial.py#L25">Operator interface</a> and <a href="../../scripts/operator_recovery.py#L20">recovery harness</a> use <code>/safety/acknowledge</code> and <code>/safety/resume</code>. The supervisor also accepts <code>/safety/request_takeover</code>.</td>
+<td>Acknowledgment must arrive during an active request before the deadline. Resume requires MANUAL or FAILSAFE plus fresh, connected, disarmed state. It requires a restart. The exercise injected scan loss to trigger the request.</td>
+<td>Restrict acknowledgments and recovery to the operator identity. Explicitly authorize any additional emergency request source.</td>
+</tr>
+<tr>
+<td><a href="../../scripts/operator_recovery.py#L58">Console</a> requests <code>/mavros/set_mode</code> directly and supplies simulated RC by UDP.</td>
+<td>The console requests LOITER after acknowledgment and receiver readiness, then LAND from manual control. It bypasses the autonomous mode proxy by design.</td>
+<td>Give the console a dedicated mode broker that checks permitted values and state. Protect the simulated receiver path separately from DDS.</td>
+</tr>
+<tr>
+<td><a href="../../src/drone_autonomy/drone_autonomy/stream_rate_node.py#L87">Telemetry helper</a> and <a href="../../scripts/operator_recovery.py#L46">console</a> access <code>/mavros/cmd/command</code>.</td>
+<td>A generic command service supports telemetry interval requests. The console uses command 511. Access to this service is broader than that intended purpose.</td>
+<td>Separate telemetry setup behind a broker with a narrow payload allowlist. Avoid granting generic command access to routine clients.</td>
+</tr>
+<tr>
+<td>Sensor, clock and FCU sources supply observations. Recorders and review tools consume evidence.</td>
+<td>Message validity and freshness checks assume trustworthy sources. A recorder can observe outcomes without authenticating the source of every input.</td>
+<td>Limit writers for each input, restrict service replies and parameter changes, and assign observers read-only access to the required streams.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules common to all four proxies.</strong> The <a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L501">proxy handler</a> requires READY or ACTIVE health, the expected phase, a ready downstream service and a path not previously dispatched. It marks a path used before awaiting the result. A rejected request returns without a downstream call. A failed downstream call or a <a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py#L474">service timeout</a> latches a fault. Caller identity remains outside this logic.</p>
+<p><strong>When does authority change?</strong> Space sends an acknowledgment. To confirm MANUAL, the supervisor must receive connected, armed LOITER after acknowledgment with fresh centered receiver data before the five-second deadline. The supervisor releases autonomous output on loss of GUIDED authority even if manual control cannot be confirmed. In the recorded operator trials, leaving LOITER after the landing request produced FAILSAFE without an autonomous restart. The <a href="../phase7/handover/README.md">event sequence</a> distinguishes those transitions from an unanswered alert.</p>
+<h2 id="open-assurance-work">Open assurance work</h2>
+<ol>
+<li><strong>Constrain who can send.</strong> A future <a href="https://github.com/ros2/ros2_documentation/blob/humble/source/Tutorials/Advanced/Security/Access-Controls.rst">ROS 2 Humble SROS2 access policy</a> could assign separate identities and signed DDS permissions to the mission, supervisor, console, bridge and observers. Default-deny grants would need to account for discovery, topic direction, service request and reply endpoints, and management interfaces. Protect each identity's credentials from the other processes.</li>
+<li><strong>Constrain what accepted messages can do.</strong> Retain phase, timing and payload checks. A grant to request a service cannot by itself limit the requested mode. Direct MAVLink, simulated RC, host access and compromised credentials require controls outside topic permissions.</li>
+<li><strong>Keep the claim bounded.</strong> Until the complete secured graph has its own evidence, leave identity enforcement open. The published results also leave common-host failures, unexpected human responses, unseen geometries and physical braking margins unresolved. This document interprets existing records only.</li>
+</ol></section><section id="student"><div class="tag">STUDENT WORK</div><h1 id="engineering-contribution-and-consumer-use">Engineering contribution and consumer use</h1>
+<p><strong>JALANTH S · Individual entry · PES UNIVERSITY College</strong><br />
+ROS 2 Humble, Nav2, MAVROS, ArduCopter SITL and Gazebo Classic 11</p>
+<h2 id="the-engineering-question">The engineering question</h2>
+<p>A flight planner may ask for zero velocity when an obstacle approaches. That command leaves the aircraft in the path of the obstacle. What evidence should the flight stack require before it overrides hover, and what should it do when the evidence disappears?</p>
+<p>The student contribution presented here is the integration of a separate decision process, predictive separation, operator recovery and recorded evaluation into an existing simulation project. The <a href="https://github.com/jalanths/Drone-Autonomy-ROS2/tree/0665e2e29ee5b9f71ea3cc881598d2d5b76ab49f">original navigation project</a> and its contributor history remain part of the work. The upstream autopilot, bridge, ROS middleware, navigation components and simulator retain their own authorship. This is an individual competition entry. Individual credit does not imply sole authorship of every dependency or historical commit.</p>
+<h2 id="three-failures-that-changed-the-design">Three failures that changed the design</h2>
+<ol>
+<li><strong>Hover in the impact path.</strong> Two earlier simulated reconstructions recorded contact. A pre-command check can replace a stationary proposal with an escape along a checked path. Two revised historical reconstructions recorded no contact. The <a href="../phase6/evidence/original1/commands.csv">motion evidence</a> documents the substituted output. Several changes separate the builds.</li>
+<li><strong>Interrupted retreat, then a prolonged veto.</strong> Cases 054 and 097 fell below the clearance gate. Extending association too broadly left case 003 in a veto at the end of an intermediate run. Restricting the extra time to a straight retreat within 5 m retained current scan and escape checks. All three recorded <a href="../phase7/validation-crossings.json">final cases</a> ended ACTIVE.</li>
+<li><strong>Unconfirmed landing.</strong> One <a href="../phase7/clock-flights.json">clock-candidate flight</a> failed to establish a fresh ground-level pose at disarm. The record does not isolate sample age from altitude error. The controller now waits up to two seconds after LAND disarm for a newer fresh pose within 0.5 m of ground and aborts if its checks fail. The three <a href="../phase7/validation-city.json">final city missions</a> passed.</li>
+</ol>
+<p><strong>Unresolved observation.</strong> Operator trial 1.2 remains a failed full exercise. Its short recording is distinct from the landing defect. No replacement trial or changed threshold has been used to remove it.</p>
+<h2 id="three-decisions-a-judge-can-inspect">Three decisions a judge can inspect</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Engineering trade-off</th>
+<th>Implementation and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separate proposals from flight commands</td>
+<td>A second process can reject a bad proposal. It still shares the host and cannot enforce who else can publish.</td>
+<td><a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py">Supervisor</a> and <a href="#privilege-matrix">privilege matrix</a></td>
+</tr>
+<tr>
+<td>Preserve a moving face through a brief pause</td>
+<td>Forgetting the surface too quickly interrupted retreat. Retaining it too long kept a veto active after the danger passed. Fresh evidence, a current clear route and a distance-dependent time bound constrain the response.</td>
+<td><a href="../phase7/README.md">Case history</a>, especially 003, 054 and 097</td>
+</tr>
+<tr>
+<td>Separate transfer, landing and recovery</td>
+<td>An acknowledgment does not establish manual authority. Observing disarm does not establish a complete recovery interval. The record keeps trial 1.2 as a failure despite a timely transfer.</td>
+<td><a href="../phase7/handover/results.json">Handover events</a> and <a href="../../src/drone_autonomy/drone_autonomy/mission_avoidance_node.py">landing logic</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A useful result is the difference between an acceptable outcome and a useful margin. The earlier and final median gaps differed by 0.136 m, yet case 047 lost 2.082 m. Reporting that case beside the two repaired failures makes the trade-off visible. Operator trial 2.9 tells a similar story. The longest observed request-to-manual interval used about 35% of its five-second allowance. That allowance is a protocol threshold, not a measured guarantee of time left to avoid impact.</p>
+<h2 id="five-consumer-applications">Five consumer applications</h2>
+<p>These are proposed uses of the decision logic. The evidence comes from a simulated Iris quadrotor, instrumented boxes and a keyboard. No commercial product or physical application below was evaluated.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>Potential harm</th>
+<th>Evidence that transfers conceptually</th>
+<th>What would still have to be established</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera drone in a courtyard</td>
+<td>Hover leaves the drone in the path of a moving gate.</td>
+<td><a href="../phase6/evidence/original1/commands.csv">Reconstructed hover</a> demonstrates a substituted velocity.</td>
+<td>Detection of thin, reflective or swinging features, rotor sweep and safe stand-off.</td>
+</tr>
+<tr>
+<td>Automatic return to home</td>
+<td>The aircraft retraces a route that another object now occupies.</td>
+<td><a href="../phase7/validation-city.json">Three city missions</a> include autonomous return and landing.</td>
+<td>Wind, GNSS loss, map change, radio loss and the availability of an alternate landing area.</td>
+</tr>
+<tr>
+<td>Indoor inspection</td>
+<td>A sidestep from a moving obstacle could strike a nearby wall.</td>
+<td><a href="crossings.csv">Blocked and corridor records</a> show the benefit and cost of holding retreat.</td>
+<td>Ceiling, floor and cable coverage, pose drift, aerodynamic effects and sensor blind spots.</td>
+</tr>
+<tr>
+<td>Follow-me filming</td>
+<td>Motion of the subject or another person changes the approach geometry.</td>
+<td><a href="../../src/drone_autonomy/drone_autonomy/safety_supervisor.py">Predictive supervisor</a> reasons about tracked surfaces.</td>
+<td>Person detection, occlusion, group motion, exclusion distances and an independent emergency stop. No people were modeled by the crossing fixture.</td>
+</tr>
+<tr>
+<td>Automatic landing</td>
+<td>The application announces completion after an unexpected disarm.</td>
+<td><a href="../phase7/validation-city.json">Final landing records</a> distinguish LAND, disarm and fresh ground pose.</td>
+<td>Independent ground contact sensing, sloped surfaces, measurement bias and interrupted landing recovery.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-remains-open">What remains open</h2>
+<p>A camera drone may need to move away from a closing object, yet a blind sidestep could be worse than a hold. The final simulation requires current evidence for the escape path. Loss of that evidence prompts a stop request and handover under the configured conditions. Real braking takes distance. A safe product would need a measured stopping envelope, independent containment and a usable takeover path under field conditions.</p>
+<p>The product decision would also depend on false alarms. The seeded crossings purposely present hazards and do not include a representative exposure denominator for ordinary consumer operation. These records cannot establish an intervention rate per flight hour or a probability of safe use.</p>
+<p><a href="../index.html">Explore the recorded flights</a> · <a href="#safety">Review the safety case</a> · <a href="#results">Inspect the analysis</a></p></section></main><footer>JALANTH S · Individual student entry · PES UNIVERSITY College · December 2026<br>Archived software-in-the-loop observations only. <a href="#top">Back to top</a></footer></html>

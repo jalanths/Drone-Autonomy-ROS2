@@ -12,6 +12,16 @@ Across 100 archived crossings, **18,396 of 32,000 output samples (57.49%)** carr
 
 Original crossings show repeated short sequences. Corridor crossings show one sequence per case on average and much more time between consecutive veto samples. A reviewer concerned about prolonged intervention should start with corridors. For repeated switching, inspect original crossings.
 
+### Did a veto coincide with zero motion commands?
+
+| Latest status | Zero linear output | Nonzero linear output |
+|---|---:|---:|
+| VETO separation | 107 | 17,736 |
+| Other VETO | 478 | 75 |
+| ACTIVE | 10,329 | 3,275 |
+
+Only 585 of 18,396 veto-labelled samples had all three recorded linear components equal to zero. The remaining 17,811 carried nonzero velocity. This classification uses exact zero for enu_x, enu_y and enu_z and ignores angular velocity. These asynchronous pairings cannot establish which proposals were suppressed, which commands were substitutions or when the vehicle physically stopped.
+
 **Case 031.** The closest pass had a 1.523 m minimum origin gap against a 1.2 m gate. Veto samples span 1.10–2.95 s and 4.15–6.15 s. ACTIVE appears at 3.00 and 6.20 s. A single interval from first to last veto would swallow the intermediate release. These times describe labels relative to the record start. They do not measure detection latency.
 
 **Cost and margin.** In the [paired analysis](../phase9/README.md), 55 gaps increased and 45 decreased, including 19 of 20 mirrored cases decreasing. The three retained city missions took 19:42, 25:39 and 21:06. Their spread of 5:57 cannot be attributed to the supervisor without a comparable uncontrolled route. No independent labels identify unnecessary interventions, so false-positive rate and avoidable delay remain unknown.

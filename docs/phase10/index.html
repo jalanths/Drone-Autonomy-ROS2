@@ -274,6 +274,34 @@ document.getElementById('detail').textContent=a.map(r=>r.samples+' samples from 
 </tbody>
 </table></div>
 <p>Original crossings show repeated short sequences. Corridor crossings show one sequence per case on average and much more time between consecutive veto samples. A reviewer concerned about prolonged intervention should start with corridors. For repeated switching, inspect original crossings.</p>
+<h3 id="did-a-veto-coincide-with-zero-motion-commands">Did a veto coincide with zero motion commands?</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Latest status</th>
+<th style="text-align: right;">Zero linear output</th>
+<th style="text-align: right;">Nonzero linear output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VETO separation</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">17,736</td>
+</tr>
+<tr>
+<td>Other VETO</td>
+<td style="text-align: right;">478</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td>ACTIVE</td>
+<td style="text-align: right;">10,329</td>
+<td style="text-align: right;">3,275</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only 585 of 18,396 veto-labelled samples had all three recorded linear components equal to zero. The remaining 17,811 carried nonzero velocity. This classification uses exact zero for enu_x, enu_y and enu_z and ignores angular velocity. These asynchronous pairings cannot establish which proposals were suppressed, which commands were substitutions or when the vehicle physically stopped.</p>
 <p><strong>Case 031.</strong> The closest pass had a 1.523 m minimum origin gap against a 1.2 m gate. Veto samples span 1.10–2.95 s and 4.15–6.15 s. ACTIVE appears at 3.00 and 6.20 s. A single interval from first to last veto would swallow the intermediate release. These times describe labels relative to the record start. They do not measure detection latency.</p>
 <p><strong>Cost and margin.</strong> In the <a href="../phase9/README.md">paired analysis</a>, 55 gaps increased and 45 decreased, including 19 of 20 mirrored cases decreasing. The three retained city missions took 19:42, 25:39 and 21:06. Their spread of 5:57 cannot be attributed to the supervisor without a comparable uncontrolled route. No independent labels identify unnecessary interventions, so false-positive rate and avoidable delay remain unknown.</p>
 <p><strong>Why the label matters.</strong> At 1.20 s in the <a href="../phase6/evidence/original1/commands.csv">earlier scripted recording</a>, the same lateral output appears alongside ACTIVE and VETO separation. Status and output arrive independently. See the <a href="#decisions">decision examples</a>.</p>

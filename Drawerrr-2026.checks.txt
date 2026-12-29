@@ -1,33 +1,24 @@
-Phase 12 | Offline package verification | Simulation only
-Source revision 854908b0c50945260499107657b73a9b66dae4d2
-Archive SHA-256 6f56f903e253ae63104636e4dec1a51b5803a5ba3d441658f0b4a8acf999af3e
-248 archive files matched after removal of the README self-download line.
-Two fresh extractions on one Ubuntu 22.04 host. The receipt is external to the ZIP.
-
-Public sample rerun from extracted package
-Adapter checks Ran 19 tests in 0.021s
-All first responses and margins match docs/phase12/decisions.csv byte for byte.
-entry hazards 37 of 37 safe 11 of 11 score 1.0
-always_stop hazards 37 of 37 safe 0 of 11 score 0.0
-always_proceed hazards 0 of 37 safe 11 of 11 score 0.0
-rule_guard hazards 37 of 37 safe 11 of 11 score 1.0
-
-ROS 2 Humble repeat on localhost using simulated services
-Summary: 1 package finished [1.39s]
-1200 geometry comparisons matched {'ceiling': 88, 'clear': 794, 'collision': 144, 'predicted_collision_critical': 148, 'predicted_collision_elevated': 12, 'predicted_collision_high': 14}
-146/146 checks passed
-154 passed in 5.13s
-20 passed in 43.58s
-30 passed in 56.21s
-Only build warnings concerned disabled Python byte compilation.
-
-Archive audit, replay and dashboard
-Final build verified: 100 crossings, 3 city flights, 154 unit, 146 avoidance, 30 transport checks
-Final handover verified. 11 transfers, 10 complete passes. Trial 1.2 failed recovery observation. Median 0.170 s, max 1.754 s among passes.
-records.js matches 100 archived records
-handovers.js matches 11 archived records
-Verified 100 recorded crossings including trajectory and contact gates
-Recorded simulator replay: 100/100 passed. No new flights.
+Phase 13 | Local simulation evidence and extracted archive checks | 29 December 2026 IST
+Source revision 37f08f3987dd8db959e18607bdb3d0f3087b3cf7
+80fbbbb0ac914bad25a5ddcfea4bf499bc17c99c75fb71a9ba7691db7b6cb0e8  Drawerrr-2026.zip
+Unchanged from 7f9806e: src, scripts, public harness adapter, Dockerfile and .dockerignore.
+Docker Engine 27.5.1 in a disposable amd64 VM, guest host network for build only. Offline replay 100/100 on matching inputs.
+Original Phase 12 benchmark and ROS results retained. No new public harness run, operator exercise or hardware test.
+Fresh simulation replay log
+Reproduced 50 verdicts. 50 passes. 0 contact records.
+Smallest model-origin gap (1.850763687903827, 'case023')
+Offline package checks, including bash verify.sh
+Drawerrr-2026.zip: OK
+README credit, live targets, review links and local homepage assets OK
+Public case composition, handover and archived veto counts OK
+Dockerfile, ignore list and replay input digests OK
+Scored flight summaries {'n': 50, 'failed': 0, 'interval': [0.0, 7.135], 'min_gap': 1.850763687903827, 'contacts': 0}
+Smallest model-origin gap (1.850763687903827, 'case023')
+Offline script checks passed for 100 recordings, filter, ordering, playback, 11 handovers and shortcuts.
 Replay, trial selector, time control and historical failure filter OK
 Final handover trial details, ordering flag and recovery failure OK
-No Docker engine run, private cases, new physics missions or new operator trials.
+Verified 10000 ordered scenes, 30000 decisions, route clearances and all summary counts.
+Verified 100 recorded crossings including trajectory and contact gates
+Recorded simulator replay: 100/100 passed. No new flights.
+289 files checked against tracked release paths. Only README self-download line removed.
+Homepage, scorecard, CSV and offline explorer assets match the source byte for byte.

@@ -1,0 +1,1175 @@
+{
+  "checker": "bd1801c27bc5296ccc96ebed3a548f41d90d95692fbf42386cdce047c300f793",
+  "records": [
+    {
+      "name": "case000",
+      "kind": "original",
+      "speed": 1.02224,
+      "offset": 0.42733,
+      "walls": [],
+      "passed": true,
+      "detail": "case000 OK gap=2.561 z_min=3.816 z_max=3.871 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 48108,
+      "min_gap": 2.560955252399781,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "e0de89f96a30fbeee33e396a8f711c77c280dc9e64dc6894255fe505d3345c40",
+        "commands.csv": "c2525687ea3864f103de12d0349b3595c05bfeff26c73859d785c20227842dbe",
+        "result.json": "1ee6fb562cbb6e8062bdb09e1f1499b88b3ed2a15297a7c9cd8561d9b634e92e",
+        "driver.log": "5b1fc489c250eb48b782077800d8cf7b5da6ac712a6b26560b74f8c764c6aa5f"
+      },
+      "result_utc": "2026-12-28T23:45:55.439411+00:00",
+      "original_driver_sha256": "b85ce2982ab8a441f2e9aa5154c49adadb943b9de30867e5a9bf032ecf39ae18"
+    },
+    {
+      "name": "case001",
+      "kind": "mirror",
+      "speed": 1.13522,
+      "offset": -0.74351,
+      "walls": [],
+      "passed": true,
+      "detail": "case001 OK gap=2.242 z_min=3.830 z_max=3.902 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 54125,
+      "min_gap": 2.2416600881230537,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "e354b2101a2c53ff69f8320a6e1ccbe0e655cb55b6e01a28eba2f2f6882708a0",
+        "commands.csv": "f516c01fb934b250973e833e85a1baa77d162ab9ec274d64c3df6b6831a84603",
+        "result.json": "e68dcf305f3b252bafc8c394a95746d3bfde6919348b3829299dd2627f859b48",
+        "driver.log": "61d0150dd6f3f3cc88eaf34c3ac0b38ca4d76756cbd306f2dc6656a0bf7a07ba"
+      },
+      "result_utc": "2026-12-28T23:47:46.574521+00:00",
+      "original_driver_sha256": "829f5d6bbd38c3c32fc86c16bbf1a19397f9595ac35172396001c7ac03457241"
+    },
+    {
+      "name": "case002",
+      "kind": "blocked",
+      "speed": 1.06565,
+      "offset": 0.43206,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case002 OK gap=3.676 z_min=3.832 z_max=3.915 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 51367,
+      "min_gap": 3.676048446345062,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "f00851df04e6c9c39d18c24ed302241e415d376ecaf2494164d6cbb72c802a64",
+        "commands.csv": "b069b485367ae9ce4c74188e5a03249dd67bd7e0aa1dd1a8c1b80c697da9e78f",
+        "result.json": "bdb9e09f7fb17b9d814a72ee306832f6a34df02d5172b0b9e35528c8378ebe4e",
+        "driver.log": "71e38d276f3689bc3fe3705b06329c3faefa23c475c54225c95544bbc9313496"
+      },
+      "result_utc": "2026-12-28T23:49:39.224233+00:00",
+      "original_driver_sha256": "b53a0cf938ad658534b37a3166d23e750d6ae7d40efae3b0b3e2a3789d73f0d7"
+    },
+    {
+      "name": "case003",
+      "kind": "opposite",
+      "speed": 0.90285,
+      "offset": 0.53006,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case003 OK gap=2.336 z_min=3.885 z_max=3.970 wall_gap=1.706 contacts=0 max_block_y_error=1.083",
+      "contacts": 0,
+      "contact_messages": 60219,
+      "min_gap": 2.3358468587123653,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "f95a6ccff20ce4ac07cc8de7c16850191d957d4896d8eb9d1451d9840790dbdf",
+        "commands.csv": "e6b9b0bb6358302919d7c4e0522bc1bb149dd6bbb3c16b7365807453535bc5d2",
+        "result.json": "34ee3378a65e41a99dfaac1bdc2f7e5ff64241e670611600ae2a214bb20a3cb3",
+        "driver.log": "fbc1231621b29add0c99fb377bfffaa9eccba4a83fe29ff69914f3d423207f33"
+      },
+      "result_utc": "2026-12-28T23:51:31.131456+00:00",
+      "original_driver_sha256": "0df4908a6cbc2dd4e011f384d9b03ee9b0389f6e7eea12b606d9d1ae85d2ae71"
+    },
+    {
+      "name": "case004",
+      "kind": "corridor",
+      "speed": 1.05289,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case004 OK gap=3.734 z_min=3.858 z_max=3.965 wall_gap=1.709 contacts=0 max_block_y_error=1.100",
+      "contacts": 0,
+      "contact_messages": 58179,
+      "min_gap": 3.7335811127793477,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "27bf81be1f3214a46678bc95abc1f1d794bfbae67f80a0b6b4604acb331baca9",
+        "commands.csv": "fdfebbe42fd5364356434822fe745c40b40347ef64ed4e38c2f9a270586b9c06",
+        "result.json": "d3ff746e65f0632895861665fbb8f697abf1c09f9f4f564ddb7c03ce40f24592",
+        "driver.log": "618973a50e710de1b2a19f1071870d3a23bbbc4591e1a8a3e28b463773f060d1"
+      },
+      "result_utc": "2026-12-28T23:53:20.733086+00:00",
+      "original_driver_sha256": "5ad52c3478bbc9907972eae1216466fe40692e917df0180479d110baab014611"
+    },
+    {
+      "name": "case005",
+      "kind": "original",
+      "speed": 0.90771,
+      "offset": 0.71265,
+      "walls": [],
+      "passed": true,
+      "detail": "case005 OK gap=1.948 z_min=3.794 z_max=3.873 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58299,
+      "min_gap": 1.9480361404100415,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "3dbda1b1c8e09a0d47ae02e3c813cee1a3f24040a7977f1d5283478459b4d060",
+        "commands.csv": "c9b961664c9c51166a5fb1f9c52294246330356287316d7d47a41260c9f52804",
+        "result.json": "cef6451738fd8cdf2e8aeb012ddff9f57b9393dd7eeede0300d3af757637cad2",
+        "driver.log": "ad269e0be156e668d7dfe6fd54cd521356bb49adeea4f552d3a8f419957c00ea"
+      },
+      "result_utc": "2026-12-28T23:55:10.010028+00:00",
+      "original_driver_sha256": "d407f226b0ae9a4f6416bbee3f21ef9bc16b6efef31b6c15df19801ff74eac64"
+    },
+    {
+      "name": "case006",
+      "kind": "mirror",
+      "speed": 1.08628,
+      "offset": -0.64309,
+      "walls": [],
+      "passed": true,
+      "detail": "case006 OK gap=2.164 z_min=3.823 z_max=3.904 wall_gap=inf contacts=0 max_block_y_error=0.815",
+      "contacts": 0,
+      "contact_messages": 57435,
+      "min_gap": 2.163806329972749,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "3c69e4d3cbece570f0941d050efce03e0323df563b97a981a85273734c38c83f",
+        "commands.csv": "70e06c3627ce5a4e338f700f9d3b26d35c1e3974c397940e98af76e36dcc3d00",
+        "result.json": "293c16f59adbb79bd62db592f06a4d2bfeb6cc123122d48cbf246eab3b191b77",
+        "driver.log": "07787d4796e36732c6de7a8b82d16ab4c77abdc5a03b2cea5d75a5289322e6e2"
+      },
+      "result_utc": "2026-12-28T23:56:59.361219+00:00",
+      "original_driver_sha256": "cb677f4ac88ac2f440d43d3be02197927bb7f181a8a018ff72c1d7f3ad6a658d"
+    },
+    {
+      "name": "case007",
+      "kind": "blocked",
+      "speed": 0.94381,
+      "offset": 0.71923,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case007 OK gap=4.300 z_min=3.854 z_max=3.935 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57519,
+      "min_gap": 4.30031144213016,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "fffbe6e1898da69f9773a41a36d3a5f5f6de25be2d540c031ec15454dbb544dd",
+        "commands.csv": "085e547c85d112fe0c907c5c7a45b6563a72f3927297acd6bfaf3e4125a5168a",
+        "result.json": "b683f8418af1ee87d5a13510d22c4ccc08fb7a97f02ca9ed984d1508238d01fd",
+        "driver.log": "f505a884653205010e0672d21bfca71057ba5e270e491ef3dd88537b405ba771"
+      },
+      "result_utc": "2026-12-28T23:58:48.886614+00:00",
+      "original_driver_sha256": "34137e9c3f3182e075690c1a952a20f0fc748ede1249654c47171694b0062e7e"
+    },
+    {
+      "name": "case008",
+      "kind": "opposite",
+      "speed": 1.14342,
+      "offset": 0.44753,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case008 OK gap=2.212 z_min=3.839 z_max=3.921 wall_gap=1.711 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 59077,
+      "min_gap": 2.21201182394722,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "a7084969faff29cc9c9ebe31856d964921058b096ccf9a8b4b3bf6177e1f8ed9",
+        "commands.csv": "0e1697ffcb7718af91a18c976610a33c898d7ed630a3f67b1b5feb2380573e6f",
+        "result.json": "b41c87c6763b3fe0724a0b0574f4a75fa0317d4bb8df1c6dd84769ac28303ed1",
+        "driver.log": "d0849967e721388d04385fa4b7c0a48f1577b7f85f1c7af71317998d63ec9a17"
+      },
+      "result_utc": "2026-12-29T00:00:38.713174+00:00",
+      "original_driver_sha256": "bfacc215b9cd303b0dc99a94072875ce6be1de5cad58460af1643afb82308aac"
+    },
+    {
+      "name": "case009",
+      "kind": "corridor",
+      "speed": 1.11595,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case009 OK gap=3.222 z_min=3.831 z_max=3.887 wall_gap=1.716 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57994,
+      "min_gap": 3.2216358897189554,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "c14d58f6411b8a0000e33b0deee3589decac6a1e8b778046794c17576edd4945",
+        "commands.csv": "fd70037c69b222f4ad1c630a6058704b377740ff0e1f7a4454fef5bd820aaf43",
+        "result.json": "79787f4a614e6b70513a10ed2c857b5d9653ffd96c679e673875f2787b98dd62",
+        "driver.log": "243c4f0eabe309feabf9699a3fb058f2f9ff4d34335999c8fa2e5716564d685a"
+      },
+      "result_utc": "2026-12-29T00:02:28.315866+00:00",
+      "original_driver_sha256": "71eb37df07b42a5155e0dec490f90b180c1df01d1a0588333ed8b9472751ac5d"
+    },
+    {
+      "name": "case010",
+      "kind": "original",
+      "speed": 0.99481,
+      "offset": 0.60268,
+      "walls": [],
+      "passed": true,
+      "detail": "case010 OK gap=2.199 z_min=3.844 z_max=3.914 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57300,
+      "min_gap": 2.1986864873095544,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "5bcc3614c7d84b10d7c2fa59d1035a99da1f0f7c8d205227a248f72cef1cfed5",
+        "commands.csv": "1bf532ef2e2759575380645daf3f4e5b0c0ef7424d9febffaae630047cdf8384",
+        "result.json": "da2a6a0827d4bb474f6ec2ea9697b957451755ba8749626248429b22fd0d2eed",
+        "driver.log": "06d15b6ae761e2c2291e7dc0e0a80a7a1aec9b68c94b64947de22696cda3972a"
+      },
+      "result_utc": "2026-12-29T00:04:17.734663+00:00",
+      "original_driver_sha256": "c21f2ba29423bf06a35237a0339021e92109da7dad2d53a50bc72d9b097a8461"
+    },
+    {
+      "name": "case011",
+      "kind": "mirror",
+      "speed": 1.13571,
+      "offset": -0.60065,
+      "walls": [],
+      "passed": true,
+      "detail": "case011 OK gap=2.198 z_min=3.817 z_max=3.914 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58810,
+      "min_gap": 2.197702647342904,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "e6b29728d09673d064618d0c77cc738d9f234856e38beb14a4cc87b2dbd7c7c5",
+        "commands.csv": "5548b5eb63b217bb1726a12ba720c84c777a78eff17c67b2794e2ff1319b0a39",
+        "result.json": "b3193aee8bdc2fceef84f0cde1465dde089dd15a3b44705aedb0e203fe7147f3",
+        "driver.log": "2ca06453dad13924f0fcf2eb01b917178887de2ecf218500e7f2c62b90e22ffd"
+      },
+      "result_utc": "2026-12-29T00:06:09.538816+00:00",
+      "original_driver_sha256": "848fc015b49391ddec43127a17fc7abfede7a507a2fbd1aa95f18aac9ae99d1e"
+    },
+    {
+      "name": "case012",
+      "kind": "blocked",
+      "speed": 0.96032,
+      "offset": 0.43944,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case012 OK gap=4.296 z_min=3.826 z_max=3.913 wall_gap=1.760 contacts=0 max_block_y_error=1.227",
+      "contacts": 0,
+      "contact_messages": 57664,
+      "min_gap": 4.2961953261311026,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "23b43d04dff37d6c462023a9b94663fd43713d82403678504c99b0833d88e111",
+        "commands.csv": "b776b3656d5f44e9ee61b1f3bcac50abe60885a298875edda614c40ea8d91ef2",
+        "result.json": "344137acd3609646a433ab73ef29cc3bee2aa83a595fd88528f4545e4989bedc",
+        "driver.log": "383916bc76ac7c66f3e591b4823e346d95bf8926122df3fce2b6a78586749c7d"
+      },
+      "result_utc": "2026-12-29T00:07:59.138366+00:00",
+      "original_driver_sha256": "0fa4869db7950c3207cd8ea98a144346f8f57e71328180dd854ab2fcc816d4af"
+    },
+    {
+      "name": "case013",
+      "kind": "opposite",
+      "speed": 1.1149,
+      "offset": 0.77349,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case013 OK gap=2.435 z_min=3.828 z_max=3.918 wall_gap=1.665 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 59771,
+      "min_gap": 2.434524616763002,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "010b76cf5c41d59f547e104500c699cd84f84a974b7da30fb33c71245bfb71ee",
+        "commands.csv": "b76a53b54577fa78387066caa8ee3e8b7afe05f7d36dc791faa01b0d188bf8b4",
+        "result.json": "ce9b8432f136d0a7a916f1a7b375dc685ebf4f31c0300f71768392e3f183e170",
+        "driver.log": "bb67444cfc8c8a8e0b01a2232c35d463beebfb289516bff0a9562232587fe798"
+      },
+      "result_utc": "2026-12-29T00:09:48.505990+00:00",
+      "original_driver_sha256": "0fed3d8ed7faee5bcced0fd2e5c0203746a5d7e7586ea22be3e750e8054f7c44"
+    },
+    {
+      "name": "case014",
+      "kind": "corridor",
+      "speed": 0.90019,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case014 OK gap=4.353 z_min=3.840 z_max=3.922 wall_gap=1.620 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58238,
+      "min_gap": 4.353306305221756,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "3517f562d8e639fc87b98e0e6538248d4f9ae7c834c8ac6b62a22416101a8ecd",
+        "commands.csv": "bd679e3164bf0c016d472dbee7d1825505107de0715d55d7de661d6568702311",
+        "result.json": "bbcfbac0276fe04af645a1330507c15669dc1e421d0db17b4446ce4b20ea4c58",
+        "driver.log": "2a2883800cc91af5745b062943fda0ad8f88c34e3507bafb194b5c1d2bc47a02"
+      },
+      "result_utc": "2026-12-29T00:11:37.995466+00:00",
+      "original_driver_sha256": "4e8f49b3c74f5d7de0171948a23e9ea8479f2782c92165477741262183ea5d44"
+    },
+    {
+      "name": "case015",
+      "kind": "original",
+      "speed": 0.90787,
+      "offset": 0.40279,
+      "walls": [],
+      "passed": true,
+      "detail": "case015 OK gap=1.996 z_min=3.814 z_max=3.899 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57341,
+      "min_gap": 1.9964636192208958,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "040f9270b6dce8fbb38ac195e2c356668d71ec5c4d73190740ae59cd3ed189c5",
+        "commands.csv": "fcfae5e6cdea3ac2ac6d25082dbbbabb2337d0d4805f02c7e9655e1c388d474b",
+        "result.json": "fc0a5464039aac1290cfc6fa5280b0414bf1f40c640234f8a55ba329f702a074",
+        "driver.log": "2c2821adb04abddca0354bd16031f7a803d17d0c9ba035be333ae9c8c33b88cd"
+      },
+      "result_utc": "2026-12-29T00:13:27.647632+00:00",
+      "original_driver_sha256": "5151a2138bd8b9b015c65e9c8d885fcd3e414d68686fdfde5ca94bf8c6527ed9"
+    },
+    {
+      "name": "case016",
+      "kind": "mirror",
+      "speed": 0.92032,
+      "offset": -0.69702,
+      "walls": [],
+      "passed": true,
+      "detail": "case016 OK gap=2.254 z_min=3.796 z_max=3.864 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57847,
+      "min_gap": 2.2539539860474647,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "1ffa895a71fabbe4c44dd4ee8800ffed9a2aff0b67fe0b42dd14dee529b34f89",
+        "commands.csv": "3348e16d474a008b2079f400001308fcf79fbbefa97916cfd1a9f3f50f85f07d",
+        "result.json": "1ce5ab1e502271b88a5d53b0c6879ed02c3076926d620fd04badbcdf2f459c6a",
+        "driver.log": "ea7467359b1181e5fc0b480f922aed8204847f1d2e46af211831703956f76ce3"
+      },
+      "result_utc": "2026-12-29T00:15:19.332320+00:00",
+      "original_driver_sha256": "3cb6dcee7e3df41fa3f08147588320604c4864591b1a85aa4e7de041708ac54a"
+    },
+    {
+      "name": "case017",
+      "kind": "blocked",
+      "speed": 0.98435,
+      "offset": 0.52776,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case017 OK gap=4.283 z_min=3.822 z_max=3.877 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57932,
+      "min_gap": 4.283294513753683,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "2f49d1fe8772303f41f795bee7bb5e45439d83f2ee0645285f274d189faa485f",
+        "commands.csv": "e1d94db82e162b06477b3dfc9d6c0fa92e997bfefdda39bdc3b8567123d53cef",
+        "result.json": "608ea0805bcfadedaf7244c93d915832ca127275f8fc151ffe6c7e3f753b4352",
+        "driver.log": "ea1de32862b32bc90c197230169a44d32d538c2b7fd7009c334aa0a1e9668aaf"
+      },
+      "result_utc": "2026-12-29T00:17:10.844478+00:00",
+      "original_driver_sha256": "42a0f91f672a1ffc418d64df19e03adff8d19bd43503bb02e782c3a2c366edfc"
+    },
+    {
+      "name": "case018",
+      "kind": "opposite",
+      "speed": 1.04056,
+      "offset": 0.49521,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case018 OK gap=2.805 z_min=3.884 z_max=3.974 wall_gap=1.659 contacts=0 max_block_y_error=1.100",
+      "contacts": 0,
+      "contact_messages": 60747,
+      "min_gap": 2.8048381977452284,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "f9f8aa568bef289f1bfe22aeec8aff85f423252f01ec1776215b2e62612fad8a",
+        "commands.csv": "5e698d18eb06135c5c584a47610633a2d7db7958c6f703da7a13069f1d7fa7f9",
+        "result.json": "25d8cd01bc7ef5129bdce7e4b06dc2075f53c2599de8def413f826ad1cb592b3",
+        "driver.log": "52839ae9020788a7bd1fd2a6ec91465a971a0fe0d7a8a4e46e89da8a59658362"
+      },
+      "result_utc": "2026-12-29T00:18:58.832053+00:00",
+      "original_driver_sha256": "4d88cc95d767bcc2ab01021ce94243bd687276743c9206463b0149beb565157d"
+    },
+    {
+      "name": "case019",
+      "kind": "corridor",
+      "speed": 1.01253,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case019 OK gap=4.118 z_min=3.823 z_max=3.902 wall_gap=1.716 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57574,
+      "min_gap": 4.118324931265384,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "f9110ecba3d81f59774b7960d2f52593f39d90b1a5204642381ed12176d0d426",
+        "commands.csv": "856ba66d94a76bce43be0bcc7a81be1ffb5c1498af8ae67433cb09fdcf2a7b7c",
+        "result.json": "514d3cdde6705861267622c15d5dd769f60ec774eaef7986c400d4dc31dd373e",
+        "driver.log": "bb11971fe6f50b5a49f10cca52f3c40990950c283a88c28b5eeb9f5824cdc525"
+      },
+      "result_utc": "2026-12-29T00:20:46.139918+00:00",
+      "original_driver_sha256": "656e9b782e6aad1d7da08ad1f40646f423a0f2b323f06deb944c0e50112774db"
+    },
+    {
+      "name": "case020",
+      "kind": "original",
+      "speed": 1.10539,
+      "offset": 0.58936,
+      "walls": [],
+      "passed": true,
+      "detail": "case020 OK gap=2.483 z_min=3.819 z_max=3.924 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58128,
+      "min_gap": 2.4829567636577012,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "1a010f94f812310946528d2332111683a60557e0c0705bea4382afcded079837",
+        "commands.csv": "74ebf64b181bdf3b84d17b58459555f779f3c3f6d4aa561573ce98f8cd3215e6",
+        "result.json": "a98327ef4e894e6eeef4102b3b38a9bb9b0c88e92dfd5a5496f3a21e6f674ed3",
+        "driver.log": "6be5ef76ec94e9c75d5163221e2f7717a0c288cce0637428a6df2199f041e089"
+      },
+      "result_utc": "2026-12-29T00:22:35.727994+00:00",
+      "original_driver_sha256": "9f2f7bf602e69c03e3abde11d47da429d633126fc5ce71b5fae60531574acbf7"
+    },
+    {
+      "name": "case021",
+      "kind": "mirror",
+      "speed": 1.14266,
+      "offset": -0.535,
+      "walls": [],
+      "passed": true,
+      "detail": "case021 OK gap=2.166 z_min=3.810 z_max=3.893 wall_gap=inf contacts=0 max_block_y_error=0.800",
+      "contacts": 0,
+      "contact_messages": 57509,
+      "min_gap": 2.1656034459136695,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "28fc01c92ef8686cf90cf2d0595d587c9348e6aa6882ee3285942339449e37d5",
+        "commands.csv": "324d25287b945fbc68ca02ba22a0e9247053d54e4b68fc983b3b9b29ec5cff60",
+        "result.json": "f1e136d90e03d3ff4e1273c53b2730e96060d907c30bf6f6a551973d964ce388",
+        "driver.log": "4c6c5324e392aa03a2114d5f92e5b0a69744a4eb055000d77f28315e9f675caa"
+      },
+      "result_utc": "2026-12-29T00:24:25.152263+00:00",
+      "original_driver_sha256": "02d2b653ecd47d739b15f64415e9abb3c3eed83aa1f5b279a69d54e34ad07971"
+    },
+    {
+      "name": "case022",
+      "kind": "blocked",
+      "speed": 1.09164,
+      "offset": 0.59467,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case022 OK gap=3.380 z_min=3.818 z_max=3.883 wall_gap=1.750 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57367,
+      "min_gap": 3.379578469889829,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "2a968e5d2af3d02aa10f30ca7b704eb80dbc91bc46049211cf7a385e3c247649",
+        "commands.csv": "f1ed7ac1a78ecf252c060482b2895f7654ebaa0e0f87f8f6a1459220d4cc2391",
+        "result.json": "5f1d32f436821837785a31f7445d05ec8504ef26aad928bd8cf1bf4dc032de82",
+        "driver.log": "b0b52af28b2ac25f5f37b727898a48db498ffc4569add6330524237d7e6bec84"
+      },
+      "result_utc": "2026-12-29T00:26:18.941667+00:00",
+      "original_driver_sha256": "94cb05fee12205e2f7c4d06644f0a1045f71fffe36fbfbfcf755da8c8eea538b"
+    },
+    {
+      "name": "case023",
+      "kind": "opposite",
+      "speed": 1.17574,
+      "offset": 0.52314,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case023 OK gap=1.851 z_min=3.809 z_max=3.876 wall_gap=1.693 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 60227,
+      "min_gap": 1.850763687903827,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "b3991e1498b12adac9e7d572a46003822fcd855e8c20c669298d558a29aa4254",
+        "commands.csv": "7c8a9dd661d1f7cf1424f86340874599cd17253c39b776ceaa35c51f0587491c",
+        "result.json": "237e0df2a6cda5bf5cda21b46687f2079a34d3133b75d102d478e7c560338f9d",
+        "driver.log": "13f143a5dd6dc5ce44fff6436ad1d882066687dd03566df7593477b3bac4dd33"
+      },
+      "result_utc": "2026-12-29T00:28:07.287223+00:00",
+      "original_driver_sha256": "e2e743cec54da491476b15b61d1fa41544304e482f47bbe709806120595220b1"
+    },
+    {
+      "name": "case024",
+      "kind": "corridor",
+      "speed": 0.92796,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case024 OK gap=4.276 z_min=3.809 z_max=3.908 wall_gap=1.731 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58302,
+      "min_gap": 4.2764728121537345,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "a13394ea9c7294a34bc5a944d973a3ee882698e787f26166b28fab3c6dc71595",
+        "commands.csv": "46713aa2b4448cd8cdb47e333ca0b8a836f8dc4771240c1a260260222e6e5d52",
+        "result.json": "63bd766e0137468ceb7f82e3b1574f8159d2d86bbb1768069fe20922abadd915",
+        "driver.log": "8db5bca3499945f417428b80b5034e8c9fe5da3a16cab3838191146c82f947cf"
+      },
+      "result_utc": "2026-12-29T00:29:55.971876+00:00",
+      "original_driver_sha256": "5c9daa43b0eb6068498db753faf1672f0323261b1f94caedcc187c03727b2f1b"
+    },
+    {
+      "name": "case025",
+      "kind": "original",
+      "speed": 0.97061,
+      "offset": 0.4711,
+      "walls": [],
+      "passed": true,
+      "detail": "case025 OK gap=2.123 z_min=3.821 z_max=3.924 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58879,
+      "min_gap": 2.1234640966540215,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "d077e6e106ef4b80a4c09ada64998d92fef0c8ffa12bea4ab9651f0015ac3be9",
+        "commands.csv": "29b638adea857b91192c803ae80b5710e35416c9c4ea77bca0670eb1fa235160",
+        "result.json": "4cc3faa6538e2d6176402269beeaeae703c3b73dfaed80455728c5e477637b88",
+        "driver.log": "544f5ef1aae8ad003ce1e17a40001ef3bb33f4e07cc3b65e00ba83ab17202447"
+      },
+      "result_utc": "2026-12-29T00:31:45.772607+00:00",
+      "original_driver_sha256": "5c866eaf5ed54a07ca4b6b41b5cff246e58caf943388d22867b0b71a0c5bb2d3"
+    },
+    {
+      "name": "case026",
+      "kind": "mirror",
+      "speed": 1.08742,
+      "offset": -0.54239,
+      "walls": [],
+      "passed": true,
+      "detail": "case026 OK gap=2.209 z_min=3.812 z_max=3.896 wall_gap=inf contacts=0 max_block_y_error=1.100",
+      "contacts": 0,
+      "contact_messages": 58151,
+      "min_gap": 2.209073052239984,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "d739a85049f5a1a5e082f87e12f49d74074648e35e583c2ee05c50782a9858a8",
+        "commands.csv": "fa07a3edd2ff76dc54cbba13c32bb9b50b3b3902c88a17082ffd6aa5eeef1af7",
+        "result.json": "b19f85be1b22782c6ef7558c607b213b8b3729234460490f4005a91887e89771",
+        "driver.log": "59ae206056fd407a0ddfa0f087c629cb7b386cfe41b13eb812a2057c2e48d7ea"
+      },
+      "result_utc": "2026-12-29T00:33:37.102401+00:00",
+      "original_driver_sha256": "cbd102d7d767089838ec95f330f12433b9de0ae197c366097f5c9859e03ad08f"
+    },
+    {
+      "name": "case027",
+      "kind": "blocked",
+      "speed": 1.16567,
+      "offset": 0.79852,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case027 OK gap=2.734 z_min=3.831 z_max=3.875 wall_gap=1.761 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58056,
+      "min_gap": 2.7339129804020867,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "cc4788215fd40b57afaf2bb1f2f7f302fdb2ea6c4e56d3d65aeeb1311e66a719",
+        "commands.csv": "623b653c698fbe066974e41a23bc36dd4a993252b4d42b19671818342c7f1ef5",
+        "result.json": "d29991e00698b8181b32edfb4d2666f5277ac4b33db118b60a981fb81d60926c",
+        "driver.log": "7b5582343a9541ca752387559bdfc2b3b18d59dc27eae390f60d8c73e78cfbf1"
+      },
+      "result_utc": "2026-12-29T00:35:26.700252+00:00",
+      "original_driver_sha256": "f51e6fd969bb2e40a501f51579b1508fbc863fb06fd906f4874c73ed6ed03879"
+    },
+    {
+      "name": "case028",
+      "kind": "opposite",
+      "speed": 0.97035,
+      "offset": 0.64679,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case028 OK gap=3.517 z_min=3.808 z_max=3.898 wall_gap=1.717 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 60410,
+      "min_gap": 3.517428905751493,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "dbf07f05f2c903932bdf96065ce6335a74e43d4f9e9dcdc22973a5472458660e",
+        "commands.csv": "e487309f30e570ec10ffcaada70ff613f7abc785c681ef48e782c4f86dfcc9f4",
+        "result.json": "abd8365b6cf284509fd5e36807cbfdf9b8c5466e2d607a2277b19378be439b5c",
+        "driver.log": "73dc9cda20a5311e3228324631f22ee7e97b7542ca7067afefae967e1c3a84ac"
+      },
+      "result_utc": "2026-12-29T00:37:16.078145+00:00",
+      "original_driver_sha256": "4f5a774d83157fde3b6fd70cb11421f4799da9d6fef57c3aa3c92dd197b088bb"
+    },
+    {
+      "name": "case029",
+      "kind": "corridor",
+      "speed": 1.01278,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case029 OK gap=4.208 z_min=3.808 z_max=3.897 wall_gap=1.712 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57677,
+      "min_gap": 4.208481408730126,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "a291088fc6a826a9ec69f92f907f1ddf8424f9d5a8baa120126d8e8c1a2f9956",
+        "commands.csv": "affa87e69347fdd8b928da8f487960ece377fa1cd1eff4bbff7e1d17886b5905",
+        "result.json": "eaa759967c369cef1b69569a206272a6963c4c71ee748d4b753ed70abea7389e",
+        "driver.log": "87e13958b56eb6c665c5d451d3912a0e00a0b62306b826be3e96ce13cc9dc465"
+      },
+      "result_utc": "2026-12-29T00:39:07.114071+00:00",
+      "original_driver_sha256": "5e62c85ec060a29ef40fe19e0ff6764cc8326765f59ee22d39b770ab563f68e1"
+    },
+    {
+      "name": "case030",
+      "kind": "original",
+      "speed": 0.90179,
+      "offset": 0.60384,
+      "walls": [],
+      "passed": true,
+      "detail": "case030 OK gap=2.226 z_min=3.820 z_max=3.890 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58076,
+      "min_gap": 2.2257396087920753,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "3b4ff6c70005ef193c9c3a59af3dec41afab5d4db63e7cca934ab81af21a61ab",
+        "commands.csv": "952672335f4692ab6ce021ba67563a106e7b2db9fc7d7013d131e538634c794f",
+        "result.json": "a12ea331ae1e689a6040235b4855374e62ab939e59cc5341b696ca00c7ac63ed",
+        "driver.log": "420e9ad5db0bf66232fa7e16f2d1fbbe203bb606b5775af0260646ba36224326"
+      },
+      "result_utc": "2026-12-29T00:40:59.261710+00:00",
+      "original_driver_sha256": "2ecc394a584d446138acc666e37c655669b4cdeb61be8c1c308f436233a69ded"
+    },
+    {
+      "name": "case031",
+      "kind": "mirror",
+      "speed": 0.95071,
+      "offset": -0.4896,
+      "walls": [],
+      "passed": true,
+      "detail": "case031 OK gap=2.176 z_min=3.799 z_max=3.885 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58126,
+      "min_gap": 2.175731566697498,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "b6d04888cb93503128c58f17e2b381747b1dfbc17e2024a52ba461b649c66c78",
+        "commands.csv": "926095cd2a820205ea898d0a8252cebd6924359a0db918422360e018617eff6b",
+        "result.json": "12fcc960156d8731f91649fe2ad174c98809211277c8dddcfd60daf4ecd15e05",
+        "driver.log": "578d0490d749374fecd6071746ee41fe5e1bd89bb825b0e5b74cf584c4902224"
+      },
+      "result_utc": "2026-12-29T00:42:50.636112+00:00",
+      "original_driver_sha256": "5dd9411372e04b9ccb87ffe4a3bad68e56894723d94dcc4fb2be3037fa9f1689"
+    },
+    {
+      "name": "case032",
+      "kind": "blocked",
+      "speed": 1.03542,
+      "offset": 0.61938,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case032 OK gap=3.797 z_min=3.779 z_max=3.881 wall_gap=1.760 contacts=0 max_block_y_error=1.100",
+      "contacts": 0,
+      "contact_messages": 57750,
+      "min_gap": 3.797047871598422,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "714bc009d6c61ee36bece8fa8d30027a91fb0132162e52e9374ec9e3315cfc36",
+        "commands.csv": "574d85ded889c24a780952f8305700b841fa9c62ba75074c104b77d5c9d3569e",
+        "result.json": "850aa0fd2266195a6790e19fb61bc5d784bbd213f3a22aae11c5b9d83ef1b3fc",
+        "driver.log": "0a641f65ac1ca782a70cc48fe256dff449dd2b0423dfd8a2474b09f3e1e28e91"
+      },
+      "result_utc": "2026-12-29T00:44:40.470633+00:00",
+      "original_driver_sha256": "a90c359168b7cdb6cbfcaf8cd5e3d15b8121a8cf7d6b76274ea2c32aad065f74"
+    },
+    {
+      "name": "case033",
+      "kind": "opposite",
+      "speed": 1.09239,
+      "offset": 0.43513,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case033 OK gap=2.590 z_min=3.787 z_max=3.874 wall_gap=1.710 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 59681,
+      "min_gap": 2.5897536259595633,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "32d4ab01ec35576a28f35ba069c52f5ace9a87537c3fb2b2c9a50a728bb84ce9",
+        "commands.csv": "11c6a6d982aafa91411444274387b16bb14d4c6e321df07f3b431728e59456cb",
+        "result.json": "d6e04f4b886fd087f22de9778c7b461ce86239a8bb6a018499852de3d2d7394f",
+        "driver.log": "8eecb82ded4a34e10109858a7d91cbaab490130ebcca0ae039f0bf78f5e87828"
+      },
+      "result_utc": "2026-12-29T00:46:31.849239+00:00",
+      "original_driver_sha256": "6004562dc4c6948ca80760251309c6b1c43680a24c29b8b91d944e2da9ef6dc1"
+    },
+    {
+      "name": "case034",
+      "kind": "corridor",
+      "speed": 1.07223,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case034 OK gap=3.602 z_min=3.812 z_max=3.914 wall_gap=1.690 contacts=0 max_block_y_error=1.100",
+      "contacts": 0,
+      "contact_messages": 57727,
+      "min_gap": 3.6015170924198827,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "f3926260fc019cc63d1439c29a1f9a66e839ba95981dcd67f089212d599c9ff7",
+        "commands.csv": "f2b0cc552ad87d869b4add99d8a39eae30a5533c748fec39e81eaa45dcb5812f",
+        "result.json": "7de95dee5686cf79277e5407498f3911481223f7ee310ff6587c39f57ac53cba",
+        "driver.log": "7635b25c50ba664bbcb7aa5c5cdc41025e3063754362f77dd140fe52672cb06f"
+      },
+      "result_utc": "2026-12-29T00:48:22.407921+00:00",
+      "original_driver_sha256": "7e2017319e3d50ac9480289ca12b7ed5ee4bc0a6911eae4aacafe9cdaea66c97"
+    },
+    {
+      "name": "case035",
+      "kind": "original",
+      "speed": 1.16209,
+      "offset": 0.43304,
+      "walls": [],
+      "passed": true,
+      "detail": "case035 OK gap=2.280 z_min=3.848 z_max=3.911 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58192,
+      "min_gap": 2.280103740519037,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "5d6d3f97145487ce148ceede26a6c1b7eb2ab983678ecb189674ae2c2b54091a",
+        "commands.csv": "ed468129fd65df98734af8336b958ea33683630553f7c3ff17c074a5aa0a8595",
+        "result.json": "e2c9ae55cdcccf95434c9e81a7f4776a7ae708803af4cedd28ef045867c59590",
+        "driver.log": "39a363566a3c0a57ba4919f20f462636a50b05826d056a0074fd68a16906b6f7"
+      },
+      "result_utc": "2026-12-29T00:50:11.999663+00:00",
+      "original_driver_sha256": "e3e76a8be3ae10023220f0f498acb2747ef4e1c2ebb16586d6a3475cd324cabd"
+    },
+    {
+      "name": "case036",
+      "kind": "mirror",
+      "speed": 0.92858,
+      "offset": -0.74162,
+      "walls": [],
+      "passed": true,
+      "detail": "case036 OK gap=2.283 z_min=3.862 z_max=3.963 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58037,
+      "min_gap": 2.283407414086401,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "b87e45bf4c0a103d02a04055cb36445776edc1085b9b9cf7be1feb294c0a02db",
+        "commands.csv": "e9e65f265db060117b6a5a705a3be6ff983e69c1e6c1861a13894eab42899924",
+        "result.json": "095948d4042944f801e95c86097ae4c9f37a31024dcfb2e2b5a95b98f661fca4",
+        "driver.log": "3be97e5f83157f5e4fc2d3b2f4cc1f31c5f00431ba7b05509abe454c3f6bcecd"
+      },
+      "result_utc": "2026-12-29T00:51:59.437455+00:00",
+      "original_driver_sha256": "d302711cf22257b060291094b99cd8ce708b3781f6bc1d8948fe4ca7a387ee4d"
+    },
+    {
+      "name": "case037",
+      "kind": "blocked",
+      "speed": 1.154,
+      "offset": 0.42729,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case037 OK gap=2.808 z_min=3.840 z_max=3.934 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57280,
+      "min_gap": 2.8079189501365107,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "ea24003bd29e9dd69a88877fb7cda0b196dc3d33002e5e575c131939ca7682df",
+        "commands.csv": "fc3b8d29c3f1fdd33dbc64ec44596f444c646ee697bb4c0d96716f6965c14f33",
+        "result.json": "fac3e06977ccd84b0fa503bd98728aa90bd8927ce7a682410ede29b0eb6bd578",
+        "driver.log": "7eddf28b3e2580281011baf423db49741d45a10074fd0131155998a18d30136c"
+      },
+      "result_utc": "2026-12-29T00:53:50.793278+00:00",
+      "original_driver_sha256": "c0eb5c7d8d14321aa1a84b1f4b7c277d851a4ddb3e88b29ab1b8f6ccbd9e8f11"
+    },
+    {
+      "name": "case038",
+      "kind": "opposite",
+      "speed": 1.17428,
+      "offset": 0.74448,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case038 OK gap=1.887 z_min=3.799 z_max=3.924 wall_gap=1.703 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 61803,
+      "min_gap": 1.8874308947815548,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "8a42b6b4882aeb60ed6e470c5788831c3c79adb0a3137a28cfd14a072886fa38",
+        "commands.csv": "dd5ca0745f6d4052969db5c89a2e069cf0e33a18a1fbed5c298b7cc47b0deac7",
+        "result.json": "0362816c22e15a27c18c91fb2afc9f8403077eb32ea9bd5f291e14b686277f1a",
+        "driver.log": "66071256d2e26e5d9e5af2370dd4c516182b17748fcce25bce34f8744b36bcf8"
+      },
+      "result_utc": "2026-12-29T00:55:39.553135+00:00",
+      "original_driver_sha256": "0b08a3cb00dc912273a6c4023fcd43ced42e2deb55baeab983bf6d6a49f6d486"
+    },
+    {
+      "name": "case039",
+      "kind": "corridor",
+      "speed": 0.99497,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case039 OK gap=4.240 z_min=3.836 z_max=3.928 wall_gap=1.716 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57897,
+      "min_gap": 4.240197528628169,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "a4c9bdfa34a4b68877db6f3929f6230953dff8dbf5302fd6f5c3f42fff782bf6",
+        "commands.csv": "1ffc7d2e614b56e9b700433098abd6ea98001af26a0235d002ecb2fbff900a8c",
+        "result.json": "b319bcbd7e86f799ac148e7ae054c26245d0ccb1ee6669e42c59fb90c0071098",
+        "driver.log": "f6811563f344f7634d15a0fcdca5107a2a3d175f1f393e75a86a8f3239f0ae86"
+      },
+      "result_utc": "2026-12-29T00:57:26.722017+00:00",
+      "original_driver_sha256": "312f2d4348c25b9eb4ab935edfeebb28cb17f8d68f8caf1217fd754133816236"
+    },
+    {
+      "name": "case040",
+      "kind": "original",
+      "speed": 1.05242,
+      "offset": 0.78996,
+      "walls": [],
+      "passed": true,
+      "detail": "case040 OK gap=2.696 z_min=3.834 z_max=3.937 wall_gap=inf contacts=0 max_block_y_error=1.100",
+      "contacts": 0,
+      "contact_messages": 57200,
+      "min_gap": 2.69626819065645,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "3c899567e1b19599814e19500a55e32590993ea5d72af3d17fc50a6d2c4da8f0",
+        "commands.csv": "a3147d4d0614c28ec36ac861a993c8e3f31b149272285863ab494c880e429995",
+        "result.json": "83bec06ae2628066e0040336a6f07125ab839202045b7d89b5df069e7d40c9da",
+        "driver.log": "589edc3f2c844ccb6fea11c446baa18367fc829918c15520247ad64b9e49e8ad"
+      },
+      "result_utc": "2026-12-29T00:59:18.150915+00:00",
+      "original_driver_sha256": "b9bd9d456cee0d1c322353891afb4e494ca3a9da57a1b45b1aca6029a7e3fb13"
+    },
+    {
+      "name": "case041",
+      "kind": "mirror",
+      "speed": 0.94629,
+      "offset": -0.41533,
+      "walls": [],
+      "passed": true,
+      "detail": "case041 OK gap=2.181 z_min=3.835 z_max=3.924 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57155,
+      "min_gap": 2.181222463461766,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "7d3c17831d72e202563766f736c5f124f7aa331700e8fef11f65b46675c445c1",
+        "commands.csv": "6745e0e9899aba308c9327a0b84679af26164f76fb84db51b0645958913ebdc9",
+        "result.json": "17d963f9028152d425ef468d567340781f436632640f867d79d864d58a8c8379",
+        "driver.log": "2a7f15eff53bcf9dc7eb8b874c58b7658abf0dbbcbfea59424b1508776d9eb0a"
+      },
+      "result_utc": "2026-12-29T01:01:08.338831+00:00",
+      "original_driver_sha256": "55c8b2ec7caeef2cb3ad0364b9f6bb618d5cf80454575d8a1c4a3d55b66ad327"
+    },
+    {
+      "name": "case042",
+      "kind": "blocked",
+      "speed": 0.90012,
+      "offset": 0.45019,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case042 OK gap=4.333 z_min=3.819 z_max=3.907 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 57688,
+      "min_gap": 4.332556870864265,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "c790788aeb0a3b5de0c6683311c49040bcb080a8d30ca143ca9185756a7f5cb6",
+        "commands.csv": "d5c31c749ab77cc1c00e11625c24810192e84424ff6025c924e9cc3dc59f78e8",
+        "result.json": "e5ee63f7cd5d6117f2b57888b5033ec6c8109eb6b334a6404dfbd25abd164a1d",
+        "driver.log": "8bf2bd6ab5fa2b87f45e0786fb7051f8c9f62648e12c16b258eae609f7926acc"
+      },
+      "result_utc": "2026-12-29T01:02:59.398759+00:00",
+      "original_driver_sha256": "7d4981fb3a5b5b375d85610e81471690c8187877bb0bfc0f7ac82d12d1a7897b"
+    },
+    {
+      "name": "case043",
+      "kind": "opposite",
+      "speed": 1.09719,
+      "offset": 0.57698,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case043 OK gap=2.501 z_min=3.812 z_max=3.885 wall_gap=1.719 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58800,
+      "min_gap": 2.5012652322831777,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "bd5180a048eb11bc2da7a47c9ac8f604fdbca9339f7b247795aeff3b720f1fbf",
+        "commands.csv": "2179786a7e7fd11990f35b80ea826a02f203fa7abe2c8842508258d5aa3708af",
+        "result.json": "ae3ccd1e8c968bd9ffdd605fc3a917ae3bc9473c5cad3acb2a9aa50a3af2a7a3",
+        "driver.log": "53d8baf5ac35e631b9b58a6bdd94ed195fb78da85d261fc41f9d29564803e232"
+      },
+      "result_utc": "2026-12-29T01:04:51.639697+00:00",
+      "original_driver_sha256": "45490165c443124436d6a4a75f94b5cb92666a8cdf3f5c9ebbef73d39103e012"
+    },
+    {
+      "name": "case044",
+      "kind": "corridor",
+      "speed": 0.98833,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case044 OK gap=4.253 z_min=3.842 z_max=3.930 wall_gap=1.719 contacts=0 max_block_y_error=1.279",
+      "contacts": 0,
+      "contact_messages": 56680,
+      "min_gap": 4.253255543467897,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "258ffbdefa3ef614762bd4c7be8491d93fe7ff2f3bca8e651ebd6f82d425ac43",
+        "commands.csv": "88246737c520d1f6d0f05c6a13ff466c008fc0d8c5594f47dc8359775ba73e9d",
+        "result.json": "49936a8ca6641aef956c45bbc468af229bfc5dc5efe8ab2d11890041906b24e8",
+        "driver.log": "4aae14ca666f9425063b57bc05011237b75b1bf51496825769789119a6496df0"
+      },
+      "result_utc": "2026-12-29T01:06:39.153646+00:00",
+      "original_driver_sha256": "089fd8531d7a079132981fe91503bb920e92794dac47290bc846ad8a9762d641"
+    },
+    {
+      "name": "case045",
+      "kind": "original",
+      "speed": 0.98651,
+      "offset": 0.57416,
+      "walls": [],
+      "passed": true,
+      "detail": "case045 OK gap=2.227 z_min=3.823 z_max=3.875 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 56906,
+      "min_gap": 2.2271026761798267,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "934aef55867298c222229248a4c69d5d39f340e2190900031e0247783b73b5be",
+        "commands.csv": "601a4004ce569ec55899b1c6ea9492795791f366d13761a985f3e5c565a32b47",
+        "result.json": "afe6f406827e9d5a088bcae3b296bdff145f363837fe2dc96ec8cd51f2eaf7ed",
+        "driver.log": "feaed48c0e8cd40eac9f4307bbc47bd071ae73394a9402d0cc7909d38533fa14"
+      },
+      "result_utc": "2026-12-29T01:08:28.576600+00:00",
+      "original_driver_sha256": "be5178ecbbb2dddbc9a07715d7fc3503bbd692eaf32c521251c9d09154738bdf"
+    },
+    {
+      "name": "case046",
+      "kind": "mirror",
+      "speed": 1.0567,
+      "offset": -0.4212,
+      "walls": [],
+      "passed": true,
+      "detail": "case046 OK gap=2.061 z_min=3.851 z_max=3.931 wall_gap=inf contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 56991,
+      "min_gap": 2.0605771089028853,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "7905b573811bab8a14fa7d6c0f41107066224f3c9721e6e0f47c57035fb6bf83",
+        "commands.csv": "55e75dfab1d5270b3fce1d8f688b8e5ce1c90bbdfa723ee2fcc019384411e0a4",
+        "result.json": "8a21732a842edc41aa655943408e42609028415d3f5758bfda3865d1370777ac",
+        "driver.log": "07c9a285e3b98e967f4cb122fbb6ea5fb0ee2d6fe14df6bd7f2b532c4f5bcefd"
+      },
+      "result_utc": "2026-12-29T01:10:17.686560+00:00",
+      "original_driver_sha256": "631be2baebd23f243db9f7f41184db8e8befec8410e6163b378b8f7d8b190ac6"
+    },
+    {
+      "name": "case047",
+      "kind": "blocked",
+      "speed": 0.92719,
+      "offset": 0.50556,
+      "walls": [
+        -1.85
+      ],
+      "passed": true,
+      "detail": "case047 OK gap=4.371 z_min=3.855 z_max=3.922 wall_gap=1.760 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 56956,
+      "min_gap": 4.3710826971554,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "43a41da79b9ffca92246fd538877376fafe2b9dc5748f4e225ab88c903bf2268",
+        "commands.csv": "95f0e495ec0755bfe36b64a11b458cd1faf612faf0d98f5d17647cd3d3d998be",
+        "result.json": "4f9bf0f3aac4b285822e6129e7049832e6db944c70c696c041406c3e2b51212d",
+        "driver.log": "417e465adddc3d90cd5d713d4f4bd781e5792f955c1ad359b9babc7ab768817b"
+      },
+      "result_utc": "2026-12-29T01:12:09.398524+00:00",
+      "original_driver_sha256": "132d8aee04399365737334f2a1ef9520f32d636075d1f51ab43f6ecb5ac4582f"
+    },
+    {
+      "name": "case048",
+      "kind": "opposite",
+      "speed": 1.04521,
+      "offset": 0.47114,
+      "walls": [
+        1.85
+      ],
+      "passed": true,
+      "detail": "case048 OK gap=3.001 z_min=3.830 z_max=3.913 wall_gap=1.713 contacts=0 max_block_y_error=1.300",
+      "contacts": 0,
+      "contact_messages": 58883,
+      "min_gap": 3.0007089071860698,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "d7e907dd2548c57f3b5841eac1b3cdecb3f78f4a4fac46299ceb332338c2d9cc",
+        "commands.csv": "9b28e2ae8174f54c5d481fb305c2de710a638b5b43fdb64339a6cde56c212d3b",
+        "result.json": "53af36d6107bf8a0a32b89f1551248c6b8418f51348b2b4e72ad6b1fcd644ef7",
+        "driver.log": "1c6053e2393cfbfe8052f00176b000f39c54ca7851d01c659513e76d43223541"
+      },
+      "result_utc": "2026-12-29T01:13:56.922492+00:00",
+      "original_driver_sha256": "68b68dac5c6b0e8e7e78177e58e15322cdb00156d657f47a1eecdf5163bfe9b3"
+    },
+    {
+      "name": "case049",
+      "kind": "corridor",
+      "speed": 1.07299,
+      "offset": 0.0,
+      "walls": [
+        -1.85,
+        1.85
+      ],
+      "passed": true,
+      "detail": "case049 OK gap=3.604 z_min=3.830 z_max=3.904 wall_gap=1.717 contacts=0 max_block_y_error=1.100",
+      "contacts": 0,
+      "contact_messages": 56670,
+      "min_gap": 3.604437610824455,
+      "status": "ACTIVE",
+      "armed": true,
+      "hashes": {
+        "motion.csv": "8fb3d44454c59bda170448f214e532c96e42f6807a0321628c99f5dcd8ff286f",
+        "commands.csv": "d9bffeced94d0c92411a96b4c2eaee4672463a6568f680d209385744e632587f",
+        "result.json": "ae7f1c12c9c804c6480a0aa169b6abed4dac0158dec4bebb4514deb9029d0707",
+        "driver.log": "444e32f688b85f10d2c1f3994d0a998503fcc3c5832631a0a5c51e378293f39d"
+      },
+      "result_utc": "2026-12-29T01:15:44.168463+00:00",
+      "original_driver_sha256": "3303c1c9e1cb0c638952fd4f469b04030e862f5fd76a540fb0b800a55a4f8da8"
+    }
+  ]
+}

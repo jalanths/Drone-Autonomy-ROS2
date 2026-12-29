@@ -9,6 +9,10 @@ Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL ·
 
 A moving obstacle can strike a hovering quadrotor. Before a proposed command reaches MAVROS, a separate ROS 2 supervisor can substitute a checked escape. When scan data goes stale, it requests a hold and calls the operator. All flight evidence comes from simulation.
 
+[**Open the Phase 13 comparison**](docs/phase13/analysis/index.html) · [50 fresh crossings](docs/phase13/flight/README.md) · [10,000 software checks](docs/phase13/randomized/README.md) · [Docker replay](docs/phase13/Docker.md)
+
+The unchanged controller passed **50/50 fresh simulated crossings** with zero recorded contacts. The closest origin gap was 1.851 m against a 1.2 m gate. A separate software exercise passed **10,000/10,000** labelled inputs, including 2,000 safe proposals. The fresh inputs were fixed locally before execution within the same five geometry families. No hardware trials took place.
+
 **One-minute review.** In the live replay select crossing **031** and drag the time control through the closest approach. In the handover panel select **1.2** to see a timely transfer that failed the recovery observation. For an offline review, extract the ZIP first and open [docs/index.html](docs/index.html) in a browser.
 
 [Phase 13 review](docs/phase13/README.md) · [Intervention costs and authority limits](docs/phase13/Interventions.md) · [Public benchmark protocol](docs/phase12/README.md)

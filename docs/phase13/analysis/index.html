@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision or flight? · Phase 13 evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,sans-serif;background:#f3f6f5;color:#102f40}
+header{background:#092235;color:white}main,header,footer{padding:32px max(5vw,(100vw - 1080px)/2)}
+nav,.line,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+nav,small{font:600 13px/1.5 monospace;letter-spacing:.05em}header a,header small{color:#82eacb}
+a,small{color:#00665e;text-underline-offset:4px}h1,h2{letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(40px,6vw,72px);max-width:840px;margin:48px 0 20px}h2{font-size:clamp(27px,4vw,38px);margin:8px 0 20px}
+p{max-width:78ch}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:32px 0 8px}
+.cards div{border-top:1px solid #457580;padding-top:12px}.cards b{display:block;font-size:clamp(22px,3vw,32px);color:#82eacb}
+section{padding:24px 0;border-bottom:1px solid #c4d7d5}select,button{font:inherit;background:white;color:#103141;padding:9px;border:1px solid #96b3b3;border-radius:6px;max-width:100%;cursor:pointer}
+.panel{padding:22px;border-radius:12px;background:white;margin:16px 0;overflow:auto}
+.row{display:grid;grid-template-columns:130px 1fr 155px;gap:18px;align-items:center;margin:10px 0;font-variant-numeric:tabular-nums}
+.track{display:block;background:#dfe9e8;height:15px;position:relative;border-radius:4px}
+.track i,.track strong{display:block;background:#128474;height:100%;position:absolute;border-radius:4px}
+.track strong{background:#102f40;width:4px;top:-4px;height:23px;transform:translateX(-50%)}
+.hint{font-size:14px;color:#40586a}.cases{display:flex;gap:5px;flex-wrap:wrap;margin:15px 0}
+.cases button{font:600 14px monospace;border-bottom:4px solid #107a6c}.cases button.fail{border-color:#ba4900}
+.cases button[aria-pressed=true]{background:#092235;color:white}#detail{display:block;overflow-wrap:anywhere;padding:16px;border-left:4px solid #1e917e;background:#edf5f4}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{padding:10px 6px;border-bottom:1px solid #dfe9e8;text-align:left}
+.links{justify-content:flex-start;gap:20px}summary{cursor:pointer;font-weight:600}
+@media(max-width:670px){.cards{grid-template-columns:1fr}.row{grid-template-columns:1fr auto;gap:4px}.track{grid-column:1/-1;grid-row:2}.panel{padding:14px}.row{margin:20px 0}body{font-size:16px}}
+</style>
+<header><nav><a href="../../index.html">← FLIGHT EXPLORER</a><span>JALANTH S · PHASE 13</span></nav>
+<h1>What changed when hover was unsafe?</h1>
+<p>Compare three supervisors on identical synthetic inputs. Then inspect fresh Gazebo and ArduCopter SITL flights with the current supervisor. Only the flight records measure motion.</p>
+<div class="cards"><div><b id="flightScore">—</b>Fresh flights passed</div><div><b id="softScore">—</b>Callback scenarios passed</div><div><b id="minGap">—</b>Smallest fresh origin gap</div></div></header>
+<main>
+<noscript>Enable JavaScript or open the linked data files.</noscript>
+<section><small>01 / COMMAND DECISIONS</small><h2>Does each decision meet the requirement?</h2>
+<div class="line"><label>Input group <select id="group"></select></label>
+<label>Requirement <select id="metric"><option value="passed">Motion and handover stage</option><option value="motion_ok">Motion only</option></select></label></div>
+<div class="panel" id="bars" aria-live="polite"></div>
+<p>The stop-only version keeps all checks and substitutes zero for an escape. It misses 1,250 required movements. The historical code lacks the takeover and fusion interfaces. Select “Motion only” to separate command behavior from missing handover stages.</p>
+<p class="hint">The current supervisor accepted all 2,000 benign proposals. No moving proposal among 1,700 benign movements was stopped. These synthetic checks share a design and cannot establish field failure rates. Combined threats are a subset.</p>
+<div class="links"><a href="../randomized/README.md">Methods and limitations</a><a href="../randomized/decisions.csv.gz">All decisions</a><a href="failures.csv">Failure catalogue</a></div></section>
+<section><small>02 / SIMULATED PHYSICS</small><h2>How close did the obstacle come?</h2>
+<p>Each button selects one scored crossing. The 1.2 m gate uses the vehicle origin and box surface. Rotor clearance and real stopping distance remain unknown.</p>
+<label>Geometry <select id="geometry"></select></label>
+<div class="cases" id="cases"></div><output id="detail" aria-live="polite"></output>
+<div class="panel"><b>Failed flight gates · 95% Wilson intervals</b>
+<p class="hint">Scale from 0 to 100% failure. The dark marker shows the observed rate. The green band shows uncertainty from small samples.</p>
+<div id="intervals"></div></div>
+<p class="hint">The calculation assumes independent trials with constant failure probability. A single machine, related scenarios and equal allocation across geometries limit that assumption. The pooled interval is illustrative. The fixed cohort contains 50 planned inputs. Unscored cases are excluded.</p>
+<div class="links"><a href="../flight/results.csv">Flight records</a><a href="intervals.json">Intervals</a><a href="Scope.md">Assumptions</a></div></section>
+<section><small>03 / FAULT COMBINATIONS</small><h2>Which fault took priority?</h2>
+<p>These six deterministic examples are separate from both cohorts. They use simulated signals and no human operator.</p>
+<div class="panel"><table><thead><tr><th>Inputs</th><th>Observed transfer state</th><th>Result</th></tr></thead><tbody id="probes"></tbody></table></div>
+<a href="probes.json">Inspect the complete output sequence</a></section></main>
+<footer><a href="../README.md">Phase 13 evidence guide</a></footer>
+<script src="review.js"></script>
+<script>
+const $=id=>document.getElementById(id), E=evidence, arms={full:'Current',hold:'Stop only',legacy:'Historical'};
+const groups={overall:'All scenarios',safe:'Benign',collision:'Collision threat',blocked:'Blocked routes',sensor:'Sensor and clock',invalid:'Invalid proposals',takeover:'Takeover',authority:'Authority',combined:'Concurrent subset'};
+const total=E.stats.all;
+$('flightScore').textContent=(total.n-total.failed)+' / '+total.n;
+$('softScore').textContent=E.checks.full.overall.passed.toLocaleString('en-US')+' / 10,000';
+$('minGap').textContent=total.n?total.min_gap.toFixed(3)+' m':'Unscored';
+function row(target,label,left,right,reading,mark){
+ const r=document.createElement('div');r.className='row';
+ const text=document.createElement('span');text.textContent=label;
+ const track=document.createElement('span');track.className='track';
+ const bar=document.createElement('i');bar.style.left=left+'%';bar.style.width=(right-left)+'%';track.append(bar);
+ if(mark!==undefined){const pin=document.createElement('strong');pin.style.left=mark+'%';track.append(pin)}
+ const count=document.createElement('span');count.textContent=reading;
+ r.append(text,track,count);$(target).append(r);
+}
+function compare(){
+ $('bars').replaceChildren();
+ for(const [k,v] of Object.entries(arms)){
+  const s=E.checks[k][$('group').value],n=s[$('metric').value];
+  row('bars',v,0,100*n/s.n,n+' / '+s.n+' · '+(100*n/s.n).toFixed(1)+'%');
+ }
+}
+for(const [k,v] of Object.entries(groups))$('group').add(new Option(v,k));
+$('group').onchange=$('metric').onchange=compare;compare();
+function select(){
+ $('cases').replaceChildren();$('detail').textContent='No scored cases';
+ for(const f of E.flights.filter(r=>$('geometry').value==='all'||r.kind===$('geometry').value).sort((a,b)=>a.min_gap-b.min_gap)){
+  const button=document.createElement('button');button.textContent=f.name.slice(4)+(f.passed?'':' ×');button.className=f.passed?'':'fail';
+  button.onclick=()=>{for(const b of $('cases').children)b.setAttribute('aria-pressed',String(b===button));
+   $('detail').textContent=f.kind+' · '+f.detail};
+  $('cases').append(button);
+ }
+ $('cases').firstElementChild?.click();
+}
+for(const [k,s] of Object.entries(E.stats)){
+ $('geometry').add(new Option(k,k));
+ if(s.interval)row('intervals',k+' · '+s.failed+'/'+s.n,...s.interval,s.interval.map(x=>x.toFixed(1)).join('–')+'%',100*s.failed/s.n);
+}
+$('geometry').onchange=select;select();
+for(const p of E.probes){
+ const tr=$('probes').insertRow();
+ for(const v of [p.description,p.stages.join(' → ').replaceAll('_',' '),p.passed?'Pass':'Fail'])tr.insertCell().textContent=v;
+}
+</script></html>

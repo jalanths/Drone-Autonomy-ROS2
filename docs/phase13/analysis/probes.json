@@ -1,0 +1,177 @@
+[
+  {
+    "id": "approach_scan",
+    "description": "Closing obstacle with a 250 ms old scan",
+    "expected_fault": "stale scan",
+    "expected_stage": "TAKEOVER_REQUESTED",
+    "prior": [],
+    "outputs": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "forwarded_after": 0,
+    "counts": [
+      1
+    ],
+    "fault": "FAULT stale scan",
+    "stages": [
+      "TAKEOVER_REQUESTED"
+    ],
+    "passed": true
+  },
+  {
+    "id": "blocked_link",
+    "description": "Side and rear exits blocked with a 420 ms old heartbeat",
+    "expected_fault": "stale heartbeat",
+    "expected_stage": "TAKEOVER_REQUESTED",
+    "prior": [],
+    "outputs": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "forwarded_after": 0,
+    "counts": [
+      1
+    ],
+    "fault": "FAULT stale heartbeat",
+    "stages": [
+      "TAKEOVER_REQUESTED"
+    ],
+    "passed": true
+  },
+  {
+    "id": "pose_takeover",
+    "description": "Operator request followed by acknowledgment with stale pose",
+    "expected_fault": "stale pose",
+    "expected_stage": "TAKEOVER_ACKNOWLEDGED",
+    "prior": [],
+    "outputs": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "forwarded_after": 0,
+    "counts": [
+      1
+    ],
+    "fault": "FAULT stale pose",
+    "stages": [
+      "TAKEOVER_ACKNOWLEDGED"
+    ],
+    "passed": true
+  },
+  {
+    "id": "invalid_scan",
+    "description": "Overspeed proposal with stale scan",
+    "expected_fault": "stale scan",
+    "expected_stage": "TAKEOVER_REQUESTED",
+    "prior": [],
+    "outputs": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "forwarded_after": 0,
+    "counts": [
+      1
+    ],
+    "fault": "FAULT stale scan",
+    "stages": [
+      "TAKEOVER_REQUESTED"
+    ],
+    "passed": true
+  },
+  {
+    "id": "silence_sensor",
+    "description": "No acknowledgment for 5.25 s after loss of scan",
+    "expected_fault": "stale scan",
+    "expected_stage": "FAILSAFE",
+    "prior": [],
+    "outputs": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "forwarded_after": 0,
+    "counts": [
+      1,
+      1
+    ],
+    "fault": "FAULT stale scan",
+    "stages": [
+      "TAKEOVER_REQUESTED",
+      "FAILSAFE"
+    ],
+    "passed": true
+  },
+  {
+    "id": "clock_motion",
+    "description": "Clock rolls back 0.2 s after a valid moving command",
+    "expected_fault": "clock reset",
+    "expected_stage": "TAKEOVER_REQUESTED",
+    "prior": [
+      [
+        0.6,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "outputs": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "forwarded_after": 0,
+    "counts": [
+      1
+    ],
+    "fault": "FAULT clock reset",
+    "stages": [
+      "TAKEOVER_REQUESTED"
+    ],
+    "passed": true
+  }
+]

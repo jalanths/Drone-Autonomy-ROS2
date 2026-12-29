@@ -1,0 +1,7 @@
+# Supplement to the frozen randomized cases
+
+The six named combinations in [probes.py](probes.py) exercise the current supervisor after the 10,000-case run. They are separate deterministic examples. No additional random seeds, controller edits or physics launches. Each uses local ROS message types and the unchanged mock transport from the frozen harness. Every check requires a zero output, no forwarded proposal after fault injection and the declared primary fault and transfer stage. These cases do not require the system to diagnose every simultaneous fault. The clock check first requires one accepted moving command. The silence check samples the initial response and a later safety tick after the deadline with other receipts refreshed. It cannot measure continuous stopping, latency or operator response.
+
+## Reading the confidence chart
+
+For each fresh geometry, the chart shows the observed frequency of failed gates and a two-sided 95% Wilson score interval, using z = 1.959963984540054. The pooled line is a descriptive reference treating the fixed 10-per-geometry sample as exchangeable. Intervals assume independent Bernoulli outcomes under a fixed probability. Shared software, a single host, stratified sampling and serial trials limit this interpretation. They are not simultaneous bounds or certification of an aircraft. Missing results never count as passes. No pooling with archived runs, deliberately constructed checks or human observations.

@@ -1,0 +1,26 @@
+name: Check recorded simulation evidence
+on:
+  push:
+    branches: [drawerrr-2026-entry]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out this revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare the pinned Python environment
+        run: |
+          python3.10 -m venv "$RUNNER_TEMP/replay"
+          "$RUNNER_TEMP/replay/bin/python" -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r docs/phase12/replay-requirements.txt
+      - name: Compare the distributed ZIP with tracked inputs
+        run: python3.10 -B docs/phase14/reproduction/package.py
+      - name: Audit recorded evidence without a flight stack
+        run: |
+          export PATH="$RUNNER_TEMP/replay/bin:$PATH"
+          python3 -B docs/phase14/reproduction/verify.py "$RUNNER_TEMP/receipt.json"

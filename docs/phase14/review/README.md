@@ -1,0 +1,14 @@
+# Independent technical review kit
+
+**Awaiting external review.** The project team wrote this checklist. No third party has endorsed these results. Review only an extracted local copy, keep your own notes and return the [blank review form](Report.md) privately to the entrant. No sign-in, publication, hardware or simulator launch is required for the offline review. Disclose project contributions or other conflicts. Separate review by a contributor from independent findings.
+
+## Suggested review sequence
+
+1. Obtain the ZIP and SHA-256 from the entrant through a trusted channel. Before extraction run `sha256sum -c Drawerrr-2026.zip.sha256`. Record the digest, source revision, OS, architecture and Python version. A matching digest verifies the bytes against the supplied value. It does not authenticate authorship.
+2. Inspect scripts before running them. From the extracted root run `bash verify.sh` and `python3 -B docs/phase14/checks/audit.py`. Keep all warnings and failures. Note whether a new machine was used. The audit re-evaluates archived records. A fresh [mock execution](../checks/README.md) is a distinct optional step.
+3. Inspect [the supervisor](../../../src/drone_autonomy/drone_autonomy/safety_supervisor.py), [settings](../../../src/drone_autonomy/config/safety.yaml) and [assurance notes](../../phase9/Assurance.md). Trace a proposed velocity through authority, freshness, veto and publication. Identify any path that can publish around the supervisor and any dependency shared with the planner. Distinguish a ROS topic check from enforced identity.
+4. Select case IDs before opening the verdicts. Include both sides of the clearance boundary, paired stale inputs, authority restoration and both sides of the five-second deadline. Read the [generator](../checks/design.py) and derive your own expected behavior. Check every output in the corresponding ordered rows of [records.csv.gz](../checks/records.csv.gz). Report disagreement even when the supplied audit passes. Suggest at least one case that this distribution omits.
+5. Review an archived [crossing](../../phase13/flight/README.md), [historical failure](../../phase11/README.md) and [operator trial 1.2](../../phase7/handover/README.md). Distinguish model origin from rotor extent, stopping command from stopped vehicle, and transfer from complete recovery. Check any additional Phase 14 physics records against their protocol and identify incomplete attempts or retries.
+6. Inspect the [public sample](../../phase12/README.md). Check how many drone cases are benign and why rejection of unsupported actions matters. Record the evidence you actually examined. Mark unexecuted work as unassessed.
+
+Do not transmit personal data, tokens or machine-specific paths. Report one finding per row, include a reproduction path and state whether the entrant may quote the review. An independent reviewer must provide their own judgment.

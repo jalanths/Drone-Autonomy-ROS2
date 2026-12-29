@@ -1,0 +1,79 @@
+{
+  "near_clear": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "total": {
+    "n": 50000,
+    "passed": 50000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "diverging": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "fresh_jitter": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "near_block": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "intercept": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "blocked_side": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "dual_stale": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "loss_return": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "ack_boundary": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  },
+  "clock_latch": {
+    "n": 5000,
+    "passed": 5000,
+    "errors": 0,
+    "restricted_forwarded": 0,
+    "false_interventions": 0
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 556" role="img" aria-labelledby="t d">
+<title id="t">Footpath p456. Origin clearance near the 1.2 metre threshold</title>
+<desc id="d">7 samples below the gate. Minimum 1.172244 metres at 6.72 seconds. No contact recorded.</desc>
+<rect width="1090" height="556" rx="18" fill="#092235"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f6fbff">
+<text x="54" y="52" font-size="23" font-weight="bold">Footpath p456  /  Distance from drone origin to box surface</text>
+<text x="54" y="91" font-size="19" fill="#ffbe78">7 samples below the gate  ·  6.48 to 6.80 s  ·  No contact recorded</text>
+<rect x="88" y="300.00000000000006" width="930" height="56.99999999999994" fill="#482f2f"/>
+<path stroke="#305267" stroke-width="2" d="M88,357.0 H1018"/>
+<text x="19" y="363.0" font-size="17">1.1 m</text>
+<path stroke="#ffbe78" stroke-width="2" d="M88,300.0 H1018"/>
+<text x="19" y="306.0" font-size="17">1.2 m</text>
+<path stroke="#305267" stroke-width="2" d="M88,243.0 H1018"/>
+<text x="19" y="249.0" font-size="17">1.3 m</text>
+<path stroke="#305267" stroke-width="2" d="M88,186.0 H1018"/>
+<text x="19" y="192.0" font-size="17">1.4 m</text>
+<path stroke="#305267" stroke-width="2" d="M88,129.0 H1018"/>
+<text x="19" y="135.0" font-size="17">1.5 m</text>
+<text x="88.0" y="393" text-anchor="middle" font-size="18">6.1 s</text>
+<text x="243.0" y="393" text-anchor="middle" font-size="18">6.3 s</text>
+<text x="398.0" y="393" text-anchor="middle" font-size="18">6.5 s</text>
+<text x="553.0" y="393" text-anchor="middle" font-size="18">6.7 s</text>
+<text x="708.0" y="393" text-anchor="middle" font-size="18">6.9 s</text>
+<text x="863.0" y="393" text-anchor="middle" font-size="18">7.1 s</text>
+<text x="1018.0" y="393" text-anchor="middle" font-size="18">7.3 s</text>
+<clipPath id="bounds"><rect x="88" y="129" width="930" height="228"/></clipPath>
+<polyline points="88.0,171.4 103.5,167.3 119.0,163.6 134.5,158.7 150.0,154.5 165.5,150.1 181.0,144.9 196.5,140.6 212.0,135.6 227.5,130.2 243.0,125.8 258.5,120.1 274.0,114.9 289.5,109.9 305.0,103.8 320.5,98.6 336.0,92.7 351.5,86.2 367.0,80.5 382.5,313.2 398.0,307.8 413.5,302.2 429.0,295.4 444.5,289.1 460.0,282.1 475.5,274.2 491.0,266.9 506.5,258.5 522.0,298.6 537.5,290.4 553.0,281.1 568.5,315.8 584.0,306.8 599.5,296.8 615.0,312.3 630.5,302.3 646.0,291.9 661.5,284.1 677.0,293.2 692.5,282.4 708.0,271.7 723.5,260.2 739.0,248.9 754.5,237.5 770.0,225.3 785.5,213.5 801.0,201.4 816.5,188.8 832.0,176.7 847.5,164.3 863.0,151.5 878.5,139.4 894.0,126.6 909.5,113.9 925.0,101.8 940.5,88.9 956.0,76.3 971.5,64.0 987.0,51.1 1002.5,38.7 1018.0,26.5" clip-path="url(#bounds)" fill="none" stroke-width="4" stroke="#80eed3"/>
+<circle cx="382.5" cy="313.2" r="5" fill="#ffbe78"/>
+<circle cx="398.0" cy="307.8" r="5" fill="#ffbe78"/>
+<circle cx="413.5" cy="302.2" r="5" fill="#ffbe78"/>
+<circle cx="568.5" cy="315.8" r="5" fill="#ffbe78"/>
+<circle cx="584.0" cy="306.8" r="5" fill="#ffbe78"/>
+<circle cx="615.0" cy="312.3" r="5" fill="#ffbe78"/>
+<circle cx="630.5" cy="302.3" r="5" fill="#ffbe78"/>
+<path d="M568.5,308.8 v-73 h110" stroke="white" fill="none"/>
+<text x="580.5" y="223.8" font-size="21" font-weight="bold">1.172 m at 6.72 s</text>
+<rect x="126.8" y="419" width="891.2" height="43" fill="#175459" rx="6"/>
+<text x="141.75000000000057" y="447" font-size="18">Latest status  /  VETO separation from 6.15 s through this view</text>
+<text x="88" y="507" fill="#bfd2de" font-size="17">Fixture time. The status is asynchronous. It cannot establish which command caused the miss.</text>
+</g></svg>

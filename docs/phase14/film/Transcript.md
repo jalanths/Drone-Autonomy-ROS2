@@ -13,7 +13,7 @@ The film is silent with on-screen text. All flight evidence comes from simulatio
 | 01:08–01:24 | Footpath p000. The incoming cube represents a moving hazard. The open side permits lateral displacement. |
 | 01:24–01:40 | Courtyard p001. Two side walls constrain the escape. |
 | 01:40–01:56 | Delivery p002. A moving obstruction crosses the approach area before descent. No payload or landing was tested. |
-| 01:56–02:12 | [Flight outcomes by setting](../Results.md). The 1.2 m threshold is measured from the model origin to a moving box. |
+| 01:56–02:12 | [Flight outcomes by setting](../Results.md). Footpath case p456 missed the gate by 2.8 cm with zero contacts. The 1.2 m threshold is measured from the model origin to a moving box. |
 | 02:12–02:28 | [50,000 synthetic cases](../checks/README.md) cover ten groups including paired faults, loss of control authority and clock rollback. |
 | 02:28–02:44 | The separate adapter passed 37 hazard and 11 benign public examples. The rule guard also passed. All six drone examples were hazards. |
 | 02:44–03:00 | The test does not establish rotor clearance, general human response or authenticated access to the bridge. |

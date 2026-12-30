@@ -150,7 +150,7 @@ def summary():
             if not i: label(x,182,h,20,SOFT)
             label(x,y,v,28,TEAL if not i else LIGHT,True)
     label(64,538,f"{acc['attempts']} attempts    /    {acc['incomplete_attempts']} incomplete    /    {acc['groups']['all']['missing']} unresolved inputs",25,GOLD)
-    label(64,590,'Known simulation families. Counts do not establish real-world collision risk.',21,SOFT)
+    label(64,590,'Footpath p456 missed the 1.2 m gate by 2.8 cm. No contact was recorded.',21,SOFT)
     yield from hold(16)
     check=json.loads((BASE/'checks/summary.json').read_text())
     assert check['total']['passed']==50000

@@ -5,7 +5,13 @@ Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL ·
 
 [**▶ Open the live flight replay**](https://jalanths.github.io/Drone-Autonomy-ROS2/#explore) · [Human handover](https://jalanths.github.io/Drone-Autonomy-ROS2/#handover) · [Public benchmark](https://jalanths.github.io/Drone-Autonomy-ROS2/#phase12)
 
-## Phase 13 · Jury quick start
+## Phase 14 · Jury quick start
+
+[**Watch the three-minute demonstration**](docs/phase14/film/Review.mp4) · [Read the transcript](docs/phase14/film/Transcript.md) · [Explore the evidence](docs/phase14/README.md) · [Reproduce offline](docs/phase14/reproduction/README.md)
+
+499/500 passed across three simulated settings. The first attempts produced 492 passes. There were 7 incomplete attempts, 0 unresolved cases and 0 recorded contacts in scored cases. The smallest measured origin gap was 1.172 m in p456. The origin gap excludes rotors. Separate post-perception software checks matched 50,000/50,000 labelled scenarios. All flight evidence is simulated.
+
+## Phase 13 · Earlier comparison
 
 A moving obstacle can strike a hovering quadrotor. Before a proposed command reaches MAVROS, a separate ROS 2 supervisor can substitute a checked escape. When scan data goes stale, it requests a hold and calls the operator. All flight evidence comes from simulation.
 

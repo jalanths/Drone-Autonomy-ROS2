@@ -1,0 +1,104 @@
+{
+  "groups": {
+    "all": {
+      "planned": 500,
+      "scored": 500,
+      "passed": 499,
+      "failed": 1,
+      "missing": 0,
+      "first_passes": 492,
+      "contacts": 0,
+      "closest": "p456",
+      "minimum": 1.1722444231292712,
+      "median": 3.4920199858079624
+    },
+    "footpath": {
+      "planned": 167,
+      "scored": 167,
+      "passed": 166,
+      "failed": 1,
+      "missing": 0,
+      "first_passes": 164,
+      "contacts": 0,
+      "closest": "p456",
+      "minimum": 1.1722444231292712,
+      "median": 2.2006521883017673
+    },
+    "courtyard": {
+      "planned": 167,
+      "scored": 167,
+      "passed": 167,
+      "failed": 0,
+      "missing": 0,
+      "first_passes": 163,
+      "contacts": 0,
+      "closest": "p067",
+      "minimum": 1.4287828026734681,
+      "median": 4.027154922113283
+    },
+    "delivery": {
+      "planned": 166,
+      "scored": 166,
+      "passed": 166,
+      "failed": 0,
+      "missing": 0,
+      "first_passes": 165,
+      "contacts": 0,
+      "closest": "p095",
+      "minimum": 1.6484006638248898,
+      "median": 4.004902558587267
+    }
+  },
+  "attempts": 507,
+  "incomplete_attempts": 7,
+  "exceptions": [
+    {
+      "name": "p024",
+      "attempt": 1,
+      "passed": null,
+      "detail": "incomplete"
+    },
+    {
+      "name": "p064",
+      "attempt": 1,
+      "passed": null,
+      "detail": "incomplete"
+    },
+    {
+      "name": "p145",
+      "attempt": 1,
+      "passed": null,
+      "detail": "incomplete"
+    },
+    {
+      "name": "p161",
+      "attempt": 1,
+      "passed": null,
+      "detail": "incomplete"
+    },
+    {
+      "name": "p163",
+      "attempt": 1,
+      "passed": null,
+      "detail": "incomplete"
+    },
+    {
+      "name": "p165",
+      "attempt": 1,
+      "passed": null,
+      "detail": "incomplete"
+    },
+    {
+      "name": "p352",
+      "attempt": 1,
+      "passed": null,
+      "detail": "incomplete"
+    },
+    {
+      "name": "p456",
+      "attempt": 1,
+      "passed": false,
+      "detail": "p456 FAIL gap=1.172 z_min=3.836 z_max=3.912 wall_gap=inf contacts=0 max_block_y_error=1.231"
+    }
+  ]
+}

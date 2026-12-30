@@ -14,9 +14,24 @@
 </style>
 <header><nav><a href="phase11/index.html">MARGINS AND INCIDENTS ↗</a><a href="phase10/index.html">90-SECOND REVIEW ↗</a><span>JALANTH S &nbsp; / &nbsp; PES UNIVERSITY COLLEGE</span><a href="phase9/index.html">SAFETY CASE</a><a href="#explore">100 CROSSINGS ↓</a><a href="#handover">HANDOVER</a><a href="#files">EVIDENCE</a></nav>
 <h1>When hovering<br>becomes <strong>unsafe</strong></h1><p>A moving obstacle can hit a stationary drone. A separate ROS 2 supervisor checks each proposed velocity and can replace hover with a checked escape before MAVROS receives the command.</p>
-<div class="links"><a class="pill" href="#phase13">Phase 13 · Validation ↓</a><a href="#phase12">Phase 12 · Public benchmark ↓</a><a class="pill" href="phase9/index.html">Explore safety margins</a><a class="pill" href="phase8/Brief.pdf">Read the one-page brief</a><a href="#film">Watch the flight review</a><a href="phase8/Report.pdf">Technical report</a></div>
+<div class="links"><a class="pill" href="#phase14">Phase 14 · Watch the demo ↓</a><a href="#phase13">Phase 13</a><a href="#phase12">Phase 12 · Public benchmark ↓</a><a class="pill" href="phase9/index.html">Explore safety margins</a><a class="pill" href="phase8/Brief.pdf">Read the one-page brief</a><a href="#film">Watch the flight review</a><a href="phase8/Report.pdf">Technical report</a></div>
 <div class="stats"><span><b>100 / 100</b>Seeded crossings passed</span><span><b>1.523 m</b>Smallest origin gap</span><span><b>0</b>Recorded crossing contacts</span><span><b>3 / 3</b>Consecutive city missions</span><span><b>11 / 11</b>Transfers within 5 s</span><span><b>10 / 11</b>Complete exercises</span></div><small>DEC 23 + 28, 2026 &nbsp; / &nbsp; SOFTWARE-IN-THE-LOOP &nbsp; / &nbsp; NO AIRCRAFT TESTS</small></header>
 <main>
+<section id="phase14" aria-labelledby="new-title">
+<span class="tag">PHASE 14 &nbsp; / &nbsp; 500 PLANNED CROSSINGS</span>
+<h2 id="new-title">Can the drone escape when an obstacle pauses?</h2>
+<p>A simulated crossing box starts late and stops briefly. The same controller faces an open footpath, two courtyard walls and a delivery approach before descent.</p>
+<video controls preload="none" poster="phase8/cover.svg" src="phase14/film/Review.mp4" aria-label="Three-minute captioned simulation review"></video>
+<div class="links"><a href="phase14/film/Review.mp4">Download film · 3 min</a><a href="phase14/film/Transcript.md">Transcript</a><a href="phase14/flight/results.csv">Attempt ledger</a><a href="phase14/flight/traces.zip">Flight recordings</a></div>
+<p>499/500 passed across three simulated settings. The first attempts produced 492 passes. There were 7 incomplete attempts, 0 unresolved cases and 0 recorded contacts in scored cases. The smallest measured origin gap was 1.172 m in p456.</p>
+<div class="paper scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">First passes</th><th scope="col">Final passes</th><th scope="col">Contacts</th><th scope="col">Minimum origin gap</th></tr></thead><tbody><tr><th scope='row'>Footpath</th><td>164</td><td>166 / 167</td><td>0</td><td>1.172 m</td></tr><tr><th scope='row'>Courtyard</th><td>163</td><td>167 / 167</td><td>0</td><td>1.429 m</td></tr><tr><th scope='row'>Delivery</th><td>165</td><td>166 / 166</td><td>0</td><td>1.648 m</td></tr></tbody></table></div>
+<p class="hint">The 1.2 m gate measures distance from the vehicle origin to the box. Rotor extent is excluded. Each retry counts toward the same planned input.</p>
+<h3>Why p456 failed despite zero contacts</h3>
+<p>The moving box came within 1.172 m of the model origin. That is 2.8 cm below the gate. Seven samples were below the limit. The status trace cannot establish why the margin was lost.</p>
+<a href="phase14/p456.svg"><img src="phase14/p456.svg" alt="Footpath p456 recorded its lowest gap at 6.72 seconds during a separation veto"></a>
+<div class="two"><article><h3>50,000 software checks</h3><p>All 15,000 benign proposals passed through. No restricted proposal was forwarded across 35,000 cases. These inputs enter after perception and use mocked transport.</p><a href="phase14/checks/summary.json">Results by failure mode</a></article>
+<article><h3>Check the evidence</h3><p>Use the offline verifier to compare the recorded verdicts and reproduce the counts. A clean replay does not create new flight evidence.</p><a href="phase14/reproduction/README.md">Reproduction guide</a> · <a href="phase14/accounting.json">Exceptions</a></article></div>
+</section>
 <section id="explore"><span class="tag">01 &nbsp; / &nbsp; RECORDED TRAJECTORIES</span><h2>Where did the drone move?</h2>
 <p>Choose a case and drag the time slider. The drone origin is a mint dot. The amber square is a moving 3 m box. Both paths use recorded Gazebo coordinates.</p>
 <div class="grid"><div><div class="line"><label>Geometry <select id="kind"><option value="">All five</option><option>original</option><option>mirror</option><option>blocked</option><option>opposite</option><option>corridor</option></select></label><label><input type="checkbox" id="rank" style="width:auto"> Smallest gap first</label></div>

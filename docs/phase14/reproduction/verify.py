@@ -27,6 +27,7 @@ checks = [
     ('50000 callbacks', ['python3', '-B', 'docs/phase14/checks/audit.py']),
     ('500 planned crossings', ['python3', '-B', 'docs/phase14/flight/replay.py']),
     ('outcome accounting', ['python3', '-B', 'docs/phase14/report.py', '--check']),
+    ('clearance figure', ['python3', '-B', 'docs/phase14/clearance.py', '--check']),
 ]
 report = dict(kind='simulation evidence audit', utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
               platform=platform.system(), machine=platform.machine(), python=platform.python_version(),

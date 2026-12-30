@@ -2,9 +2,13 @@
 
 [Watch the three-minute demonstration](film/Review.mp4) · [Transcript](film/Transcript.md) · [Flight outcomes](Results.md) · [Offline reproduction](reproduction/README.md)
 
+## Follow-up on the clearance failure
+
+[The corrected build](correction/README.md) passed three p456 repeats and four clearance regressions. The rest of this page and the film describe the original controller.
+
 ## What changed in the experiment?
 
-The supervisor and flight settings are unchanged from Phase 13. Before flight, a local protocol fixed the order and timing of 500 new episodes. The moving box leaves after a delay and pauses in its path. A footpath permits open movement, a courtyard has two walls, and a delivery approach has one wall. The delivery test stops before descent. The box is a proxy, and ground markings are visual only.
+For this original campaign, the supervisor and flight settings were unchanged from Phase 13. Before flight, a local protocol fixed the order and timing of 500 new episodes. The moving box leaves after a delay and pauses in its path. A footpath permits open movement, a courtyard has two walls, and a delivery approach has one wall. The delivery test stops before descent. The box is a proxy, and ground markings are visual only.
 
 499/500 passed across three simulated settings. The first attempts produced 492 passes. There were 7 incomplete attempts, 0 unresolved cases and 0 recorded contacts in scored cases. The smallest measured origin gap was 1.172 m in p456. This measure excludes rotor extent. The 1.2 m moving-box criterion, 1 m barrier criterion, altitude and authority checks remain fixed. The pause between the first capture and the resumed queue is documented separately from the pauses in obstacle motion.
 

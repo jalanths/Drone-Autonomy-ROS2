@@ -1,0 +1,39 @@
+Corrected controller | Local simulation only | 30 December 2026 IST
+0001  Immutable original controller, original 500-case score 499/500. p456 missed the gate.
+Original supervisor with three new regression tests. Two mirrored open-corner failures, near control passed.
+2 failed, 1 passed in 0.80s
+0002  Corrected controller. Supervisor, checker and input manifest in this directory.
+4d383a6d851911f075fedc49ba0920c3bf62c521c30ca9763f0887a84cb702be  src/drone_autonomy/drone_autonomy/safety_supervisor.py
+1 p456 OK gap=2.302 z_min=3.822 z_max=3.910 wall_gap=inf contacts=0 max_block_y_error=1.300
+2 p456 OK gap=2.187 z_min=3.830 z_max=3.913 wall_gap=inf contacts=0 max_block_y_error=1.300
+3 p456 OK gap=2.297 z_min=3.820 z_max=3.908 wall_gap=inf contacts=0 max_block_y_error=1.300
+4 p441 OK gap=2.136 z_min=3.807 z_max=3.885 wall_gap=inf contacts=0 max_block_y_error=1.300
+5 p198 OK gap=2.117 z_min=3.808 z_max=3.904 wall_gap=inf contacts=0 max_block_y_error=1.300
+6 p067 OK gap=3.467 z_min=3.822 z_max=3.902 wall_gap=2.399 contacts=0 max_block_y_error=1.300
+7 p095 OK gap=3.703 z_min=3.839 z_max=3.906 wall_gap=2.237 contacts=0 max_block_y_error=1.300
+ROS 2 Humble, localhost only. The three new unit tests are counted separately.
+1200 geometry comparisons matched {'ceiling': 88, 'clear': 794, 'collision': 144, 'predicted_collision_critical': 148, 'predicted_collision_elevated': 12, 'predicted_collision_high': 14}
+3 passed in 0.62s
+  146/146 checks passed
+154 passed in 4.94s
+20 passed in 39.63s
+30 passed in 51.06s
+Observer compilation only. No simulator or key input.
+Temporary parser and schedule fixtures only. No human trials.
+near_clear 5000 5000 0
+total 50000 50000 0
+diverging 5000 5000 0
+fresh_jitter 5000 5000 0
+near_block 5000 5000 0
+intercept 5000 5000 0
+blocked_side 5000 5000 0
+dual_stale 5000 5000 0
+loss_return 5000 5000 0
+ack_boundary 5000 5000 0
+clock_latch 5000 5000 0
+50,000 callback record rows byte-identical to the original uncompressed CSV.
+Offline Drawerrr v0.1.0 public adapter rerun using the pinned Phase 12 cache.
+Ran 19 tests in 0.023s
+OK
+48 case decisions matched. 37 hazards, 11 benign. This adapter does not run the sidestep policy.
+No hardware, new human observations or independently hosted run.

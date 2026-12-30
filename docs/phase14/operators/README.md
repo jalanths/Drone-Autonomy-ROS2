@@ -2,6 +2,8 @@
 
 Status at handoff: **no new volunteer observations**. Observer compilation and temporary parser tests do not establish live operation. [Previous keyboard results](../../phase7/handover/README.md) used one prepared operator with a countdown. Keep those records separate.
 
+Use the [corrected build](../correction/build.sha256) for new sessions. Enrollment and every live attempt require an exact installed source match. Each enrollment saves the controller digest separately. Earlier single-operator results belong to the original build.
+
 ## Before booking a session
 
 Use an isolated simulation host with no physical aircraft or hardware bridge. Wait until the entire physics campaign and its cleanup are finished. A process check protects against overlap but cannot establish that a queue has ended. The existing flight harness uses localhost, domain 86, and shared simulator ports. Never run two sessions at once.
@@ -31,7 +33,7 @@ Run next once per slot. Enrollment freezes eight immediate and two instructed-de
 
 ## Scoring and reporting
 
-Run `python3 -B docs/phase14/operators/report.py` from the root. It reads private .run_logs/volunteers folders and linked original captures. Each started slot is consumed, including interruptions. No replacements. A missing file is incomplete. Participants can stop before finishing. Report missing and withdrawn counts with the planned denominator. Manually review raw input timing and any anomaly before publication.
+Run `python3 -B docs/phase14/operators/report.py` from the root. It reads private .run_logs/volunteers-corrected folders and linked original captures. Each started slot is consumed, including interruptions. No replacements. A missing file is incomplete. Participants can stop before finishing. Report missing and withdrawn counts with the planned denominator. Manually review raw input timing and any anomaly before publication.
 
 Keep immediate and instructed-delay distributions separate for each participant and access path. The recorded interval starts when the observer emits the prompt and ends at acknowledgment dispatch. It includes processing time. Report observed times, median, missing responses, transfer fraction and complete exercises. A transfer needs confirmed MANUAL within five seconds of the request. The complete gate also requires the original recovery verdict, at least five seconds from steering to landing, response above 0.15 m/s, and a zero setpoint within 0.6 s with no later motion command. This measures a speed response, not directional accuracy.
 

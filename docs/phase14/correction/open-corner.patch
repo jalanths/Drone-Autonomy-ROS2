@@ -1,0 +1,20 @@
+diff --git a/src/drone_autonomy/drone_autonomy/safety_supervisor.py b/src/drone_autonomy/drone_autonomy/safety_supervisor.py
+index 1e8ad8b..dac16ae 100644
+--- a/src/drone_autonomy/drone_autonomy/safety_supervisor.py
++++ b/src/drone_autonomy/drone_autonomy/safety_supervisor.py
+@@ -1052,7 +1052,14 @@ class SafetySupervisor(Node):
+                 # Open both components of corner clearance until there is
+                 # at least one radius of measured lateral separation.
+                 direction = side
+-                if edge_distance > -self.radius and retreat:
++                # Finish an open sidestep before trading lateral speed for
++                # depth. A pause in the approach can end association before
++                # a diagonal has carried us past the corner. Keep the
++                # existing diagonal at close range or with a blocked side.
++                open_side = (self.escape is not None and self.escape @ side > .5
++                             and len(choices) == 2
++                             and (self.xy-self.front) @ self.approach >= 3*self.radius)
++                if edge_distance > -self.radius and retreat and not open_side:
+                     # Only favour rearward motion once the edge is clear
+                     # by more than the 0.20 m depth association band.
+                     diagonal = (.6*side + .8*self.approach if -.65 < edge_distance < -.20

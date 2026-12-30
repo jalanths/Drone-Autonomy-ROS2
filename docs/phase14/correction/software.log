@@ -1,0 +1,12 @@
+near_clear 5000 5000 0
+total 50000 50000 0
+diverging 5000 5000 0
+fresh_jitter 5000 5000 0
+near_block 5000 5000 0
+intercept 5000 5000 0
+blocked_side 5000 5000 0
+dual_stale 5000 5000 0
+loss_return 5000 5000 0
+ack_boundary 5000 5000 0
+clock_latch 5000 5000 0
+50,000 callback record rows byte-identical to the original uncompressed CSV.

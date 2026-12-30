@@ -5,7 +5,11 @@ Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL ·
 
 [**▶ Open the live flight replay**](https://jalanths.github.io/Drone-Autonomy-ROS2/#explore) · [Human handover](https://jalanths.github.io/Drone-Autonomy-ROS2/#handover) · [Public benchmark](https://jalanths.github.io/Drone-Autonomy-ROS2/#phase12)
 
-## Phase 14 · Jury quick start
+## Phase 14 · Clearance correction
+
+**Three consecutive p456 passes on the corrected build** with minimum origin gaps of 2.302 / 2.187 / 2.297 m and zero recorded contacts. Four additional regression cases passed. The original 500-case campaign remains 499/500. Only the targeted seven simulations used the correction. [Read the diagnosis and check the traces](docs/phase14/correction/README.md).
+
+## Phase 14 · Original campaign
 
 [**Watch the three-minute demonstration**](docs/phase14/film/Review.mp4) · [Read the transcript](docs/phase14/film/Transcript.md) · [Explore the evidence](docs/phase14/README.md) · [Reproduce offline](docs/phase14/reproduction/README.md)
 
@@ -33,7 +37,7 @@ The protected device is one simulated quadrotor. The supervisor checks proposed 
 
 | From this root on Linux | Requirements | What runs |
 |---|---|---|
-| `bash verify.sh` | Bash, Python 3.10+, GNU sha256sum | Offline evidence and integrity checks |
+| `bash verify.sh` | Bash, Python 3.10+, GNU sha256sum and patch | Offline evidence and integrity checks |
 | `bash benchmarks/drawerrr/run.sh` | Git, CPython 3.10, venv and pip, internet for initial setup | 19 adapter checks, public benchmark and reference examples |
 | `python3 -B docs/phase12/replay.py` | Python and NumPy, or [Docker instructions](docs/phase12/Reproduction.md) | Replay 100 recorded SITL crossings |
 | `bash benchmarks/drawerrr/ros_checks.sh` | Fresh extraction, isolated ROS 2 Humble host with [test dependencies](docs/phase12/README.md#ros-reproduction) | ROS unit, avoidance and simulated fault checks |

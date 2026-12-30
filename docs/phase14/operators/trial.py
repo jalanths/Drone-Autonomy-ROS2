@@ -11,7 +11,7 @@ import types
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT/'scripts'
-BASE = ROOT/'.run_logs/volunteers'
+BASE = ROOT/'.run_logs/volunteers-corrected'
 MISSION = SCRIPTS/'sitl_mission_loss.py'
 
 
@@ -60,7 +60,7 @@ def run():
     args=parser.parse_args()
     os.chdir(ROOT)
     os.umask(0o077)
-    subprocess.run(['sha256sum','--quiet','-c','docs/phase7/candidate.sha256'],check=True)
+    subprocess.run(['sha256sum','--quiet','-c','docs/phase14/correction/build.sha256'],check=True)
     if args.command=='check':
         for delay in [650,3600]:
             a,b=observer(delay)
@@ -69,6 +69,12 @@ def run():
             assert 'PREPARE ' not in a and 'PRESS SPACE NOW' not in b
         print('Observer compilation only. No simulator or key input.')
         return
+    from drone_autonomy import safety_supervisor
+    controller = Path(safety_supervisor.__file__).resolve()
+    source = ROOT/'src/drone_autonomy/drone_autonomy/safety_supervisor.py'
+    if not controller.is_relative_to((ROOT/'install').resolve()) or controller.read_bytes()!=source.read_bytes():
+        raise SystemExit('Build and source this corrected workspace before enrolling or flying')
+    identity = hashlib.sha256(controller.read_bytes()).hexdigest()
     if not args.participant or not sys.stdin.isatty():
         raise SystemExit('Participant code and a live terminal required')
     folder=BASE/args.participant
@@ -78,11 +84,14 @@ def run():
         if input('Voluntary simulation. Timing and steering data stay local. Stop at any time. Type YES to consent: ')!='YES':
             return
         folder.mkdir(parents=True,exist_ok=False)
+        (folder/'controller.sha256').write_text(identity)
         (folder/'access.txt').write_text(args.access)
         data=json.dumps(schedule(),indent=2)+'\n'
         (folder/'plan.json').write_text(data)
         (folder/'plan.sha256').write_text(hashlib.sha256(data.encode()).hexdigest())
         return
+    if (folder/'controller.sha256').read_text()!=identity:
+        raise SystemExit('Controller changed since enrollment')
     mode=(folder/'access.txt').read_text()
     if mode not in ('local','rustdesk') or args.access!=mode:
         raise SystemExit('Specify the same --access used at enrollment. Stop if the input path has changed.')

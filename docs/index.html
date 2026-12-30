@@ -26,7 +26,12 @@
 <p>499/500 passed across three simulated settings. The first attempts produced 492 passes. There were 7 incomplete attempts, 0 unresolved cases and 0 recorded contacts in scored cases. The smallest measured origin gap was 1.172 m in p456.</p>
 <div class="paper scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">First passes</th><th scope="col">Final passes</th><th scope="col">Contacts</th><th scope="col">Minimum origin gap</th></tr></thead><tbody><tr><th scope='row'>Footpath</th><td>164</td><td>166 / 167</td><td>0</td><td>1.172 m</td></tr><tr><th scope='row'>Courtyard</th><td>163</td><td>167 / 167</td><td>0</td><td>1.429 m</td></tr><tr><th scope='row'>Delivery</th><td>165</td><td>166 / 166</td><td>0</td><td>1.648 m</td></tr></tbody></table></div>
 <p class="hint">The 1.2 m gate measures distance from the vehicle origin to the box. Rotor extent is excluded. Each retry counts toward the same planned input.</p>
-<h3>Why p456 failed despite zero contacts</h3>
+<article><span class="tag">CORRECTED BUILD &nbsp; / &nbsp; TARGETED REGRESSION</span>
+<h3>More room at the corner</h3>
+<p>On the corrected controller, three consecutive p456 runs recorded minimum gaps of <strong>2.302 / 2.187 / 2.297 m</strong>. Four other cases passed. None recorded contact. The controller now prioritizes lateral clearance when both exits remain clear and the approaching face is still far enough away.</p>
+<p class="hint">These seven known inputs are separate from the 500 original flights above. The film shows the original campaign.</p>
+<div class="links"><a href="phase14/correction/results.csv">Seven verdicts</a><a href="phase14/correction/traces.zip">Corrected traces</a><a href="phase14/correction/README.md">Diagnosis and protocol</a></div></article>
+<h3>Why the original p456 failed despite zero contacts</h3>
 <p>The moving box came within 1.172 m of the model origin. That is 2.8 cm below the gate. Seven samples were below the limit. The status trace cannot establish why the margin was lost.</p>
 <a href="phase14/p456.svg"><img src="phase14/p456.svg" alt="Footpath p456 recorded its lowest gap at 6.72 seconds during a separation veto"></a>
 <div class="two"><article><h3>50,000 software checks</h3><p>All 15,000 benign proposals passed through. No restricted proposal was forwarded across 35,000 cases. These inputs enter after perception and use mocked transport.</p><a href="phase14/checks/summary.json">Results by failure mode</a></article>

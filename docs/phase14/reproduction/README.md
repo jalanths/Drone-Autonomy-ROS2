@@ -2,9 +2,11 @@
 
 **Status.** This kit supports an independent check. A second computer and an independent reviewer have not yet returned a receipt. A repeat on the development laptop is a local consistency check.
 
+The [correction audit](../correction/README.md) checks the active build separately from the 500 original flights. The verifier applies the reverse patch only in temporary copies and verifies the exact archived source digest. Allow 1 GB for extraction and temporary files. A corrected run never overrides an earlier verdict.
+
 ## 1. Prepare a fresh copy
 
-Use an x86-64 Linux host with CPython 3.10, venv, Bash, GNU coreutils, unzip and Node.js 18 or later. A browser can open the explorer separately. This path needs no ROS, autopilot, device access or simulator. Use an unprivileged account. No flight commands are sent.
+Use an x86-64 Linux host with CPython 3.10, venv, Bash, GNU coreutils, GNU patch, unzip and Node.js 18 or later. A browser can open the explorer separately. This path needs no ROS, autopilot, device access or simulator. Use an unprivileged account. No flight commands are sent.
 
 Get the release archive and checksum from the same revision and compare the digest with a trusted copy. Use an empty directory. Ensure the receipt filename does not already exist.
 

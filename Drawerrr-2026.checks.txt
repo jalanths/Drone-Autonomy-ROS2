@@ -1,24 +1,29 @@
-Phase 13 | Local simulation evidence and extracted archive checks | 29 December 2026 IST
-Source revision 37f08f3987dd8db959e18607bdb3d0f3087b3cf7
-80fbbbb0ac914bad25a5ddcfea4bf499bc17c99c75fb71a9ba7691db7b6cb0e8  Drawerrr-2026.zip
-Unchanged from 7f9806e: src, scripts, public harness adapter, Dockerfile and .dockerignore.
-Docker Engine 27.5.1 in a disposable amd64 VM, guest host network for build only. Offline replay 100/100 on matching inputs.
-Original Phase 12 benchmark and ROS results retained. No new public harness run, operator exercise or hardware test.
-Fresh simulation replay log
-Reproduced 50 verdicts. 50 passes. 0 contact records.
-Smallest model-origin gap (1.850763687903827, 'case023')
-Offline package checks, including bash verify.sh
+Phase 14 | 30 December 2026 IST | Local simulation archive
+Source revision d4f54949238e584e3e8c47a347219974cf9e130f
+88e30e90b9518c630b08b1b506590ddbeb385adc64d643d1c4012b6eb457ad7c  Drawerrr-2026.zip
+Clean extraction on the same Linux x86-64 laptop. CPython 3.10.12, NumPy 2.2.6, Node v20.20.2.
+Only the link to download the ZIP itself is omitted from the packaged README.
+actionlint 1.7.12 accepted the workflow. The job commands ran locally. No hosted run was initiated.
+Three-minute silent film verified by decoding 2,160 frames at 1280 x 720 and 12 fps.
+500 unique scenarios, 507 attempts. 492 first passes, 7 incomplete first attempts passed on retry.
+499/500 final passes. Zero contacts in scored attempts. Footpath p456 failed at 1.172244 m against a 1.2 m gate.
+The 50,000 synthetic inputs were audited from saved decisions, separately from flight replay.
+No new live operator result, second-host receipt or external technical review is included.
+Controller, flight settings and original checker unchanged from b01599a.
+
 Drawerrr-2026.zip: OK
-README credit, live targets, review links and local homepage assets OK
-Public case composition, handover and archived veto counts OK
-Dockerfile, ignore list and replay input digests OK
-Scored flight summaries {'n': 50, 'failed': 0, 'interval': [0.0, 7.135], 'min_gap': 1.850763687903827, 'contacts': 0}
-Smallest model-origin gap (1.850763687903827, 'case023')
-Offline script checks passed for 100 recordings, filter, ordering, playback, 11 handovers and shortcuts.
-Replay, trial selector, time control and historical failure filter OK
-Final handover trial details, ordering flag and recovery failure OK
-Verified 10000 ordered scenes, 30000 decisions, route clearances and all summary counts.
-Verified 100 recorded crossings including trajectory and contact gates
-Recorded simulator replay: 100/100 passed. No new flights.
-289 files checked against tracked release paths. Only README self-download line removed.
-Homepage, scorecard, CSV and offline explorer assets match the source byte for byte.
+ZIP matches 333 tracked source and evidence files 88e30e90b9518c630b08b1b506590ddbeb385adc64d643d1c4012b6eb457ad7c
+manifest OK
+archive evidence OK
+interventions OK
+historical dashboard OK
+explorer scripts OK
+original 100 OK
+earlier 50 OK
+earlier 10000 OK
+earlier analysis OK
+50000 callbacks OK
+500 planned crossings OK
+outcome accounting OK
+clearance figure OK
+Receipt written. A successful audit means the evidence reproduced, even if a case failed.

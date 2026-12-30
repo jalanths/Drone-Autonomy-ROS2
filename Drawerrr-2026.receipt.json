@@ -1,0 +1,76 @@
+{
+  "kind": "simulation evidence audit",
+  "utc": "2026-12-30T03:50:40.086846+00:00",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "manifest": "fed4ec8797eb005bf53b9468fa8a2e5b839d6d8ff47c8cae3e92532f8544a96f",
+  "steps": [
+    {
+      "check": "manifest",
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "archive evidence",
+      "exit_code": 0,
+      "output_sha256": "ed1d90fcd9e72eaa1560f83edc465d6430622305c0da8ccdf55ffac90af32e7f"
+    },
+    {
+      "check": "interventions",
+      "exit_code": 0,
+      "output_sha256": "9e4d47ee58c1b8b4c0f40a89233dc6f2cf822c85060d945edc59bf25c4b8e09d"
+    },
+    {
+      "check": "historical dashboard",
+      "exit_code": 0,
+      "output_sha256": "98cc656b37bf32f1b0affa9644247da9408ac76bdeb9d256f11786e52978bcba"
+    },
+    {
+      "check": "explorer scripts",
+      "exit_code": 0,
+      "output_sha256": "19a10c30ad3c6768d310c79321a903969848153b094e664a0e6d771420c38f2c"
+    },
+    {
+      "check": "original 100",
+      "exit_code": 0,
+      "output_sha256": "5eae803a985bb5932226d91858962554cc1fab48e1cf946741cd1442a20abd19"
+    },
+    {
+      "check": "earlier 50",
+      "exit_code": 0,
+      "output_sha256": "1797c629f123134b6f48a4d710a5055f12872b0b46409a0cd867c15666c62dc9"
+    },
+    {
+      "check": "earlier 10000",
+      "exit_code": 0,
+      "output_sha256": "245d744a3915e5dea3e212830603c38bbc36977dde26fb5dba2f98b4ac964f6b"
+    },
+    {
+      "check": "earlier analysis",
+      "exit_code": 0,
+      "output_sha256": "4ce5122cde7f2df0f577dd1822d605a5a3c29650bdcfb0c358452b62eaa62743"
+    },
+    {
+      "check": "50000 callbacks",
+      "exit_code": 0,
+      "output_sha256": "597200c59a3708e45685266773ea46362a2a992f6cb352aa687f2d1bb40e5012"
+    },
+    {
+      "check": "500 planned crossings",
+      "exit_code": 0,
+      "output_sha256": "23192f0d2692bcf29f53ec7a22a6a63b2ae543cfbc458bb4c8fd36d879eabc50"
+    },
+    {
+      "check": "outcome accounting",
+      "exit_code": 0,
+      "output_sha256": "92754bd85d5309fc42d5b6c041e93c7e09a90a3c3a635112e0527936212c1cd4"
+    },
+    {
+      "check": "clearance figure",
+      "exit_code": 0,
+      "output_sha256": "daee235cd4211c271ced3d4ef33404780aaf6493cd5e3205846d1ab5c9f43fea"
+    }
+  ],
+  "passed": true
+}

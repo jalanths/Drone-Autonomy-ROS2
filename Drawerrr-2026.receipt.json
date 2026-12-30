@@ -1,10 +1,10 @@
 {
   "kind": "simulation evidence audit",
-  "utc": "2026-12-30T03:50:40.086846+00:00",
+  "utc": "2026-12-30T04:12:11.748977+00:00",
   "platform": "Linux",
   "machine": "x86_64",
   "python": "3.10.12",
-  "manifest": "fed4ec8797eb005bf53b9468fa8a2e5b839d6d8ff47c8cae3e92532f8544a96f",
+  "manifest": "d45905abcf2950cda8513eb5b03f68099d25738ae79bc477fa841cb6a72ab2f0",
   "steps": [
     {
       "check": "manifest",
@@ -14,7 +14,7 @@
     {
       "check": "archive evidence",
       "exit_code": 0,
-      "output_sha256": "ed1d90fcd9e72eaa1560f83edc465d6430622305c0da8ccdf55ffac90af32e7f"
+      "output_sha256": "c9deb905de211f9d837a8b6edc4401f56f3f11897d58ab60501762be9d227664"
     },
     {
       "check": "interventions",
@@ -39,12 +39,12 @@
     {
       "check": "earlier 50",
       "exit_code": 0,
-      "output_sha256": "1797c629f123134b6f48a4d710a5055f12872b0b46409a0cd867c15666c62dc9"
+      "output_sha256": "d99972407af23d80fb8cefa468e59c1a81addf5834bdff81a9d4e298734ecbdc"
     },
     {
       "check": "earlier 10000",
       "exit_code": 0,
-      "output_sha256": "245d744a3915e5dea3e212830603c38bbc36977dde26fb5dba2f98b4ac964f6b"
+      "output_sha256": "fc0d4516f9ac4ad0fddfab5ed71c3b1cc6e39883b03069bdccab3588dff0315e"
     },
     {
       "check": "earlier analysis",
@@ -54,17 +54,22 @@
     {
       "check": "50000 callbacks",
       "exit_code": 0,
-      "output_sha256": "597200c59a3708e45685266773ea46362a2a992f6cb352aa687f2d1bb40e5012"
+      "output_sha256": "c63947acd6ef79bbada289e70077eda02d7593ba7c463561dbff8a5fa0be37c2"
     },
     {
       "check": "500 planned crossings",
       "exit_code": 0,
-      "output_sha256": "23192f0d2692bcf29f53ec7a22a6a63b2ae543cfbc458bb4c8fd36d879eabc50"
+      "output_sha256": "caa4513af439b8b22d9a8a1abff51b31561d9ad8e2f3df652ad4666d15daf1a4"
     },
     {
       "check": "outcome accounting",
       "exit_code": 0,
       "output_sha256": "92754bd85d5309fc42d5b6c041e93c7e09a90a3c3a635112e0527936212c1cd4"
+    },
+    {
+      "check": "corrected regression",
+      "exit_code": 0,
+      "output_sha256": "e75c601fe9d7b1bbc3bcedd74d3a3ff2e3309d06ad7f8594544fb983dd827035"
     },
     {
       "check": "clearance figure",

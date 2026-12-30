@@ -1,18 +1,18 @@
-Phase 14 | 30 December 2026 IST | Local simulation archive
-Source revision d4f54949238e584e3e8c47a347219974cf9e130f
-88e30e90b9518c630b08b1b506590ddbeb385adc64d643d1c4012b6eb457ad7c  Drawerrr-2026.zip
-Clean extraction on the same Linux x86-64 laptop. CPython 3.10.12, NumPy 2.2.6, Node v20.20.2.
-Only the link to download the ZIP itself is omitted from the packaged README.
-actionlint 1.7.12 accepted the workflow. The job commands ran locally. No hosted run was initiated.
-Three-minute silent film verified by decoding 2,160 frames at 1280 x 720 and 12 fps.
-500 unique scenarios, 507 attempts. 492 first passes, 7 incomplete first attempts passed on retry.
-499/500 final passes. Zero contacts in scored attempts. Footpath p456 failed at 1.172244 m against a 1.2 m gate.
-The 50,000 synthetic inputs were audited from saved decisions, separately from flight replay.
-No new live operator result, second-host receipt or external technical review is included.
-Controller, flight settings and original checker unchanged from b01599a.
-
+Phase 14 | Open-corner correction | Local SITL and offline evidence | December 30 2026 IST
+Source revision 2da654202d82694a035595b65068d272d98ebbee
+470190e6197321042a9a47c3c727e3f7d2610c2f0e02fed3b1bb11ccbc21b6d6  Drawerrr-2026.zip
+One Linux x86-64 development host, Python 3.10 and pinned NumPy 2.2.6 for offline replay.
+The README self-download link is omitted inside the ZIP.
+Original controller on 500 distinct inputs: 499 passes, zero contacts, p456 below gate.
+Corrected controller: three p456 repeats and four targeted regressions passed. No new 500-case run.
+Original single-operator results and demonstration remain historical.
+No third-party review, second-host replication, new volunteer results or hosted Actions run.
+Workflow linted locally with actionlint 1.7.12. Results below refer to a fresh extraction.
+README credit, live targets, review links and local homepage assets OK
+Public case composition, handover and archived veto counts OK
+Dockerfile, ignore list and replay input digests OK
 Drawerrr-2026.zip: OK
-ZIP matches 333 tracked source and evidence files 88e30e90b9518c630b08b1b506590ddbeb385adc64d643d1c4012b6eb457ad7c
+ZIP matches 350 tracked source and evidence files 470190e6197321042a9a47c3c727e3f7d2610c2f0e02fed3b1bb11ccbc21b6d6
 manifest OK
 archive evidence OK
 interventions OK
@@ -25,5 +25,6 @@ earlier analysis OK
 50000 callbacks OK
 500 planned crossings OK
 outcome accounting OK
+corrected regression OK
 clearance figure OK
 Receipt written. A successful audit means the evidence reproduced, even if a case failed.

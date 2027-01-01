@@ -1,30 +1,104 @@
-Phase 14 | Open-corner correction | Local SITL and offline evidence | December 30 2026 IST
-Source revision 2da654202d82694a035595b65068d272d98ebbee
-470190e6197321042a9a47c3c727e3f7d2610c2f0e02fed3b1bb11ccbc21b6d6  Drawerrr-2026.zip
-One Linux x86-64 development host, Python 3.10 and pinned NumPy 2.2.6 for offline replay.
-The README self-download link is omitted inside the ZIP.
-Original controller on 500 distinct inputs: 499 passes, zero contacts, p456 below gate.
-Corrected controller: three p456 repeats and four targeted regressions passed. No new 500-case run.
-Original single-operator results and demonstration remain historical.
-No third-party review, second-host replication, new volunteer results or hosted Actions run.
-Workflow linted locally with actionlint 1.7.12. Results below refer to a fresh extraction.
-README credit, live targets, review links and local homepage assets OK
-Public case composition, handover and archived veto counts OK
-Dockerfile, ignore list and replay input digests OK
-Drawerrr-2026.zip: OK
-ZIP matches 350 tracked source and evidence files 470190e6197321042a9a47c3c727e3f7d2610c2f0e02fed3b1bb11ccbc21b6d6
-manifest OK
-archive evidence OK
-interventions OK
-historical dashboard OK
-explorer scripts OK
-original 100 OK
-earlier 50 OK
-earlier 10000 OK
-earlier analysis OK
-50000 callbacks OK
-500 planned crossings OK
-outcome accounting OK
-corrected regression OK
-clearance figure OK
-Receipt written. A successful audit means the evidence reproduced, even if a case failed.
+Phase 14 | Additional corrected simulation evidence | January 1, 2027 IST
+Source revision fa6d26d47a50412b0b9cae4be8094bb760808f07
+97441dcfea376357f6d7b7891e2e10c2e5fbbbbcc17c9a971deb6f5d22e12edd  Drawerrr-2026.zip
+One development laptop. The archived README omits the link to its own ZIP.
+Automated scripted trials: four passed and one incomplete before injection. No new public operator data.
+The original controller recorded 499/500 passes. The corrected controller has targeted evidence only.
+No new hosted run, second physical computer, independent reviewer or publication claimed.
+Freshly extracted evidence checks. Reproducing a failure counts as consistent evidence.
+{
+  "kind": "simulation evidence audit",
+  "utc": "2027-01-01T12:26:42.591097+00:00",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "manifest": "556c2d2d56c39f0155641aaaad176fd3bbed3b4e5dd3e27d44709aef43f42bc6",
+  "steps": [
+    {
+      "check": "manifest",
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "archive evidence",
+      "exit_code": 0,
+      "output_sha256": "c9deb905de211f9d837a8b6edc4401f56f3f11897d58ab60501762be9d227664"
+    },
+    {
+      "check": "interventions",
+      "exit_code": 0,
+      "output_sha256": "9e4d47ee58c1b8b4c0f40a89233dc6f2cf822c85060d945edc59bf25c4b8e09d"
+    },
+    {
+      "check": "historical dashboard",
+      "exit_code": 0,
+      "output_sha256": "98cc656b37bf32f1b0affa9644247da9408ac76bdeb9d256f11786e52978bcba"
+    },
+    {
+      "check": "explorer scripts",
+      "exit_code": 0,
+      "output_sha256": "19a10c30ad3c6768d310c79321a903969848153b094e664a0e6d771420c38f2c"
+    },
+    {
+      "check": "original 100",
+      "exit_code": 0,
+      "output_sha256": "5eae803a985bb5932226d91858962554cc1fab48e1cf946741cd1442a20abd19"
+    },
+    {
+      "check": "earlier 50",
+      "exit_code": 0,
+      "output_sha256": "d99972407af23d80fb8cefa468e59c1a81addf5834bdff81a9d4e298734ecbdc"
+    },
+    {
+      "check": "earlier 10000",
+      "exit_code": 0,
+      "output_sha256": "fc0d4516f9ac4ad0fddfab5ed71c3b1cc6e39883b03069bdccab3588dff0315e"
+    },
+    {
+      "check": "earlier analysis",
+      "exit_code": 0,
+      "output_sha256": "4ce5122cde7f2df0f577dd1822d605a5a3c29650bdcfb0c358452b62eaa62743"
+    },
+    {
+      "check": "50000 callbacks",
+      "exit_code": 0,
+      "output_sha256": "c63947acd6ef79bbada289e70077eda02d7593ba7c463561dbff8a5fa0be37c2"
+    },
+    {
+      "check": "500 planned crossings",
+      "exit_code": 0,
+      "output_sha256": "caa4513af439b8b22d9a8a1abff51b31561d9ad8e2f3df652ad4666d15daf1a4"
+    },
+    {
+      "check": "outcome accounting",
+      "exit_code": 0,
+      "output_sha256": "92754bd85d5309fc42d5b6c041e93c7e09a90a3c3a635112e0527936212c1cd4"
+    },
+    {
+      "check": "corrected regression",
+      "exit_code": 0,
+      "output_sha256": "e75c601fe9d7b1bbc3bcedd74d3a3ff2e3309d06ad7f8594544fb983dd827035"
+    },
+    {
+      "check": "additional simulation checks",
+      "exit_code": 0,
+      "output_sha256": "154757ef2a5a590d625b815b85dbc2e80e1adbef5732dc8e7e1f0c3f621f19d1"
+    },
+    {
+      "check": "operator prompt compilation",
+      "exit_code": 0,
+      "output_sha256": "0573f272fb7ab159ae1bc4e9320e0499d21d9cd4b980ad303e5642eebee55b3a"
+    },
+    {
+      "check": "operator scoring fixtures",
+      "exit_code": 0,
+      "output_sha256": "7e516853dcacb82ac0f624001f67b2e8d8e2c06b42676bf5c8efe27e95866bff"
+    },
+    {
+      "check": "clearance figure",
+      "exit_code": 0,
+      "output_sha256": "daee235cd4211c271ced3d4ef33404780aaf6493cd5e3205846d1ab5c9f43fea"
+    }
+  ],
+  "passed": true
+}

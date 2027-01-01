@@ -1,6 +1,6 @@
 # Volunteer handover protocol • simulation only
 
-Status at handoff: **no new volunteer observations**. Observer compilation and temporary parser tests do not establish live operation. [Previous keyboard results](../../phase7/handover/README.md) used one prepared operator with a countdown. Keep those records separate.
+Public scope: **no new volunteer data included**. Observer compilation and temporary parser tests do not establish live operation. [Previous keyboard results](../../phase7/handover/README.md) used one prepared operator with a countdown. Keep those records separate.
 
 Use the [corrected build](../correction/build.sha256) for new sessions. Enrollment and every live attempt require an exact installed source match. Each enrollment saves the controller digest separately. Earlier single-operator results belong to the original build.
 
@@ -38,3 +38,11 @@ Run `python3 -B docs/phase14/operators/report.py` from the root. It reads privat
 Keep immediate and instructed-delay distributions separate for each participant and access path. The recorded interval starts when the observer emits the prompt and ends at acknowledgment dispatch. It includes processing time. Report observed times, median, missing responses, transfer fraction and complete exercises. A transfer needs confirmed MANUAL within five seconds of the request. The complete gate also requires the original recovery verdict, at least five seconds from steering to landing, response above 0.15 m/s, and a zero setpoint within 0.6 s with no later motion command. This measures a speed response, not directional accuracy.
 
 For silence record FAILSAFE observed 4.8–5.5 s after the request, no acknowledgment or MANUAL, and zero setpoints through that observation. The observation tolerance does not change the supervisor deadline. Inspect any timeout manually. Report this gate separately. Do not infer protection from loss of the entire remote desktop or from physical flight hazards.
+
+## Prompt revision • January 1, 2027
+
+Keep the original observer for reviewing existing captures. The revised observer replaces instructional text only. It repeats the assigned action at the alert, removes the generic Space reminder after the keyboard check, and tells the operator to wait for observation to finish. An early landing is still available. An early landing, missed response, or acknowledgment in a silence slot consumes that slot. Do not repeat or relabel it. A later FAILSAFE notice during landing cannot demonstrate a no-response timeout.
+
+Report observer version, access mode and instruction separately. The revised reporter checks controller and observer digests and marks an unrecognized observer incomplete. A timeout with an acknowledgment is flagged as a response and has no reported silence interval. A scripted silent test cannot replace a participant. Prompt fixtures cover both delay bounds and the five-second observation boundary. Their success does not demonstrate human performance.
+
+Keep the same participant code across local working copies. An empty new directory does not reset a previously attempted schedule. Avoid using display-dependent graphics on a remote desktop for these headless simulations. In the simulation terminal only, unset `DISPLAY` and `WAYLAND_DISPLAY` after sourcing the setup. This still allows interactive terminal input.

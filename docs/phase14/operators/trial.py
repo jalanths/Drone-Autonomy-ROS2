@@ -46,6 +46,34 @@ def observer(delay):
     return text,display
 
 
+INSTRUCTIONS = {
+    'immediate': 'Tap Space now.',
+    'delayed': 'Count about one second, then tap Space.',
+    'silence': 'NO INPUT. Do not touch the keyboard. Wait for timeout.',
+}
+
+
+def guided_observer(slot):
+    """Keep observer() intact for checksum verification of earlier sessions."""
+    text, display = observer(slot['delay_ms'])
+    instruction = INSTRUCTIONS[slot['mode']]
+    landing = 'LOITER - tap D once. Wait for Observation complete before L.'
+    def once(src, old, new):
+        if src.count(old) != 1:
+            raise ValueError('Unexpected observer template: '+old)
+        return src.replace(old, new, 1)
+    text = once(text, 'SITL ONLY. SPACE takeover, A/D steer, L land, R recovery.',
+                'SITL ONLY. Read the instruction in red before acting.')
+    text = once(text, 'Next SPACE on red only.',
+                'Keyboard check finished. Follow the red instruction.')
+    display = once(display, 'TAKEOVER — FOLLOW TRIAL INSTRUCTION', 'TAKEOVER — '+instruction)
+    display = once(display, 'Follow trial instruction', instruction)
+    display = once(display, 'LOITER - tap A or D to steer briefly, then L to land', landing)
+    display = once(display, 'Observe. L available for early landing.',
+                   'Observe for five seconds. Wait for Observation complete. L lands early if needed.')
+    return text, display
+
+
 def absent_simulator():
     pattern = 'arducopter|gzserver|gzclient|mavros_node|mission_avoidan|safety_supervis'
     if subprocess.run(['pgrep','-x',pattern], stdout=subprocess.DEVNULL).returncode != 1:
@@ -62,8 +90,8 @@ def run():
     os.umask(0o077)
     subprocess.run(['sha256sum','--quiet','-c','docs/phase14/correction/build.sha256'],check=True)
     if args.command=='check':
-        for delay in [650,3600]:
-            a,b=observer(delay)
+        for mode in INSTRUCTIONS:
+            a,b=guided_observer(dict(mode=mode,delay_ms=650))
             compile(a,str(MISSION),'exec')
             compile(b,'operator_recovery.py','exec')
             assert 'PREPARE ' not in a and 'PRESS SPACE NOW' not in b
@@ -112,14 +140,17 @@ def run():
                  'delayed':'Wait about one second after red, then tap Space.',
                  'silence':'After the keyboard check, do NOT respond to red. Wait for timeout.'}
     print(f"Slot {i} of 11. {instruction[slot['mode']]}")
-    print('After LOITER tap D once, wait for Observation complete, tap L. After disarm tap R.')
+    if slot['mode'] != 'silence':
+        print('After LOITER tap D once, wait for Observation complete, tap L. After disarm tap R.')
+    else:
+        print('One Space for the keyboard check only. After that, give NO input.')
     if input('Isolated simulation only, no aircraft or other simulator. Type SITL to begin: ')!='SITL':
         return
     absent_simulator()
     os.environ.update(ROS_LOCALHOST_ONLY='1',ROS_DOMAIN_ID='86',GAZEBO_IP='127.0.0.1',
                       GAZEBO_MODEL_DATABASE_URI='',GAZEBO_MASTER_URI='http://127.0.0.1:11386')
     sys.path.insert(0,str(SCRIPTS))
-    text,display=observer(slot['delay_ms'])
+    text,display=guided_observer(slot)
     module=types.ModuleType('operator_recovery')
     exec(compile(display,'operator_recovery.py','exec'),module.__dict__)
     sys.modules[module.__name__]=module

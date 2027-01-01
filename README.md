@@ -7,7 +7,11 @@ Drawerrr AI Mobility Safety Challenge 2026 · ROS 2 Humble · ArduCopter SITL ·
 
 ## Phase 14 · Clearance correction
 
-**Three consecutive p456 passes on the corrected build** with minimum origin gaps of 2.302 / 2.187 / 2.297 m and zero recorded contacts. Four additional regression cases passed. The original 500-case campaign remains 499/500. Only the targeted seven simulations used the correction. [Read the diagnosis and check the traces](docs/phase14/correction/README.md).
+**Three consecutive p456 passes on the corrected build** with minimum origin gaps of 2.302 / 2.187 / 2.297 m and zero recorded contacts. Four additional regression cases passed. The original 500-case campaign remains 499/500. The seven December regression runs used the corrected build. [Read the diagnosis and check the traces](docs/phase14/correction/README.md).
+
+## January 1 · Additional simulation evidence
+
+The corrected controller passed all 18 selected crossings with zero recorded contacts. The smallest origin gap was 2.119 m in p411. These cases were chosen from the smallest earlier clearances in each setting and offset direction. Four automated handover checks passed and one attempt stopped before cruise. [Read the results and replay the evidence](docs/phase14/followup/README.md).
 
 ## Phase 14 · Original campaign
 

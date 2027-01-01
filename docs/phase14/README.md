@@ -2,6 +2,10 @@
 
 [Watch the three-minute demonstration](film/Review.mp4) · [Transcript](film/Transcript.md) · [Flight outcomes](Results.md) · [Offline reproduction](reproduction/README.md)
 
+## January 1 follow-up
+
+The corrected controller passed all 18 selected crossings with zero recorded contacts. The smallest origin gap was 2.119 m in p411. [Review this additional batch and five scripted handover attempts](followup/README.md).
+
 ## Follow-up on the clearance failure
 
 [The corrected build](correction/README.md) passed three p456 repeats and four clearance regressions. The rest of this page and the film describe the original controller.

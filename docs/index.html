@@ -29,8 +29,13 @@
 <article><span class="tag">CORRECTED BUILD &nbsp; / &nbsp; TARGETED REGRESSION</span>
 <h3>More room at the corner</h3>
 <p>On the corrected controller, three consecutive p456 runs recorded minimum gaps of <strong>2.302 / 2.187 / 2.297 m</strong>. Four other cases passed. None recorded contact. The controller now prioritizes lateral clearance when both exits remain clear and the approaching face is still far enough away.</p>
-<p class="hint">These seven known inputs are separate from the 500 original flights above. The film shows the original campaign.</p>
+<p class="hint">These seven runs on five known inputs are separate from the 500 original flights above. The film shows the original campaign.</p>
 <div class="links"><a href="phase14/correction/results.csv">Seven verdicts</a><a href="phase14/correction/traces.zip">Corrected traces</a><a href="phase14/correction/README.md">Diagnosis and protocol</a></div></article>
+<article id="followup"><span class="tag">JANUARY 1 &nbsp; / &nbsp; SIMULATION</span>
+<h3>Additional close crossings and handover checks</h3>
+<p>The corrected controller passed all 18 selected crossings with zero recorded contacts. The smallest origin gap was 2.119 m in p411. Each setting contributed cases with small gaps on both sides. These selected runs do not establish a new 500-case result.</p>
+<p>Four scripted handover checks passed. One startup stopped before cruise. In the two completed silence tests the supervisor entered FAILSAFE after 5.024 and 5.037 s. With acknowledgment alone it entered FAILSAFE after 4.999 s. Scripted transfer took 0.711 s.</p>
+<div class="links"><a href="phase14/followup/README.md">Evidence and limits</a><a href="phase14/followup/results.csv">Crossing ledger</a><a href="phase14/followup/traces.zip">Crossing traces</a><a href="phase14/followup/scripted.zip">Scripted handover traces</a></div></article>
 <h3>Why the original p456 failed despite zero contacts</h3>
 <p>The moving box came within 1.172 m of the model origin. That is 2.8 cm below the gate. Seven samples were below the limit. The status trace cannot establish why the margin was lost.</p>
 <a href="phase14/p456.svg"><img src="phase14/p456.svg" alt="Footpath p456 recorded its lowest gap at 6.72 seconds during a separation veto"></a>

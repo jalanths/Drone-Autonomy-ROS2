@@ -39,3 +39,7 @@ The person repeating the audit should state whether a different physical host an
 The [workflow](../../../.github/workflows/recorded-evidence.yml) uses a read-only checkout, a hash-pinned NumPy wheel and the same audit command. It compares tracked source paths with the packaged ZIP first. That comparison needs Git and a full release checkout. It cannot run inside a ZIP that excludes its own archive. The only intentional file edit inside the bundle is removal of the README line linking to itself.
 
 The workflow targets pushes to the competition branch and supports manual dispatch when available. No live simulator, secrets, publication or submission steps are required. Local linting and local job commands are distinct from a hosted GitHub Actions run. The older [Docker path](../../phase13/Docker.md) covers only 100 historical recordings.
+
+## January 1 follow-up
+
+The offline audit also checks the [additional scripted attempts and crossing batch](../followup/README.md) and compiles the revised operator prompts against temporary fixtures. It does not launch ROS or enroll a participant. The earlier [hosted job for release 51e285e](https://github.com/jalanths/Drone-Autonomy-ROS2/actions/runs/52718668816) checked its own ZIP and archived data. That hosted job predates the January additions. It provides no independent operator or hardware validation.

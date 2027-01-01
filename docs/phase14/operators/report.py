@@ -2,7 +2,7 @@
 import csv
 import json
 import statistics
-from trial import BASE,ROOT,hashlib
+from trial import BASE, ROOT, hashlib, observer, guided_observer
 
 
 def assess(slot, capture):
@@ -21,11 +21,14 @@ def assess(slot, capture):
         end=t.get('FAILSAFE')
         safe=bool(held and 'display' in t and 'ack_sent' not in t and 'MANUAL' not in t
                   and end is not None and 4.8<=end-start<=5.5 and after[-1][0]>=end)
-        return dict(mode='silence',silence_gate=safe,full=False,observed_stage='FAILSAFE' if end else 'missing')
+        responded=any(k in t for k in ('ack_sent','TAKEOVER_ACKNOWLEDGED','MANUAL'))
+        return dict(mode='silence',silence_gate=safe and not responded,full=False,
+                    response_observed=responded, observed_stage='FAILSAFE' if end is not None else 'missing',
+                    timeout_s=end-start if end is not None and not responded else None)
     delay=t['MANUAL']-start if 'MANUAL' in t else None
     reacted=r['reaction_s']
     transfer=delay is not None and 0<=delay<5 and 'ack_sent' in t and 'FCU_LOITER' in t
-    steering=t.get('land',0)-t.get('steer',0)
+    steering=t['land']-t['steer'] if 'land' in t and 'steer' in t else 0
     return dict(mode=slot['mode'],reaction_s=reacted,transfer_s=delay,transfer=transfer,
                 steering_s=steering,response_mps=r['response_mps'],
                 full=bool(transfer and held and r['passed'] and steering>=5 and r['response_mps']>.15))
@@ -37,6 +40,9 @@ def report():
         data=(folder/'plan.json').read_bytes()
         if hashlib.sha256(data).hexdigest()!=(folder/'plan.sha256').read_text():
             raise ValueError('Schedule mismatch')
+        if (folder/'controller.sha256').read_text()!=hashlib.sha256(
+                (ROOT/'src/drone_autonomy/drone_autonomy/safety_supervisor.py').read_bytes()).hexdigest():
+            raise ValueError('Participant controller mismatch')
         attempts=[]
         for j,slot in enumerate(json.loads(data),1):
             p=folder/f'{j:02}'
@@ -46,7 +52,14 @@ def report():
                 link=(p/'capture.txt').read_text().strip()
                 if '/' in link or not link.startswith('phase2-loss-keyboard-'):
                     raise ValueError('Bad link')
+                versions = {'original':observer(slot['delay_ms']), 'guided':guided_observer(slot)}
+                identity = (p/'observer.sha256').read_text()
+                match = [name for name, pair in versions.items()
+                         if hashlib.sha256(''.join(pair).encode()).hexdigest()==identity]
+                if len(match)!=1:
+                    raise ValueError('Observer mismatch')
                 row=assess(slot,ROOT/'.run_logs'/link)
+                row['observer']=match[0]
             except (OSError,ValueError,TypeError,KeyError,IndexError):
                 row=dict(mode=slot['mode'],incomplete=True,full=False)
             attempts.append(dict(slot=j,**row))

@@ -3,7 +3,7 @@
 set -eo pipefail
 cd "$(dirname "$0")/.."
 case "$(git branch --show-current)" in
-  codex/phase7-evidence|codex/phase7-handover|codex/phase8-integrated|codex/phase12-benchmark|codex/phase13-review|codex/phase14-review|codex/phase14-clearance) ;;
+  codex/phase7-evidence|codex/phase7-handover|codex/phase8-integrated|codex/phase12-benchmark|codex/phase13-review|codex/phase14-review|codex/phase14-clearance|codex/phase14-closeout) ;;
   *) echo "Use an approved evidence development branch" >&2; exit 1 ;;
 esac
 [[ -z $(git status --porcelain) ]] || { echo 'Commit reviewed changes locally first'; exit 1; }

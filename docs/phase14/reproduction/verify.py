@@ -28,6 +28,9 @@ checks = [
     ('500 planned crossings', ['python3', '-B', 'docs/phase14/correction/history.py', 'five-hundred']),
     ('outcome accounting', ['python3', '-B', 'docs/phase14/report.py', '--check']),
     ('corrected regression', ['python3', '-B', 'docs/phase14/correction/replay.py']),
+    ('additional simulation checks', ['python3', '-B', 'docs/phase14/followup/audit.py']),
+    ('operator prompt compilation', ['python3', '-B', 'docs/phase14/operators/trial.py', 'check']),
+    ('operator scoring fixtures', ['python3', '-B', 'docs/phase14/operators/selfcheck.py']),
     ('clearance figure', ['python3', '-B', 'docs/phase14/clearance.py', '--check']),
 ]
 report = dict(kind='simulation evidence audit', utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
